@@ -2,7 +2,7 @@
 
 Current deck: **30 PDF pages: 23 main slides and 7 backup slides**.
 Cover date: **1.12.2026**. The assigned talk is eight minutes, equally split
-between Yagiz Koc and Ina Dzingarska. A short spoken route is still required.
+between Yagiz Koc and Ina Dzhingarska. A short spoken route is still required.
 This is a project-concept presentation: PCE/PI-PCE fitting and comparison are presented as future work. Earlier reviews describe earlier versions.
 
 ## Current slide map
