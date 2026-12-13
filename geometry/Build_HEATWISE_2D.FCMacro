@@ -1,0 +1,30 @@
+import FreeCAD as App, Part, os
+from FreeCAD import Vector
+D=App.newDocument('HEATWISE2D')
+L,H=508.,40.
+# Board drawing approximate centers; front to rear.
+centers=[240.,380.]
+def rect(x,y,w,h):
+    p=[Vector(x,y,0),Vector(x+w,y,0),Vector(x+w,y+h,0),Vector(x,y+h,0)]
+    return Part.Face(Part.makePolygon(p+[p[0]]))
+def add(name,shape,color):
+    o=D.addObject('Part::Feature',name); o.Shape=shape
+    o.ViewObject.ShapeColor=color; o.ViewObject.LineColor=(0.15,0.15,0.15)
+    return o
+solids=[]
+for i,c in enumerate(centers,1):
+    cpu=rect(c-22.5,0,45,4)
+    base=rect(c-45,4,90,4)
+    solids.extend([cpu,base]); add('CPU%d'%i,cpu,(0.85,0.25,0.18)); add('SinkBase%d'%i,base,(0.65,0.67,0.72))
+air=rect(0,0,L,H)
+for s in solids: air=air.cut(s)
+add('Air',air,(0.55,0.78,0.95))
+# Fin envelopes are fluid subzones, not additional solid regions.
+g=D.addObject('App::DocumentObjectGroup','FinZoneReferences')
+for i,c in enumerate(centers,1):
+    o=add('FinZone%d'%i,rect(c-45,8,90,24),(0.85,0.65,0.25)); g.addObject(o); o.ViewObject.Visibility=False
+D.recompute()
+assert air.isValid() and len(air.Faces)==1
+assert abs(air.Area+sum(s.Area for s in solids)-L*H)<1e-6
+Gui.activeDocument().activeView().viewTop(); Gui.activeDocument().activeView().fitAll()
+D.saveAs(os.path.join(os.path.expanduser('~'),'HEATWISE_2D.FCStd'))

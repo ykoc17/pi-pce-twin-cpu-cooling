@@ -1,0 +1,8 @@
+HEATWISE 2D geometry — preliminary, reference-informed
+Units: mm. XY plane, z=0. Flow +X. Domain 508 x 40.
+Reference width 165.1 mm (OCP Intel V3.1 board, not measured clear width).
+CPU centers x=240,380; CPU 45 x 4; base 90 x 4; fin envelope 90 x 24.
+Sources: OCP Intel Motherboard V3.1 section 5.2, figure 5-2; HEATWISE D4.1 sections 2.2.1, 2.2.6, 2.2.7; Zenodo 23237930 README. Dataset calls hardware Winterfell; D4.1 calls its model Leopard V3.1. Exact identity and dimensions unverified.
+STEP contains five non-overlapping planar regions: Air, CPU1, CPU2, SinkBase1, SinkBase2. Fin zone STEP is a separate reference overlapping air intentionally; do not mesh as solid. Use conformal partitioned mesh and one cell in z, empty front/back. Fin envelopes require momentum AND thermal closure (e.g. LTNE or calibrated heat transfer coupling); not supplied. Base-only CHT is a debugging baseline, not a validated thermal model.
+Macro generates native FreeCAD document in home directory. Edit dimensions at top and rectangle calls as needed. FreeCAD unavailable in generation environment; macro not executed. STEP generated with OpenCascade via CadQuery; valid planar faces, air area 19240 mm2, CPUs 180 mm2 each, bases 360 mm2 each, total 20320 mm2. No OpenFOAM mesh or simulation verified.
+For representative full-width model, use depth 0.1651 m as provisional effective width; A=0.006604 m2. If Q is total for nine parallel servers with equal split and no bypass, U=Q/(3600*9*A). Verify airflow scope and area. For arbitrary mesh depth d, CPU heat source total per region=(P/18)*d/0.1651, qv=(P/18)/(0.045*0.004*0.1651). This is a homogenized full-width model, not actual CPU volume. Calibrate thermal closure before dataset generation.

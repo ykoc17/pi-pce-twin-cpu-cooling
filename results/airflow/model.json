@@ -1,0 +1,108 @@
+{
+  "selected": "cube_root",
+  "development_cases": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "valid_F": [
+    0.12,
+    0.766
+  ],
+  "observed_bands": {
+    "1": [
+      0.12,
+      0.145
+    ],
+    "2": [
+      0.213,
+      0.266
+    ],
+    "3": [
+      0.338,
+      0.391
+    ],
+    "5": [
+      0.677,
+      0.766
+    ]
+  },
+  "models": {
+    "linear": {
+      "formula": "a+b*F",
+      "coefficients": {
+        "a": 151.636857989346,
+        "b": 309.3203148724475
+      },
+      "min_Q_m3_h": 188.7552957740397,
+      "min_slope": 309.3203148724475,
+      "positive": true,
+      "increasing": true,
+      "mean_case_RMSE": 32.21930446558764
+    },
+    "quadratic": {
+      "formula": "a+b*F+c*F**2",
+      "coefficients": {
+        "a": 106.65949119002943,
+        "b": 593.5258871898156,
+        "c": -324.0150191126351
+      },
+      "min_Q_m3_h": 173.21678137758536,
+      "min_slope": 97.13487790925865,
+      "positive": true,
+      "increasing": true,
+      "mean_case_RMSE": 20.660783469607267
+    },
+    "power": {
+      "formula": "a*F**b",
+      "coefficients": {
+        "a": 421.6017479305068,
+        "b": 0.41885938706535547
+      },
+      "min_Q_m3_h": 173.46378714455045,
+      "min_slope": 206.1816540813764,
+      "positive": true,
+      "increasing": true,
+      "mean_case_RMSE": 5.589456276010477
+    },
+    "cube_root": {
+      "formula": "a+b*cbrt(F)",
+      "coefficients": {
+        "a": -68.06969545611753,
+        "b": 484.4445937127433
+      },
+      "min_Q_m3_h": 170.87892581557975,
+      "min_slope": 192.88732007945498,
+      "positive": true,
+      "increasing": true,
+      "mean_case_RMSE": 3.4697182524769508
+    }
+  },
+  "cleaning": {
+    "development_rows": 999,
+    "invalid_pairs": 0,
+    "invalid_setpoints": 0,
+    "repeated_times": 0
+  },
+  "F": "tunnel_fan_power_raw",
+  "F_unit": "unverified",
+  "Q": "tunnel_airflow_m3_h",
+  "Q_unit": "m3/h",
+  "selection": "lowest equal-case mean RMSE among positive increasing full fits",
+  "estimation": "unweighted least squares in Q on labeled development pairs",
+  "residual": "prediction minus measurement in m3/h",
+  "setpoint": "tunnel_fan_setpoint_fraction",
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1"
+  },
+  "sha256": {
+    "data/raw/ocp_air_cooling_5min.csv": "7a729dcc9d90d1fd7dc0cf761070a2b45ddb367d7710f1e0e92657c32853f1b1",
+    "data/raw/DATA_DICTIONARY.csv": "f054f435214ccfc430f5ca7f70464ff0bb91883dc414efafa791692dbad193e3",
+    "configs/experiments/validation.json": "73df4f25ecf3d8edb3b6546d9c2f783d469f83deeb08f06647bb669818a0c960",
+    "data/derived/development.csv": "5d1b16dc39f3ac5d198daa21de041cb4da581733f1e4a06d1ec86a1b72fb84a3"
+  }
+}

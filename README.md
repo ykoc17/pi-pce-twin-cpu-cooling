@@ -1,5 +1,9 @@
 # thermal-twin
 
+See the [Linux setup and experimental workflow](docs/README.md),
+[validation protocol](docs/validation.md) and [decision register](docs/decisions.md)
+for the CFD extension. The measured-only fits below are historical benchmarks.
+
 A reproducible Python project for a steady-state thermal digital twin using the
 HEATWISE experimental dataset. The project provides dataset loading,
 validation, `thermal-twin inspect`, descriptive exploration with `thermal-twin audit`,
@@ -417,3 +421,6 @@ separation, identifiability of the fourth constant, and reproducible, balanced c
 Dataset provenance, limitations, and column descriptions are provided in the
 existing `data/raw/README.md`, `CASES.csv`, and `DATA_DICTIONARY.csv`. Data files
 are not bundled into the installed Python package.
+
+## TODO
+- Preprocessing: try to have more datapoints

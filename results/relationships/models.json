@@ -1,0 +1,208 @@
+{
+  "development_cases": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "sample_counts": {
+    "fan": 999,
+    "complete_alpha": 984,
+    "windows": 15
+  },
+  "fan_mapping": {
+    "name": "cube_root",
+    "formula": "a+b*cbrt(F)",
+    "coefficients": {
+      "a": -0.1210445935179924,
+      "b": 1.1333945632326807
+    },
+    "valid_F": [
+      0.12,
+      0.766
+    ],
+    "predicted_fraction_range": [
+      0.4379936778469969,
+      0.9159839612389411
+    ],
+    "observed_F_bands": {
+      "1": {
+        "min": 0.12,
+        "max": 0.145
+      },
+      "2": {
+        "min": 0.213,
+        "max": 0.266
+      },
+      "3": {
+        "min": 0.338,
+        "max": 0.391
+      },
+      "5": {
+        "min": 0.677,
+        "max": 0.766
+      }
+    }
+  },
+  "candidates": {
+    "tunnel_fan_setpoint_fraction": {
+      "linear": {
+        "coefficients": {
+          "a": 0.3933864881756388,
+          "b": 0.7224811733249493
+        },
+        "mean_case_RMSE": 0.0789446438455468
+      },
+      "quadratic": {
+        "coefficients": {
+          "a": 0.28384901299951726,
+          "b": 1.4146328717899235,
+          "c": -0.7891032676746217
+        },
+        "mean_case_RMSE": 0.07022823814126548
+      },
+      "power": {
+        "coefficients": {
+          "a": 1.0206303180931628,
+          "b": 0.3941113983944779
+        },
+        "mean_case_RMSE": 0.01257626877488534
+      },
+      "cube_root": {
+        "coefficients": {
+          "a": -0.1210445935179924,
+          "b": 1.1333945632326807
+        },
+        "mean_case_RMSE": 0.007672720579500452
+      }
+    },
+    "alpha": {
+      "equal": {
+        "coefficients": {
+          "intercept": 0.5
+        },
+        "mean_case_RMSE": 0.046341328289692243
+      },
+      "constant": {
+        "coefficients": {
+          "intercept": 0.5324839171153172
+        },
+        "mean_case_RMSE": 0.03674351617544361
+      },
+      "linear": {
+        "coefficients": {
+          "intercept": 0.4925019505156796,
+          "total_cpu_power_W": 3.48133396661682e-05
+        },
+        "mean_case_RMSE": 0.03755736798661417
+      },
+      "quadratic": {
+        "coefficients": {
+          "intercept": 0.5747200641545009,
+          "total_cpu_power_W": -0.0001699447692651637,
+          "P_squared_W2": 1.0083897243687638e-07
+        },
+        "mean_case_RMSE": 0.050014690284119735
+      },
+      "P_inlet": {
+        "coefficients": {
+          "intercept": 0.5160994274379417,
+          "total_cpu_power_W": 3.709440345140132e-05,
+          "server_inlet_air_temp_tunnel_C": -0.0007087557559870438
+        },
+        "mean_case_RMSE": 0.03792095679695895
+      },
+      "P_flow": {
+        "coefficients": {
+          "intercept": 0.5271126101564741,
+          "total_cpu_power_W": 3.715866583835362e-05,
+          "tunnel_airflow_m3_h": -0.00014863168658755976
+        },
+        "mean_case_RMSE": 0.03547897784841824
+      },
+      "P_frequency_gap": {
+        "coefficients": {
+          "intercept": 0.5460279017364795,
+          "total_cpu_power_W": -2.6607387487109996e-05,
+          "cpu1_minus_cpu2_GHz": 0.2982781173844487
+        },
+        "mean_case_RMSE": 0.012218397118032432
+      },
+      "P_cpu2_temp": {
+        "coefficients": {
+          "intercept": 0.548363947075318,
+          "total_cpu_power_W": 9.372931997246048e-05,
+          "cpu2_mean_C": -0.0015654698278189496
+        },
+        "mean_case_RMSE": 0.04484551906271975
+      }
+    },
+    "auxiliary_electrical_power_W": {
+      "constant": {
+        "coefficients": {
+          "intercept": 890.4521217156
+        },
+        "mean_case_RMSE": 315.5355511962996
+      },
+      "proportional": {
+        "coefficients": {
+          "total_cpu_power_W": 0.7644851170295587
+        },
+        "mean_case_RMSE": 108.55870345876568
+      },
+      "linear": {
+        "coefficients": {
+          "intercept": 95.63770521424296,
+          "total_cpu_power_W": 0.6920656137379644
+        },
+        "mean_case_RMSE": 104.124019146795
+      },
+      "quadratic": {
+        "coefficients": {
+          "intercept": -216.0226273275689,
+          "total_cpu_power_W": 1.4682325372515141,
+          "P_squared_W2": -0.0003822455453171804
+        },
+        "mean_case_RMSE": 69.52149117881834
+      }
+    }
+  },
+  "fan_formulas": {
+    "linear": "a+b*F",
+    "quadratic": "a+b*F+c*F**2",
+    "power": "a*F**b",
+    "cube_root": "a+b*cbrt(F)"
+  },
+  "status": "Fan association only for offline use. CPU split and electrical models are study candidates.",
+  "steady_power_range_W": [
+    384.735294118,
+    1786.22580645
+  ],
+  "power_formula": "intercept (zero if omitted) + sum(feature * coefficient); P_squared_W2 = P**2",
+  "alpha_definition": "sum of nine CPU1 powers / total CPU power, complete records only",
+  "diagnostic_only": [
+    "cpu1_minus_cpu2_GHz",
+    "cpu2_mean_C",
+    "tunnel_airflow_m3_h"
+  ],
+  "units": {
+    "tunnel_fan_power_raw": "unverified",
+    "tunnel_fan_setpoint_fraction": "fraction",
+    "alpha": "fraction",
+    "auxiliary_electrical_power_W": "W for nine servers"
+  },
+  "fit": "Unweighted least squares on 5-minute fan records or steady window means for power",
+  "validation": "Leave one development case out; equal-case mean RMSE; error = prediction - measured",
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1"
+  },
+  "sha256": {
+    "data/raw/ocp_air_cooling_5min.csv": "7a729dcc9d90d1fd7dc0cf761070a2b45ddb367d7710f1e0e92657c32853f1b1",
+    "data/raw/DATA_DICTIONARY.csv": "f054f435214ccfc430f5ca7f70464ff0bb91883dc414efafa791692dbad193e3",
+    "configs/experiments/validation.json": "73df4f25ecf3d8edb3b6546d9c2f783d469f83deeb08f06647bb669818a0c960",
+    "data/derived/development.csv": "5d1b16dc39f3ac5d198daa21de041cb4da581733f1e4a06d1ec86a1b72fb84a3"
+  }
+}

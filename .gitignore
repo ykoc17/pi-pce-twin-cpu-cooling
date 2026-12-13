@@ -8,3 +8,8 @@ build/
 dist/
 .coverage
 htmlcov/
+
+.venv-linux/
+runs/cfd/*
+!runs/cfd/.gitkeep
+*:Zone.Identifier
