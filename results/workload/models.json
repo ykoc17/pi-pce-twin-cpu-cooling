@@ -1,0 +1,184 @@
+{
+  "status": "NO-GO: diagnostics only",
+  "rules": {
+    "levels": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "screen_C": 94,
+    "persistent_fraction": 0.5,
+    "paired_deficit": 0.1,
+    "interpretation": "Development plateau screen only. Neither hardware onset nor an operating limit.",
+    "acceptance": [
+      "Require traceable demand or independent validation of its proxy.",
+      "Require multiple cases per retained load for grouped testing and at least one independently tested interior level for continuous use.",
+      "Require independently justified non-throttling limits and a power error budget linked to thermal headroom.",
+      "Withhold approval if any gate is unresolved. Case 4 cannot determine this decision."
+    ]
+  },
+  "units": "proxy fraction, W, degree C, GHz, setpoint fraction",
+  "coefficient_order": "intercept, proxy, optional proxy squared, then diagnostic fields",
+  "diagnostic_fields": {
+    "temperature": [
+      "equilibrium_max_cpu_temp_C"
+    ],
+    "cooling": [
+      "server_inlet_air_temp_tunnel_C",
+      "tunnel_fan_setpoint_fraction"
+    ],
+    "frequency": [
+      "mean_GHz"
+    ],
+    "socket_frequency": [
+      "socket_mean_GHz"
+    ]
+  },
+  "error": "prediction minus measurement in W",
+  "exclusions": "suspected, strong or indeterminate",
+  "models": {
+    "linear": {
+      "kind": "linear",
+      "bounds": [
+        0.0,
+        0.5
+      ],
+      "beta": [
+        454.9355035085331,
+        1871.2293789686669
+      ],
+      "positive": true,
+      "increasing": true
+    },
+    "quadratic": {
+      "kind": "quadratic",
+      "bounds": [
+        0.0,
+        0.5
+      ],
+      "beta": [
+        385.5881077156661,
+        3258.177294826002,
+        -2773.895831714665
+      ],
+      "positive": true,
+      "increasing": true
+    },
+    "idle_power": {
+      "kind": "idle_power",
+      "bounds": [
+        0.0,
+        0.5
+      ],
+      "idle": 385.5881077156667,
+      "a": 1365.2648784324772,
+      "b": 0.5451944613056539,
+      "positive": true,
+      "increasing": true
+    },
+    "piecewise": {
+      "kind": "piecewise",
+      "bounds": [
+        0.0,
+        0.5
+      ],
+      "knots": [
+        [
+          0.0,
+          385.5881077156667
+        ],
+        [
+          0.25,
+          1026.76394194
+        ],
+        [
+          0.5,
+          1321.2027971999998
+        ]
+      ],
+      "positive": true,
+      "increasing": true
+    },
+    "temperature": {
+      "kind": "temperature",
+      "bounds": [
+        0.0,
+        0.5
+      ],
+      "beta": [
+        350.86617128890674,
+        3154.8043400316587,
+        -2686.8408944480575,
+        0.6967981786091924
+      ]
+    },
+    "cooling": {
+      "kind": "cooling",
+      "bounds": [
+        0.0,
+        0.5
+      ],
+      "beta": [
+        369.7297896569613,
+        3252.424687313611,
+        -2764.9687347756085,
+        0.7901274540961395,
+        -19.572623210939838
+      ]
+    },
+    "frequency": {
+      "kind": "frequency",
+      "bounds": [
+        0.0,
+        0.5
+      ],
+      "beta": [
+        3437.1164222513703,
+        3758.074377304894,
+        -2909.1017964197345,
+        -1690.758868876508
+      ]
+    },
+    "socket_frequency": {
+      "kind": "socket_frequency",
+      "bounds": [
+        0.0,
+        0.5
+      ],
+      "beta": [
+        320.48006557972826,
+        3216.723248519414,
+        -2762.1720674123335,
+        46.416289051002316
+      ]
+    }
+  },
+  "training_ids": [
+    "ss_0002",
+    "ss_0003",
+    "ss_0004",
+    "ss_0006",
+    "ss_0007",
+    "ss_0008",
+    "ss_0011",
+    "ss_0012",
+    "ss_0013",
+    "ss_0019"
+  ],
+  "cases": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "method": "OLS or idle-anchored nonlinear LS or level means. One steady window per row.",
+  "definition": "nearest documented band to measured utilisation ratio; no command log",
+  "sha256": {
+    "configs/experiments/workload.json": "9aa42e811ba1933186afb4553c2f3a085b0578cdb7d38cd730af6d9bd0520745",
+    "configs/experiments/validation.json": "73df4f25ecf3d8edb3b6546d9c2f783d469f83deeb08f06647bb669818a0c960",
+    "data/raw/ocp_air_cooling_5min.csv": "7a729dcc9d90d1fd7dc0cf761070a2b45ddb367d7710f1e0e92657c32853f1b1",
+    "data/derived/setpoint/development.csv": "f489a3e7510b7cd350c42efd6345964b2448879ce658a88b43a389b1adcdf351"
+  }
+}

@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from configs.data_config import INPUT_COLUMNS
+from configs.data_config import LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from configs.physics_config import DEFAULT_PHYSICS_CONFIG
 from thermal_twin.physics import PhysicsModel, TARGET_COLUMN
 from thermal_twin.physics_validation import nested_case_review, training_only_diagnostics

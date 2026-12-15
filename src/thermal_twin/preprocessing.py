@@ -15,7 +15,7 @@ import pandas as pd
 
 from configs.data_config import (
     CPU_TEMPERATURE_PATTERN, DEFAULT_DATA_PATH, EXPECTED_CASE_IDS,
-    EXPECTED_CPU_COLUMNS, INPUT_COLUMNS, WORKLOAD_COLUMN,
+    EXPECTED_CPU_COLUMNS, LEGACY_INPUT_COLUMNS as INPUT_COLUMNS, WORKLOAD_COLUMN,
 )
 from configs.preprocessing_config import DEFAULT_PREPROCESSING_CONFIG, PreprocessingConfig
 from thermal_twin.data import DatasetValidationError, load_dataset

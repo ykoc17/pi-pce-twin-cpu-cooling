@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from configs.data_config import INPUT_COLUMNS
+from configs.data_config import LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from thermal_twin.data import (
     DatasetValidationError,
     inspect_dataset,

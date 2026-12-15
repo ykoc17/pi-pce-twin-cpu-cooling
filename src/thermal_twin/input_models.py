@@ -16,7 +16,7 @@ matplotlib.use("Agg")
 import numpy as np
 import uqlab
 
-from configs.data_config import INPUT_COLUMNS
+from configs.data_config import LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from configs.input_config import DEFAULT_INPUT_CONFIG
 
 

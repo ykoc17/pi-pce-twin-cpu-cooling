@@ -19,7 +19,7 @@ import pandas as pd
 from numpy.polynomial.legendre import legder, legval
 from scipy.optimize import LinearConstraint, minimize
 
-from configs.data_config import INPUT_COLUMNS
+from configs.data_config import LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from configs.pce_config import DEFAULT_PCE_CONFIG
 from thermal_twin.data import DatasetValidationError
 from thermal_twin.inputs import load_observations

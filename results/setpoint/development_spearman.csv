@@ -1,0 +1,4 @@
+,total_cpu_power_W,server_inlet_air_temp_tunnel_C,tunnel_fan_setpoint_fraction
+total_cpu_power_W,1,0.265713010251,-0.0285714285714
+server_inlet_air_temp_tunnel_C,0.265713010251,1,0.847409059718
+tunnel_fan_setpoint_fraction,-0.0285714285714,0.847409059718,1

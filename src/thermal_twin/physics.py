@@ -21,7 +21,7 @@ import pandas as pd
 from scipy.optimize import least_squares
 from scipy.stats import qmc
 
-from configs.data_config import DEFAULT_DATA_PATH, INPUT_COLUMNS
+from configs.data_config import DEFAULT_DATA_PATH, LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from configs.physics_config import DEFAULT_PHYSICS_CONFIG, PhysicsConfig
 from thermal_twin.data import DatasetValidationError
 from thermal_twin.inputs import load_observations, uniform_parameters

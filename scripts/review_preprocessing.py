@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from configs.data_config import INPUT_COLUMNS
+from configs.data_config import LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from configs.preprocessing_config import DEFAULT_PREPROCESSING_CONFIG as CONFIG
 from thermal_twin.preprocessing import CPU_COLUMNS, TARGET_COLUMN, extract_steady_states
 

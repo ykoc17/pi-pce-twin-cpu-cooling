@@ -1,3 +1,5 @@
+> Historical Stage I analysis. The [measured S migration](setpoint.md) supersedes the input contract and fan mapping.
+
 # Tunnel airflow from the experimental fan signal
 
 For the three-input twin, retain F as the independent fan coordinate. Use this development estimate internally for tunnel volume flow in m³/h.

@@ -1,0 +1,326 @@
+{
+  "ordinary_1": {
+    "degree": 1,
+    "method": "ordinary",
+    "lower": [
+      384.735294118,
+      25.0,
+      0.43509090909090903
+    ],
+    "upper": [
+      1786.22580645,
+      45.0555555556,
+      0.9021428571428572
+    ],
+    "powers": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "coefficients": [
+      75.59162115746732,
+      -5.365817065568306,
+      4.267199673984861,
+      14.490687471422655
+    ],
+    "diagnostics": {
+      "rows": 15,
+      "coefficients": 4,
+      "design_rank": 4,
+      "design_condition": 4.86764239653049,
+      "solver": "numpy.linalg.lstsq",
+      "iterations": 0,
+      "minimum_signed_derivative_normalized_C": 7.391006641383129,
+      "monotonicity_tolerance_C": 1e-06,
+      "synthetic_temperature_targets": 0,
+      "regularization": "none"
+    },
+    "reference_moments": {
+      "mean_C": 75.59162115746732,
+      "variance_C2": 256.9810092332461
+    },
+    "input_order": [
+      "total_cpu_power_W",
+      "server_inlet_air_temp_tunnel_C",
+      "tunnel_fan_setpoint_fraction"
+    ]
+  },
+  "monotonicity_1": {
+    "degree": 1,
+    "method": "monotonicity",
+    "lower": [
+      384.735294118,
+      25.0,
+      0.43509090909090903
+    ],
+    "upper": [
+      1786.22580645,
+      45.0555555556,
+      0.9021428571428572
+    ],
+    "powers": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "coefficients": [
+      75.59162115746732,
+      -5.365817065568306,
+      4.267199673984861,
+      14.490687471422655
+    ],
+    "diagnostics": {
+      "rows": 15,
+      "coefficients": 4,
+      "design_rank": 4,
+      "design_condition": 4.86764239653049,
+      "solver": "numpy.linalg.lstsq",
+      "iterations": 0,
+      "minimum_signed_derivative_normalized_C": 7.391006641383129,
+      "monotonicity_tolerance_C": 1e-06,
+      "synthetic_temperature_targets": 0,
+      "regularization": "none"
+    },
+    "reference_moments": {
+      "mean_C": 75.59162115746732,
+      "variance_C2": 256.9810092332461
+    },
+    "input_order": [
+      "total_cpu_power_W",
+      "server_inlet_air_temp_tunnel_C",
+      "tunnel_fan_setpoint_fraction"
+    ]
+  },
+  "ordinary_2": {
+    "degree": 2,
+    "method": "ordinary",
+    "lower": [
+      384.735294118,
+      25.0,
+      0.43509090909090903
+    ],
+    "upper": [
+      1786.22580645,
+      45.0555555556,
+      0.9021428571428572
+    ],
+    "powers": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ]
+    ],
+    "coefficients": [
+      40.453553228502464,
+      -28.06106857613578,
+      26.651515406288276,
+      13.175517541868501,
+      -14.952420370881285,
+      31.60438367984067,
+      -10.5392943806326,
+      -0.21878894420853118,
+      -0.38995410089135324,
+      -3.0064186160241713
+    ],
+    "diagnostics": {
+      "rows": 15,
+      "coefficients": 10,
+      "design_rank": 10,
+      "design_condition": 821.8406096960236,
+      "solver": "numpy.linalg.lstsq",
+      "iterations": 0,
+      "minimum_signed_derivative_normalized_C": -147.1702065159355,
+      "monotonicity_tolerance_C": 1e-06,
+      "synthetic_temperature_targets": 0,
+      "regularization": "none"
+    },
+    "reference_moments": {
+      "mean_C": 40.453553228502464,
+      "variance_C2": 3014.048260051746
+    },
+    "input_order": [
+      "total_cpu_power_W",
+      "server_inlet_air_temp_tunnel_C",
+      "tunnel_fan_setpoint_fraction"
+    ]
+  },
+  "monotonicity_2": {
+    "degree": 2,
+    "method": "monotonicity",
+    "lower": [
+      384.735294118,
+      25.0,
+      0.43509090909090903
+    ],
+    "upper": [
+      1786.22580645,
+      45.0555555556,
+      0.9021428571428572
+    ],
+    "powers": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ]
+    ],
+    "coefficients": [
+      76.86378606661896,
+      -4.6134938585487415,
+      4.302294962708645,
+      14.55171389111761,
+      0.11710234306844973,
+      0.1478021571288415,
+      -5.1700969290622426e-17,
+      0.9532477652283854,
+      -2.336128997724166,
+      -2.286182361490886
+    ],
+    "diagnostics": {
+      "rows": 15,
+      "coefficients": 10,
+      "design_rank": 10,
+      "design_condition": 821.8406096960236,
+      "solver": "SciPy SLSQP; convex quadratic objective, linear inequalities",
+      "iterations": 17,
+      "minimum_signed_derivative_normalized_C": -3.552713678800501e-15,
+      "monotonicity_tolerance_C": 1e-06,
+      "synthetic_temperature_targets": 0,
+      "regularization": "none"
+    },
+    "reference_moments": {
+      "mean_C": 76.86378606661896,
+      "variance_C2": 263.1748129202771
+    },
+    "input_order": [
+      "total_cpu_power_W",
+      "server_inlet_air_temp_tunnel_C",
+      "tunnel_fan_setpoint_fraction"
+    ]
+  }
+}

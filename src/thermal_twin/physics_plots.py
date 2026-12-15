@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
 
-from configs.data_config import INPUT_COLUMNS
+from configs.data_config import LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from thermal_twin.inputs_plots import AXIS_LABELS, CASE_COLORS, _save
 from thermal_twin.preprocessing import TARGET_COLUMN
 

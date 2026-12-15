@@ -1,0 +1,44 @@
+{
+  "inputs": [
+    "total_cpu_power_W",
+    "server_inlet_air_temp_tunnel_C",
+    "tunnel_fan_setpoint_fraction"
+  ],
+  "units": [
+    "W",
+    "degC",
+    "fraction"
+  ],
+  "missing_or_invalid_S": 0,
+  "observations": 19,
+  "bounds": {
+    "development": {
+      "total_cpu_power_W": {
+        "min": 384.735294118,
+        "max": 1786.22580645
+      },
+      "server_inlet_air_temp_tunnel_C": {
+        "min": 25.0,
+        "max": 45.0555555556
+      },
+      "tunnel_fan_setpoint_fraction": {
+        "min": 0.43509090909090903,
+        "max": 0.9021428571428572
+      }
+    },
+    "full_descriptive": {
+      "total_cpu_power_W": {
+        "min": 384.735294118,
+        "max": 1786.22580645
+      },
+      "server_inlet_air_temp_tunnel_C": {
+        "min": 25.0,
+        "max": 45.0555555556
+      },
+      "tunnel_fan_setpoint_fraction": {
+        "min": 0.43509090909090903,
+        "max": 0.9021428571428572
+      }
+    }
+  }
+}

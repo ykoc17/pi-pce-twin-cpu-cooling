@@ -1,5 +1,13 @@
 # thermal-twin
 
+[Stage II geometry and mesh review](docs/mesh.md) covers the CAD audit, OpenFOAM setup and three verified grids. Thermal simulation is pending manual review.
+
+[Cooling-control decision and workload feasibility](docs/workload.md) · Workload migration is NO-GO. External CPU power and inlet temperature are disturbances. Only S is optimized to minimize cooling effort under the proposed thermal constraint. Reproduce the study with `python -m thermal_twin.workload`.
+
+The active twin uses total CPU power, measured inlet temperature and measured tunnel setpoint S. Run `thermal-twin setpoint` from the repository root in the Linux environment. See the [migration report and roadmap](docs/setpoint.md), [canonical schema](configs/twin.json) and [current presentation](presentation/pdf/heatwise-thermal-twin-shortened.pdf). Case 4 remains reserved.
+
+## Stage I archive (raw F)
+
 See the [Linux setup and experimental workflow](docs/README.md),
 [validation protocol](docs/validation.md) and [decision register](docs/decisions.md)
 for the CFD extension. The measured-only fits below are historical benchmarks.
@@ -8,7 +16,7 @@ A reproducible Python project for a steady-state thermal digital twin using the
 HEATWISE experimental dataset. The project provides dataset loading,
 validation, `thermal-twin inspect`, descriptive exploration with `thermal-twin audit`,
 steady-state preprocessing, input reference models with `thermal-twin inputs`, and
-measured-target PCE fitting with `thermal-twin fit-pce`. The current method compares
+measured-target PCE fitting with `thermal-twin fit-pce`. The historical method compares
 ordinary PCE with **PCE with monotonicity constraints**, using the same 19 observations.
 No synthetic temperature targets enter either fit. Operational uncertainty,
 Sobol analysis and constrained control remain future work.

@@ -1,0 +1,5 @@
+observation_id,case_id,total_cpu_power_W,server_inlet_air_temp_tunnel_C,tunnel_fan_setpoint_fraction,inside_box,inside_hull
+ss_0014,4,1711.95833333,45,0.784458333333,True,False
+ss_0015,4,1317,45,0.793777777778,True,True
+ss_0016,4,1030.4,45.0066666667,0.799666666667,True,True
+ss_0017,4,388.681818182,44.9818181818,0.818386363636,True,False

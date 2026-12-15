@@ -10,7 +10,7 @@ from dataclasses import asdict
 
 import pandas as pd
 
-from configs.data_config import INPUT_COLUMNS
+from configs.data_config import LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from configs.physics_config import DEFAULT_PHYSICS_CONFIG
 from thermal_twin.inputs import uniform_parameters
 from thermal_twin.physics import (

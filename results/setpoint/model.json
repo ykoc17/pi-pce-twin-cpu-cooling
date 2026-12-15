@@ -1,0 +1,183 @@
+{
+  "selected": "power",
+  "development_cases": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "observed_bands": {
+    "1": [
+      0.434,
+      0.492
+    ],
+    "2": [
+      0.561,
+      0.618
+    ],
+    "3": [
+      0.662,
+      0.722
+    ],
+    "5": [
+      0.865,
+      0.916
+    ]
+  },
+  "models": {
+    "linear": {
+      "formula": "a+b*S",
+      "coefficients": {
+        "a": -16.2835578984804,
+        "b": 427.35274922968705
+      },
+      "min_Q_m3_h": 169.18753526720377,
+      "min_slope": 427.35274922968705,
+      "positive": true,
+      "increasing": true,
+      "mean_case_RMSE": 3.1226230958782435
+    },
+    "quadratic": {
+      "formula": "a+b*S+c*S**2",
+      "coefficients": {
+        "a": -5.793583347394944,
+        "b": 394.3770021648675,
+        "c": 24.481627782896194
+      },
+      "min_Q_m3_h": 169.97729707483273,
+      "min_slope": 415.6270550804214,
+      "positive": true,
+      "increasing": true,
+      "mean_case_RMSE": 7.0090671133555915
+    },
+    "power": {
+      "formula": "a*S**b",
+      "coefficients": {
+        "a": 412.622691456992,
+        "b": 1.0633228698847015
+      },
+      "min_Q_m3_h": 169.85864150967106,
+      "min_slope": 416.16262249949335,
+      "positive": true,
+      "increasing": true,
+      "mean_case_RMSE": 2.62795569607666
+    },
+    "cube_root": {
+      "formula": "a+b*cbrt(S)",
+      "coefficients": {
+        "a": -563.5541845383567,
+        "b": 958.5749339673189
+      },
+      "min_Q_m3_h": 162.19960383882926,
+      "min_slope": 338.77225202464695,
+      "positive": true,
+      "increasing": true,
+      "mean_case_RMSE": 14.845483188329322
+    }
+  },
+  "valid_S": [
+    0.434,
+    0.916
+  ],
+  "predictor": "tunnel_fan_setpoint_fraction",
+  "unit": "fraction",
+  "output": "tunnel_airflow_m3_h",
+  "n": 999,
+  "selection": "minimum equal-case mean RMSE among positive increasing candidates",
+  "estimator": "unweighted least squares in m3/h",
+  "comparison_F": {
+    "selected": "cube_root",
+    "development_cases": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "valid_F": [
+      0.12,
+      0.766
+    ],
+    "observed_bands": {
+      "1": [
+        0.12,
+        0.145
+      ],
+      "2": [
+        0.213,
+        0.266
+      ],
+      "3": [
+        0.338,
+        0.391
+      ],
+      "5": [
+        0.677,
+        0.766
+      ]
+    },
+    "models": {
+      "linear": {
+        "formula": "a+b*F",
+        "coefficients": {
+          "a": 151.636857989346,
+          "b": 309.3203148724475
+        },
+        "min_Q_m3_h": 188.7552957740397,
+        "min_slope": 309.3203148724475,
+        "positive": true,
+        "increasing": true,
+        "mean_case_RMSE": 32.21930446558764
+      },
+      "quadratic": {
+        "formula": "a+b*F+c*F**2",
+        "coefficients": {
+          "a": 106.65949119002943,
+          "b": 593.5258871898156,
+          "c": -324.0150191126351
+        },
+        "min_Q_m3_h": 173.21678137758536,
+        "min_slope": 97.13487790925865,
+        "positive": true,
+        "increasing": true,
+        "mean_case_RMSE": 20.660783469607267
+      },
+      "power": {
+        "formula": "a*F**b",
+        "coefficients": {
+          "a": 421.6017479305068,
+          "b": 0.41885938706535547
+        },
+        "min_Q_m3_h": 173.46378714455045,
+        "min_slope": 206.1816540813764,
+        "positive": true,
+        "increasing": true,
+        "mean_case_RMSE": 5.589456276010477
+      },
+      "cube_root": {
+        "formula": "a+b*cbrt(F)",
+        "coefficients": {
+          "a": -68.06969545611753,
+          "b": 484.4445937127433
+        },
+        "min_Q_m3_h": 170.87892581557975,
+        "min_slope": 192.88732007945498,
+        "positive": true,
+        "increasing": true,
+        "mean_case_RMSE": 3.4697182524769508
+      }
+    }
+  },
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1"
+  },
+  "sha256": {
+    "data/raw/ocp_air_cooling_5min.csv": "7a729dcc9d90d1fd7dc0cf761070a2b45ddb367d7710f1e0e92657c32853f1b1",
+    "configs/experiments/validation.json": "73df4f25ecf3d8edb3b6546d9c2f783d469f83deeb08f06647bb669818a0c960",
+    "data/raw/CASES.csv": "814a806918a52941158afdda375b7e4841c4ef42ac973d7c37abcfb718859659",
+    "data/raw/DATA_DICTIONARY.csv": "f054f435214ccfc430f5ca7f70464ff0bb91883dc414efafa791692dbad193e3",
+    "data/derived/development.csv": "5d1b16dc39f3ac5d198daa21de041cb4da581733f1e4a06d1ec86a1b72fb84a3"
+  }
+}

@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from configs.data_config import INPUT_COLUMNS, WORKLOAD_COLUMN
+from configs.data_config import LEGACY_INPUT_COLUMNS as INPUT_COLUMNS, WORKLOAD_COLUMN
 from configs.preprocessing_config import DEFAULT_PREPROCESSING_CONFIG, PreprocessingConfig
 from thermal_twin.cli import main
 from thermal_twin.data import DatasetValidationError

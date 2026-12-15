@@ -1,0 +1,364 @@
+{
+  "configuration": {
+    "units": "mm",
+    "depth": 165.1,
+    "x": [
+      0,
+      195,
+      217.5,
+      262.5,
+      285,
+      335,
+      357.5,
+      402.5,
+      425,
+      508
+    ],
+    "y": [
+      0,
+      4,
+      8,
+      32,
+      40
+    ],
+    "nx": [
+      130,
+      30,
+      60,
+      30,
+      40,
+      30,
+      60,
+      30,
+      56
+    ],
+    "ny": [
+      8,
+      8,
+      24,
+      12
+    ],
+    "levels": {
+      "coarse": 1,
+      "medium": 2,
+      "fine": 4
+    }
+  },
+  "cad_mm2": {
+    "Air": 19240.0,
+    "CPU1": 180.0,
+    "SinkBase1": 360.0,
+    "FinZone1": 2160.0,
+    "CPU2": 180.0,
+    "SinkBase2": 360.0,
+    "FinZone2": 2160.0
+  },
+  "levels": {
+    "coarse": {
+      "regions": {
+        "Air": {
+          "cells": 21352,
+          "volume_m3": 0.0031765240000002,
+          "min_dx_m": 0.00075,
+          "min_dy_m": 0.0005,
+          "min_cell_m3": 6.1912499999993e-08,
+          "max_aspect": 3.0,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 4.4408920985005e-13
+        },
+        "CPU1": {
+          "cells": 480,
+          "volume_m3": 2.9718e-05,
+          "min_dx_m": 0.00075,
+          "min_dy_m": 0.0005,
+          "min_cell_m3": 6.1912499999996e-08,
+          "max_aspect": 1.5000000000001,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 2.2204460492499e-13
+        },
+        "SinkBase1": {
+          "cells": 960,
+          "volume_m3": 5.9436e-05,
+          "min_dx_m": 0.00075,
+          "min_dy_m": 0.0005,
+          "min_cell_m3": 6.1912499999995e-08,
+          "max_aspect": 1.5000000000001,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 2.9605947323336e-13
+        },
+        "CPU2": {
+          "cells": 480,
+          "volume_m3": 2.9718e-05,
+          "min_dx_m": 0.00075,
+          "min_dy_m": 0.0005,
+          "min_cell_m3": 6.1912499999996e-08,
+          "max_aspect": 1.5000000000001,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 2.9605947323336e-13
+        },
+        "SinkBase2": {
+          "cells": 960,
+          "volume_m3": 5.9436e-05,
+          "min_dx_m": 0.00075,
+          "min_dy_m": 0.0005,
+          "min_cell_m3": 6.1912499999993e-08,
+          "max_aspect": 1.5000000000001,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 2.960595438194e-13
+        }
+      },
+      "interfaces": {
+        "Air_to_CPU1": {
+          "faces": 16,
+          "area_m2": 0.0013208
+        },
+        "Air_to_SinkBase1": {
+          "faces": 196,
+          "area_m2": 0.02360929999999999
+        },
+        "CPU1_to_SinkBase1": {
+          "faces": 60,
+          "area_m2": 0.007429500000000002
+        },
+        "Air_to_CPU2": {
+          "faces": 16,
+          "area_m2": 0.0013208
+        },
+        "Air_to_SinkBase2": {
+          "faces": 196,
+          "area_m2": 0.023609299999999986
+        },
+        "CPU2_to_SinkBase2": {
+          "faces": 60,
+          "area_m2": 0.0074295000000000055
+        }
+      },
+      "openings_m2": {
+        "inlet": 0.0066040000000000005,
+        "outlet": 0.0066040000000000005
+      },
+      "air_zones": {
+        "FinZone1": {
+          "cells": 2880,
+          "volume_m3": 0.00035661599999999
+        },
+        "FinZone2": {
+          "cells": 2880,
+          "volume_m3": 0.00035661599999999
+        }
+      },
+      "total_cells": 24232,
+      "seconds": {
+        "blockMesh": 0.3033,
+        "split": 0.4072,
+        "zones": 0.1426,
+        "checkMesh": 0.5878
+      },
+      "generation_s": 0.8531
+    },
+    "medium": {
+      "regions": {
+        "Air": {
+          "cells": 85408,
+          "volume_m3": 0.0031765240000026,
+          "min_dx_m": 0.000375,
+          "min_dy_m": 0.00025,
+          "min_cell_m3": 1.5478124999997e-08,
+          "max_aspect": 3.0,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 1.0362081764842e-12
+        },
+        "CPU1": {
+          "cells": 1920,
+          "volume_m3": 2.9718e-05,
+          "min_dx_m": 0.000375,
+          "min_dy_m": 0.00025,
+          "min_cell_m3": 1.5478124999998e-08,
+          "max_aspect": 1.5000000000001,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 5.9211894646673e-13
+        },
+        "SinkBase1": {
+          "cells": 3840,
+          "volume_m3": 5.9435999999998e-05,
+          "min_dx_m": 0.000375,
+          "min_dy_m": 0.00025,
+          "min_cell_m3": 1.5478124999997e-08,
+          "max_aspect": 1.5000000000001,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 5.9211894646655e-13
+        },
+        "CPU2": {
+          "cells": 1920,
+          "volume_m3": 2.9718e-05,
+          "min_dx_m": 0.000375,
+          "min_dy_m": 0.00025,
+          "min_cell_m3": 1.5478124999996e-08,
+          "max_aspect": 1.5000000000001,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 8.8817844322852e-13
+        },
+        "SinkBase2": {
+          "cells": 3840,
+          "volume_m3": 5.9435999999999e-05,
+          "min_dx_m": 0.000375,
+          "min_dy_m": 0.00025,
+          "min_cell_m3": 1.5478124999996e-08,
+          "max_aspect": 1.5000000000001,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 8.8817844322855e-13
+        }
+      },
+      "interfaces": {
+        "Air_to_CPU1": {
+          "faces": 32,
+          "area_m2": 0.0013208
+        },
+        "Air_to_SinkBase1": {
+          "faces": 392,
+          "area_m2": 0.023609299999999986
+        },
+        "CPU1_to_SinkBase1": {
+          "faces": 120,
+          "area_m2": 0.007429500000000002
+        },
+        "Air_to_CPU2": {
+          "faces": 32,
+          "area_m2": 0.0013208
+        },
+        "Air_to_SinkBase2": {
+          "faces": 392,
+          "area_m2": 0.02360929999999998
+        },
+        "CPU2_to_SinkBase2": {
+          "faces": 120,
+          "area_m2": 0.0074295000000000055
+        }
+      },
+      "openings_m2": {
+        "inlet": 0.006604,
+        "outlet": 0.006604
+      },
+      "air_zones": {
+        "FinZone1": {
+          "cells": 11520,
+          "volume_m3": 0.00035661600000007
+        },
+        "FinZone2": {
+          "cells": 11520,
+          "volume_m3": 0.00035661600000007
+        }
+      },
+      "total_cells": 96928,
+      "seconds": {
+        "blockMesh": 1.208,
+        "split": 2.323,
+        "zones": 0.6714,
+        "checkMesh": 3.4551
+      },
+      "generation_s": 4.2024
+    },
+    "fine": {
+      "regions": {
+        "Air": {
+          "cells": 341632,
+          "volume_m3": 0.0031765239999943,
+          "min_dx_m": 0.0001875,
+          "min_dy_m": 0.000125,
+          "min_cell_m3": 3.8695312499982e-09,
+          "max_aspect": 3.0000000000001,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 1.7763568864576e-12
+        },
+        "CPU1": {
+          "cells": 7680,
+          "volume_m3": 2.9718000000002e-05,
+          "min_dx_m": 0.0001875,
+          "min_dy_m": 0.000125,
+          "min_cell_m3": 3.8695312499986e-09,
+          "max_aspect": 1.5000000000001,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 8.8817844322879e-13
+        },
+        "SinkBase1": {
+          "cells": 15360,
+          "volume_m3": 5.9436000000014e-05,
+          "min_dx_m": 0.0001875,
+          "min_dy_m": 0.000125,
+          "min_cell_m3": 3.8695312499986e-09,
+          "max_aspect": 1.5000000000001,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 1.4802973802822e-12
+        },
+        "CPU2": {
+          "cells": 7680,
+          "volume_m3": 2.9718000000001e-05,
+          "min_dx_m": 0.0001875,
+          "min_dy_m": 0.000125,
+          "min_cell_m3": 3.8695312499978e-09,
+          "max_aspect": 1.5000000000001,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 1.7763568511645e-12
+        },
+        "SinkBase2": {
+          "cells": 15360,
+          "volume_m3": 5.9436000000012e-05,
+          "min_dx_m": 0.0001875,
+          "min_dy_m": 0.000125,
+          "min_cell_m3": 3.8695312499978e-09,
+          "max_aspect": 1.5000000000001,
+          "max_nonorth_deg": 0.0,
+          "max_skew": 1.7763568511645e-12
+        }
+      },
+      "interfaces": {
+        "Air_to_CPU1": {
+          "faces": 64,
+          "area_m2": 0.0013208
+        },
+        "Air_to_SinkBase1": {
+          "faces": 784,
+          "area_m2": 0.023609299999999986
+        },
+        "CPU1_to_SinkBase1": {
+          "faces": 240,
+          "area_m2": 0.007429500000000002
+        },
+        "Air_to_CPU2": {
+          "faces": 64,
+          "area_m2": 0.0013208
+        },
+        "Air_to_SinkBase2": {
+          "faces": 784,
+          "area_m2": 0.023609299999999982
+        },
+        "CPU2_to_SinkBase2": {
+          "faces": 240,
+          "area_m2": 0.007429500000000006
+        }
+      },
+      "openings_m2": {
+        "inlet": 0.006603999999999999,
+        "outlet": 0.006603999999999999
+      },
+      "air_zones": {
+        "FinZone1": {
+          "cells": 46080,
+          "volume_m3": 0.00035661600000012
+        },
+        "FinZone2": {
+          "cells": 46080,
+          "volume_m3": 0.00035661600000012
+        }
+      },
+      "total_cells": 387712,
+      "seconds": {
+        "blockMesh": 5.6812,
+        "split": 10.302,
+        "zones": 3.2995,
+        "checkMesh": 10.8366
+      },
+      "generation_s": 19.2827
+    }
+  }
+}

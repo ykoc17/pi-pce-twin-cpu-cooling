@@ -1,0 +1,22 @@
+{
+  "input_order": [
+    "total_cpu_power_W",
+    "server_inlet_air_temp_tunnel_C",
+    "tunnel_fan_setpoint_fraction"
+  ],
+  "reference": "independent uniform design only",
+  "marginals": {
+    "total_cpu_power_W": [
+      384.735294118,
+      1786.22580645
+    ],
+    "server_inlet_air_temp_tunnel_C": [
+      25.0,
+      45.0555555556
+    ],
+    "tunnel_fan_setpoint_fraction": [
+      0.43509090909090903,
+      0.9021428571428572
+    ]
+  }
+}

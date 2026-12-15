@@ -1,0 +1,536 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _bd2b6720-20260127 OPENFOAM=2512 version=2512
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -constant -allRegions -allGeometry -allTopology
+Date   : Dec 15 2026
+Time   : 13:39:12
+I/O    : uncollated
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Using all regions: (Air CPU1 SinkBase1 CPU2 SinkBase2)
+Create mesh Air for time = constant
+Create mesh CPU1 for time = constant
+Create mesh SinkBase1 for time = constant
+Create mesh CPU2 for time = constant
+Create mesh SinkBase2 for time = constant
+
+Check mesh...
+    Enabling all (cell, face, edge, point) topology checks.
+    Enabling all geometry checks.
+
+Time = constant
+
+Mesh stats Air
+    points:           44046
+    internal points:  0
+    edges:            108771
+    internal edges:   20683
+    internal edges using one boundary point:   0
+    internal edges using two boundary points:  20683
+    faces:            86078
+    internal faces:   42034
+    cells:            21352
+    faces per cell:   6
+    boundary patches: 9
+    point zones:      0
+    face zones:       0
+    cell zones:       7
+
+Overall number of cells of each type:
+    hexahedra:     21352
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Topological cell zip-up check OK.
+    Face-face connectivity OK.
+  <<Writing 12 cells with two non-boundary faces to set twoInternalFacesCells
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points     Surface topology  Bounding box
+    frontBack           42704    44046    ok (non-closed singly connected)   (0 0 0) (0.508 0.04 0.1651)
+    inlet               52       106      ok (non-closed singly connected)   (0 0 0) (0 0.04 0.1651)
+    bottom              346      698      ok (non-closed singly connected)   (0 0 0) (0.508 0 0.1651)
+    outlet              52       106      ok (non-closed singly connected)   (0.508 0 0) (0.508 0.04 0.1651)
+    top                 466      934      ok (non-closed singly connected)   (0 0.04 0) (0.508 0.04 0.1651)
+    Air_to_SinkBase1    196      394      ok (non-closed singly connected)   (0.195 0.004 0) (0.285 0.008 0.1651)
+    Air_to_CPU1         16       36       ok (non-closed singly connected)   (0.2175 0 0) (0.2625 0.004 0.1651)
+    Air_to_SinkBase2    196      394      ok (non-closed singly connected)   (0.335 0.004 0) (0.425 0.008 0.1651)
+    Air_to_CPU2         16       36       ok (non-closed singly connected)   (0.3575 0 0) (0.4025 0.004 0.1651)
+    ".*"                44044    44046    ok (closed singly connected)       (0 0 0) (0.508 0.04 0.1651)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    Air                 21352        44046        0.0031765240000002 (0 0 0) (0.508 0.04 0.1651)
+    CPU1                0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    CPU2                0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    SinkBase1           0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    SinkBase2           0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    FinZone1            2880         6050         0.00035661599999999 (0.195 0.008 0) (0.285 0.032 0.1651)
+    FinZone2            2880         6050         0.00035661599999999 (0.335 0.008 0) (0.425 0.032 0.1651)
+  <<Writing 5760 cells that are in multiple zones to set multiZoneCells
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (0 0 0) (0.508 0.04 0.1651)
+    Mesh has 2 geometric (non-empty/wedge) directions (1 1 0)
+    Mesh has 2 solution (non-empty) directions (1 1 0)
+    All edges aligned with or perpendicular to non-empty directions.
+    Boundary openness (-2.6100371128312e-17 8.2839381997452e-16 1.0716382927648e-16) OK.
+    Max cell openness = 1.4117215787572e-16 OK.
+    Max aspect ratio = 3 OK.
+    Minimum face area = 3.7499999999999e-07. Maximum face area = 0.00024765.  Face area magnitudes OK.
+    Min volume = 6.1912499999993e-08. Max volume = 2.4765e-07.  Total volume = 0.0031765240000002.  Cell volumes OK.
+    Mesh non-orthogonality Max: 0 average: 0
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 4.4408920985005e-13 OK.
+    Coupled point location match (average 0) OK.
+    Face tets OK.
+    Min/max edge length = 0.0005 0.1651 OK.
+    All angles in faces OK.
+    Face flatness (1 = flat, 0 = butterfly) : min = 1  average = 1
+    All face flatness OK.
+    Cell determinant (wellposedness) : minimum: 0.0703125 average: 0.42216319844496
+    Cell determinant check OK.
+    Concave cell check OK.
+    Face interpolation weight : minimum: 0.3333333333333 average: 0.49738744825612
+    Face interpolation weight check OK.
+    Face volume ratio : minimum: 0.49999999999998 average: 0.99173839574859
+    Face volume ratio check OK.
+AMI: Patch source faces: 196
+AMI: Patch target faces: 196
+AMI: Patch source sum(weights) min:1 max:1 average:1
+AMI: Patch target sum(weights) min:1 max:1 average:1
+AMI: Patch source faces: 16
+AMI: Patch target faces: 16
+AMI: Patch source sum(weights) min:1 max:1 average:1
+AMI: Patch target sum(weights) min:1 max:1 average:1
+AMI: Patch source faces: 196
+AMI: Patch target faces: 196
+AMI: Patch source sum(weights) min:1 max:1 average:1
+AMI: Patch target sum(weights) min:1 max:1 average:1
+AMI: Patch source faces: 16
+AMI: Patch target faces: 16
+AMI: Patch source sum(weights) min:1 max:1 average:1
+AMI: Patch target sum(weights) min:1 max:1 average:1
+
+Mesh OK.
+
+Mesh stats CPU1
+    points:           1098
+    internal points:  0
+    edges:            2605
+    internal edges:   413
+    internal edges using one boundary point:   0
+    internal edges using two boundary points:  413
+    faces:            1988
+    internal faces:   892
+    cells:            480
+    faces per cell:   6
+    boundary patches: 4
+    point zones:      0
+    face zones:       0
+    cell zones:       5
+
+Overall number of cells of each type:
+    hexahedra:     480
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Topological cell zip-up check OK.
+    Face-face connectivity OK.
+  <<Writing 4 cells with two non-boundary faces to set twoInternalFacesCells
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points     Surface topology  Bounding box
+    frontBack           960      1098     ok (non-closed singly connected)   (0.2175 0 0) (0.2625 0.004 0.1651)
+    bottom              60       122      ok (non-closed singly connected)   (0.2175 0 0) (0.2625 0 0.1651)
+    CPU1_to_Air         16       36       ok (non-closed singly connected)   (0.2175 0 0) (0.2625 0.004 0.1651)
+    CPU1_to_SinkBase1   60       122      ok (non-closed singly connected)   (0.2175 0.004 0) (0.2625 0.004 0.1651)
+    ".*"                1096     1098     ok (closed singly connected)       (0.2175 0 0) (0.2625 0.004 0.1651)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    Air                 0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    CPU1                480          1098         2.9718e-05   (0.2175 0 0) (0.2625 0.004 0.1651)
+    CPU2                0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    SinkBase1           0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    SinkBase2           0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (0.2175 0 0) (0.2625 0.004 0.1651)
+    Mesh has 2 geometric (non-empty/wedge) directions (1 1 0)
+    Mesh has 2 solution (non-empty) directions (1 1 0)
+    All edges aligned with or perpendicular to non-empty directions.
+    Boundary openness (4.0969440851972e-18 2.6220442145262e-17 -1.0150178971076e-16) OK.
+    Max cell openness = 8.2086778655777e-17 OK.
+    Max aspect ratio = 1.5000000000001 OK.
+    Minimum face area = 3.7499999999999e-07. Maximum face area = 0.000123825.  Face area magnitudes OK.
+    Min volume = 6.1912499999996e-08. Max volume = 6.1912500000004e-08.  Total volume = 2.9718e-05.  Cell volumes OK.
+    Mesh non-orthogonality Max: 0 average: 0
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 2.2204460492499e-13 OK.
+    Coupled point location match (average 0) OK.
+    Face tets OK.
+    Min/max edge length = 0.0005 0.1651 OK.
+    All angles in faces OK.
+    Face flatness (1 = flat, 0 = butterfly) : min = 1  average = 1
+    All face flatness OK.
+    Cell determinant (wellposedness) : minimum: 0.1152 average: 0.41286513969196
+    Cell determinant check OK.
+    Concave cell check OK.
+    Face interpolation weight : minimum: 0.49999999999987 average: 0.49999999999998
+    Face interpolation weight check OK.
+    Face volume ratio : minimum: 0.99999999999988 average: 0.99999999999999
+    Face volume ratio check OK.
+AMI: Patch source faces: 16
+AMI: Patch target faces: 16
+AMI: Patch source sum(weights) min:1 max:1 average:1
+AMI: Patch target sum(weights) min:1 max:1 average:1
+AMI: Patch source faces: 60
+AMI: Patch target faces: 60
+AMI: Patch source sum(weights) min:1 max:1 average:1
+AMI: Patch target sum(weights) min:1 max:1 average:1
+
+Mesh OK.
+
+Mesh stats SinkBase1
+    points:           2178
+    internal points:  0
+    edges:            5185
+    internal edges:   833
+    internal edges using one boundary point:   0
+    internal edges using two boundary points:  833
+    faces:            3968
+    internal faces:   1792
+    cells:            960
+    faces per cell:   6
+    boundary patches: 3
+    point zones:      0
+    face zones:       0
+    cell zones:       5
+
+Overall number of cells of each type:
+    hexahedra:     960
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Topological cell zip-up check OK.
+    Face-face connectivity OK.
+  <<Writing 4 cells with two non-boundary faces to set twoInternalFacesCells
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points     Surface topology  Bounding box
+    frontBack           1920     2178     ok (non-closed singly connected)   (0.195 0.004 0) (0.285 0.008 0.1651)
+    SinkBase1_to_Air    196      394      ok (non-closed singly connected)   (0.195 0.004 0) (0.285 0.008 0.1651)
+    SinkBase1_to_CPU1   60       122      ok (non-closed singly connected)   (0.2175 0.004 0) (0.2625 0.004 0.1651)
+    ".*"                2176     2178     ok (closed singly connected)       (0.195 0.004 0) (0.285 0.008 0.1651)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    Air                 0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    CPU1                0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    CPU2                0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    SinkBase1           960          2178         5.9436e-05   (0.195 0.004 0) (0.285 0.008 0.1651)
+    SinkBase2           0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (0.195 0.004 0) (0.285 0.008 0.1651)
+    Mesh has 2 geometric (non-empty/wedge) directions (1 1 0)
+    Mesh has 2 solution (non-empty) directions (1 1 0)
+    All edges aligned with or perpendicular to non-empty directions.
+    Boundary openness (1.2801989202428e-18 -9.5588186044794e-17 -5.412507674516e-17) OK.
+    Max cell openness = 8.2086778655777e-17 OK.
+    Max aspect ratio = 1.5000000000001 OK.
+    Minimum face area = 3.7499999999999e-07. Maximum face area = 0.000123825.  Face area magnitudes OK.
+    Min volume = 6.1912499999995e-08. Max volume = 6.1912500000006e-08.  Total volume = 5.9436e-05.  Cell volumes OK.
+    Mesh non-orthogonality Max: 0 average: 0
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 2.9605947323336e-13 OK.
+    Coupled point location match (average 0) OK.
+    Face tets OK.
+    Min/max edge length = 0.0005 0.1651 OK.
+    All angles in faces OK.
+    Face flatness (1 = flat, 0 = butterfly) : min = 1  average = 1
+    All face flatness OK.
+    Cell determinant (wellposedness) : minimum: 0.1152 average: 0.41718550612254
+    Cell determinant check OK.
+    Concave cell check OK.
+    Face interpolation weight : minimum: 0.49999999999985 average: 0.49999999999998
+    Face interpolation weight check OK.
+    Face volume ratio : minimum: 0.99999999999983 average: 0.99999999999999
+    Face volume ratio check OK.
+AMI: Patch source faces: 196
+AMI: Patch target faces: 196
+AMI: Patch source sum(weights) min:1 max:1 average:1
+AMI: Patch target sum(weights) min:1 max:1 average:1
+AMI: Patch source faces: 60
+AMI: Patch target faces: 60
+AMI: Patch source sum(weights) min:1 max:1 average:1
+AMI: Patch target sum(weights) min:1 max:1 average:1
+
+Mesh OK.
+
+Mesh stats CPU2
+    points:           1098
+    internal points:  0
+    edges:            2605
+    internal edges:   413
+    internal edges using one boundary point:   0
+    internal edges using two boundary points:  413
+    faces:            1988
+    internal faces:   892
+    cells:            480
+    faces per cell:   6
+    boundary patches: 4
+    point zones:      0
+    face zones:       0
+    cell zones:       5
+
+Overall number of cells of each type:
+    hexahedra:     480
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Topological cell zip-up check OK.
+    Face-face connectivity OK.
+  <<Writing 4 cells with two non-boundary faces to set twoInternalFacesCells
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points     Surface topology  Bounding box
+    frontBack           960      1098     ok (non-closed singly connected)   (0.3575 0 0) (0.4025 0.004 0.1651)
+    bottom              60       122      ok (non-closed singly connected)   (0.3575 0 0) (0.4025 0 0.1651)
+    CPU2_to_SinkBase2   60       122      ok (non-closed singly connected)   (0.3575 0.004 0) (0.4025 0.004 0.1651)
+    CPU2_to_Air         16       36       ok (non-closed singly connected)   (0.3575 0 0) (0.4025 0.004 0.1651)
+    ".*"                1096     1098     ok (closed singly connected)       (0.3575 0 0) (0.4025 0.004 0.1651)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    Air                 0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    CPU1                0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    CPU2                480          1098         2.9718e-05   (0.3575 0 0) (0.4025 0.004 0.1651)
+    SinkBase1           0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    SinkBase2           0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (0.3575 0 0) (0.4025 0.004 0.1651)
+    Mesh has 2 geometric (non-empty/wedge) directions (1 1 0)
+    Mesh has 2 solution (non-empty) directions (1 1 0)
+    All edges aligned with or perpendicular to non-empty directions.
+    Boundary openness (4.0969440851972e-18 -2.6220442145262e-17 1.0242360212993e-19) OK.
+    Max cell openness = 8.2086778655777e-17 OK.
+    Max aspect ratio = 1.5000000000001 OK.
+    Minimum face area = 3.7499999999999e-07. Maximum face area = 0.000123825.  Face area magnitudes OK.
+    Min volume = 6.1912499999996e-08. Max volume = 6.1912500000004e-08.  Total volume = 2.9718e-05.  Cell volumes OK.
+    Mesh non-orthogonality Max: 0 average: 0
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 2.9605947323336e-13 OK.
+    Coupled point location match (average 0) OK.
+    Face tets OK.
+    Min/max edge length = 0.0005 0.1651 OK.
+    All angles in faces OK.
+    Face flatness (1 = flat, 0 = butterfly) : min = 1  average = 1
+    All face flatness OK.
+    Cell determinant (wellposedness) : minimum: 0.1152 average: 0.41286513969196
+    Cell determinant check OK.
+    Concave cell check OK.
+    Face interpolation weight : minimum: 0.49999999999978 average: 0.49999999999997
+    Face interpolation weight check OK.
+    Face volume ratio : minimum: 0.99999999999988 average: 0.99999999999996
+    Face volume ratio check OK.
+AMI: Patch source faces: 60
+AMI: Patch target faces: 60
+AMI: Patch source sum(weights) min:1 max:1 average:1
+AMI: Patch target sum(weights) min:1 max:1 average:1
+AMI: Patch source faces: 16
+AMI: Patch target faces: 16
+AMI: Patch source sum(weights) min:1 max:1 average:1
+AMI: Patch target sum(weights) min:1 max:1 average:1
+
+Mesh OK.
+
+Mesh stats SinkBase2
+    points:           2178
+    internal points:  0
+    edges:            5185
+    internal edges:   833
+    internal edges using one boundary point:   0
+    internal edges using two boundary points:  833
+    faces:            3968
+    internal faces:   1792
+    cells:            960
+    faces per cell:   6
+    boundary patches: 3
+    point zones:      0
+    face zones:       0
+    cell zones:       5
+
+Overall number of cells of each type:
+    hexahedra:     960
+    prisms:        0
+    wedges:        0
+    pyramids:      0
+    tet wedges:    0
+    tetrahedra:    0
+    polyhedra:     0
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Topological cell zip-up check OK.
+    Face-face connectivity OK.
+  <<Writing 4 cells with two non-boundary faces to set twoInternalFacesCells
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+    Patch               Faces    Points     Surface topology  Bounding box
+    frontBack           1920     2178     ok (non-closed singly connected)   (0.335 0.004 0) (0.425 0.008 0.1651)
+    SinkBase2_to_CPU2   60       122      ok (non-closed singly connected)   (0.3575 0.004 0) (0.4025 0.004 0.1651)
+    SinkBase2_to_Air    196      394      ok (non-closed singly connected)   (0.335 0.004 0) (0.425 0.008 0.1651)
+    ".*"                2176     2178     ok (closed singly connected)       (0.335 0.004 0) (0.425 0.008 0.1651)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    Air                 0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    CPU1                0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    CPU2                0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    SinkBase1           0            0            0            (1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+    SinkBase2           960          2178         5.9436e-05   (0.335 0.004 0) (0.425 0.008 0.1651)
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (0.335 0.004 0) (0.425 0.008 0.1651)
+    Mesh has 2 geometric (non-empty/wedge) directions (1 1 0)
+    Mesh has 2 solution (non-empty) directions (1 1 0)
+    All edges aligned with or perpendicular to non-empty directions.
+    Boundary openness (1.2801989202428e-18 -2.7310910298513e-17 2.8337736515791e-19) OK.
+    Max cell openness = 8.2086778655777e-17 OK.
+    Max aspect ratio = 1.5000000000001 OK.
+    Minimum face area = 3.7499999999999e-07. Maximum face area = 0.000123825.  Face area magnitudes OK.
+    Min volume = 6.1912499999993e-08. Max volume = 6.1912500000005e-08.  Total volume = 5.9436e-05.  Cell volumes OK.
+    Mesh non-orthogonality Max: 0 average: 0
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 2.960595438194e-13 OK.
+    Coupled point location match (average 0) OK.
+    Face tets OK.
+    Min/max edge length = 0.0005 0.1651 OK.
+    All angles in faces OK.
+    Face flatness (1 = flat, 0 = butterfly) : min = 1  average = 1
+    All face flatness OK.
+    Cell determinant (wellposedness) : minimum: 0.1152 average: 0.41718550612254
+    Cell determinant check OK.
+    Concave cell check OK.
+    Face interpolation weight : minimum: 0.4999999999997 average: 0.49999999999997
+    Face interpolation weight check OK.
+    Face volume ratio : minimum: 0.9999999999998 average: 0.99999999999997
+    Face volume ratio check OK.
+AMI: Patch source faces: 60
+AMI: Patch target faces: 60
+AMI: Patch source sum(weights) min:1 max:1 average:1
+AMI: Patch target sum(weights) min:1 max:1 average:1
+AMI: Patch source faces: 196
+AMI: Patch target faces: 196
+AMI: Patch source sum(weights) min:1 max:1 average:1
+AMI: Patch target sum(weights) min:1 max:1 average:1
+
+Mesh OK.
+
+End
+

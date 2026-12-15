@@ -1,3 +1,5 @@
+> Historical Stage I analysis. The [measured S migration](setpoint.md) supersedes the input contract and fan mapping.
+
 # Development study of fan control and server power
 
 **Scope.** The [frozen split](../configs/experiments/validation.json) permits cases 1, 2, 3 and 5. Case 4 and unlabeled transitions were excluded before estimation. P is total CPU power in watts across nine servers. The twin still takes P, measured inlet temperature and raw F. S, airflow, thermal indicators and power shares do not become additional twin inputs.

@@ -28,15 +28,16 @@ SLIDES = [
 ]
 
 
-def build():
+def build(slides=SLIDES, figures=FIGURES, section="Empirical relationships",
+          before="Polynomial Chaos Expansion"):
     temp = TARGET.with_suffix(".pending.pdf")
     with pdf.open(TARGET) as src, pdf.open() as extra:
-        if any(SLIDES[0][1] in page.get_text() for page in src):
+        if any(slides[0][1] in page.get_text() for page in src):
             raise ValueError("These slides are already present")
-        at = next(i for i, page in enumerate(src) if page.get_text().startswith("Polynomial Chaos Expansion"))
-        for code, title, stem, blocks, caption in SLIDES:
-            page = slide(extra, src[at-1], code, title, "Empirical relationships")
-            with pdf.open(FIGURES / f"{stem}.pdf") as plot:
+        at = next(i for i, page in enumerate(src) if page.get_text().startswith(before))
+        for code, title, stem, blocks, caption in slides:
+            page = slide(extra, src[at-1], code, title, section)
+            with pdf.open(figures / f"{stem}.pdf") as plot:
                 page.show_pdf_page(pdf.Rect(9, 40, 298, 209), plot, 0)
             notes(page, blocks)
             text(page, 13, 218, caption, 6)

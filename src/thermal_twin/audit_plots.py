@@ -15,7 +15,7 @@ from matplotlib.patches import Patch
 import numpy as np
 
 from thermal_twin.audit import AIRFLOW, CPU_COLUMNS, DOMAIN_COLUMNS, MAX_TEMP
-from configs.data_config import INPUT_COLUMNS
+from configs.data_config import LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 
 # Five distinguishable colors from the Okabe-Ito palette; transitions are gray.
 COLORS = {1: "#0072B2", 2: "#E69F00", 3: "#009E73", 4: "#D55E00", 5: "#CC79A7"}

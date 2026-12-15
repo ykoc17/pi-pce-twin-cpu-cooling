@@ -10,11 +10,10 @@ import pandas as pd
 import scipy
 from scipy.optimize import curve_fit
 
-from configs.data_config import DEFAULT_DATA_PATH
+from configs.data_config import DEFAULT_DATA_PATH, SETPOINT
 from thermal_twin.data import load_dataset, validate_dataset
 from thermal_twin.experimental import FAN, FLOW, SPLIT, check_split, check_units, load_development
 
-SETPOINT = "tunnel_fan_setpoint_fraction"
 PREDICTED = "predicted_tunnel_airflow_m3_h"
 OUTPUT = Path("results/airflow")
 FORMULAS = {"linear": "a+b*F", "quadratic": "a+b*F+c*F**2",
@@ -58,8 +57,8 @@ def evaluate(name, coeff, x):
     raise ValueError(name)
 
 
-def fit(name, data, response=FLOW):
-    x, y = data[FAN].to_numpy(), data[response].to_numpy()
+def fit(name, data, response=FLOW, *, predictor=FAN):
+    x, y = data[predictor].to_numpy(), data[response].to_numpy()
     if name == "power":
         # Log regression initializes the original-scale nonlinear least squares.
         b, intercept = np.polyfit(np.log(x), np.log(y), 1)
@@ -95,14 +94,14 @@ def metrics(y, predicted):
                 bias=float(error.mean()), max_abs=float(abs(error).max()))
 
 
-def compare(data):
-    x, y = data[FAN].to_numpy(), data[FLOW].to_numpy()
+def compare(data, *, predictor=FAN):
+    x, y = data[predictor].to_numpy(), data[FLOW].to_numpy()
     domain = [float(x.min()), float(x.max())]
     cases = sorted(data.case_id.unique().tolist())
     models, scores, folds = {}, [], []
     predictions = data.copy()
     for name, formula in FORMULAS.items():
-        coeff = fit(name, data)
+        coeff = fit(name, data, predictor=predictor)
         fitted = evaluate(name, coeff, x)
         scores.append(dict(model=name, sample="fit", **metrics(y, fitted)))
         oof = np.empty_like(y, dtype=float)
@@ -110,8 +109,8 @@ def compare(data):
         for case in cases:
             test = data.case_id.to_numpy() == case
             train = data.loc[~test]
-            fold_coeff = fit(name, train)
-            lo, hi = train[FAN].min(), train[FAN].max()
+            fold_coeff = fit(name, train, predictor=predictor)
+            lo, hi = train[predictor].min(), train[predictor].max()
             oof[test] = evaluate(name, fold_coeff, x[test])
             score = metrics(y[test], oof[test])
             errors.append(score["RMSE"])
@@ -127,9 +126,15 @@ def compare(data):
     eligible = [k for k, v in models.items() if v["positive"] and v["increasing"]]
     selected = min(eligible, key=lambda k: models[k]["mean_case_RMSE"])
     model = dict(selected=selected, development_cases=cases, valid_F=domain,
-                 observed_bands={str(k): [float(g[FAN].min()), float(g[FAN].max())]
+                 observed_bands={str(k): [float(g[predictor].min()), float(g[predictor].max())]
                                  for k, g in data.groupby("case_id")}, models=models)
-    return model, pd.DataFrame(scores), pd.DataFrame(folds), predictions
+    folds = pd.DataFrame(folds)
+    if predictor == SETPOINT:
+        model["valid_S"] = model.pop("valid_F")
+        for spec in models.values():
+            spec["formula"] = spec["formula"].replace("F", "S")
+        folds = folds.rename(columns=lambda c: c.replace("_F", "_S"))
+    return model, pd.DataFrame(scores), folds, predictions
 
 
 def airflow_m3_h(fan, model_path=OUTPUT / "model.json"):

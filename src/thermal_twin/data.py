@@ -14,7 +14,7 @@ from configs.data_config import (
     EXPECTED_CASE_IDS,
     EXPECTED_CPU_COLUMNS,
     EXPECTED_SHAPE,
-    INPUT_COLUMNS,
+    LEGACY_INPUT_COLUMNS as INPUT_COLUMNS,
 )
 
 

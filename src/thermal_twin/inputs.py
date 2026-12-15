@@ -13,7 +13,7 @@ import platform
 import numpy as np
 import pandas as pd
 
-from configs.data_config import DEFAULT_DATA_PATH, EXPECTED_CASE_IDS, INPUT_COLUMNS
+from configs.data_config import DEFAULT_DATA_PATH, EXPECTED_CASE_IDS, LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from configs.input_config import DEFAULT_INPUT_CONFIG
 from thermal_twin.data import DatasetValidationError
 from thermal_twin.input_models import create_reference_model, create_scenario_model, marginal_candidates

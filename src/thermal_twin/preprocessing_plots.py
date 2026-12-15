@@ -9,7 +9,7 @@ import matplotlib.dates as mdates
 from matplotlib.lines import Line2D
 import matplotlib.pyplot as plt
 
-from configs.data_config import EXPECTED_CASE_IDS, INPUT_COLUMNS
+from configs.data_config import EXPECTED_CASE_IDS, LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from thermal_twin.preprocessing import TARGET_COLUMN
 
 

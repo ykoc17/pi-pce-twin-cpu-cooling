@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from configs.data_config import EXPECTED_CPU_COLUMNS, EXPECTED_SHAPE, INPUT_COLUMNS
+from configs.data_config import EXPECTED_CPU_COLUMNS, EXPECTED_SHAPE, LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 
 
 @pytest.fixture

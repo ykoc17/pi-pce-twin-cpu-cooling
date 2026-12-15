@@ -7,7 +7,7 @@ from dataclasses import replace
 import sys
 from pathlib import Path
 
-from configs.data_config import DEFAULT_DATA_PATH, INPUT_COLUMNS
+from configs.data_config import DEFAULT_DATA_PATH, LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from thermal_twin.data import DatasetValidationError, inspect_dataset
 
 
@@ -20,7 +20,7 @@ def main(argv: list[str] | None = None) -> int:
         "--data", type=Path, default=DEFAULT_DATA_PATH,
         help="CSV path (default: %(default)s, relative to the current directory)",
     )
-    audit = commands.add_parser("audit", help="Create descriptive tables and publication figures")
+    audit = commands.add_parser("audit", help="Legacy F: create descriptive tables and publication figures")
     audit.add_argument("--data", type=Path, default=DEFAULT_DATA_PATH, help="Air-cooling CSV path")
     audit.add_argument("--cases", type=Path, help="CASES.csv path (default: beside the dataset)")
     audit.add_argument("--dictionary", type=Path,
@@ -38,7 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     preprocess.add_argument("--stability-window-minutes", type=float,
                             help="Sliding stability window (default: preprocessing config)")
     from configs.input_config import DEFAULT_INPUTS_OUTPUT, DEFAULT_OBSERVATIONS_PATH
-    inputs = commands.add_parser("inputs", help="Specify reference input distributions and diagnose sampling/coverage")
+    inputs = commands.add_parser("inputs", help="Legacy F: specify reference input distributions and diagnose sampling/coverage")
     inputs.add_argument("--data", type=Path, default=DEFAULT_OBSERVATIONS_PATH,
                         help="Accepted operating-period CSV (default: %(default)s)")
     inputs.add_argument("--output", type=Path, default=DEFAULT_INPUTS_OUTPUT,
@@ -46,17 +46,23 @@ def main(argv: list[str] | None = None) -> int:
     inputs.add_argument("--scenario", type=Path,
                         help="Optional JSON specifying a Gaussian-copula operating scenario; never fitted automatically")
     from configs.physics_config import DEFAULT_PHYSICS_OUTPUT
-    physics = commands.add_parser("fit-physics", help="Legacy thermal-rule experiment; current method is fit-pce")
+    physics = commands.add_parser("fit-physics", help="Legacy thermal-rule experiment; historical F")
     physics.add_argument("--data", type=Path, default=DEFAULT_OBSERVATIONS_PATH,
                          help="Accepted operating-period CSV (default: %(default)s)")
     physics.add_argument("--output", type=Path, default=DEFAULT_PHYSICS_OUTPUT,
                          help="Results directory (default: %(default)s)")
     from configs.pce_config import DEFAULT_PCE_OUTPUT
-    pce = commands.add_parser("fit-pce", help="Fit measured-data PCE with monotonicity constraints")
+    pce = commands.add_parser("fit-pce", help="Legacy F: fit measured-data PCE with monotonicity constraints")
     pce.add_argument("--data", type=Path, default=DEFAULT_OBSERVATIONS_PATH)
     pce.add_argument("--output", type=Path, default=DEFAULT_PCE_OUTPUT)
+    commands.add_parser("setpoint", help="Build canonical P, inlet, S tables and analyses")
     args = parser.parse_args(argv)
     try:
+        if args.command == "setpoint":
+            from thermal_twin.setpoint import main as release
+            release()
+            print("Canonical release in data/derived/setpoint and results/setpoint")
+            return 0
         if args.command == "fit-pce":
             from thermal_twin.monotonic_pce import run_pce
             result = run_pce(args.data, args.output)
@@ -126,7 +132,7 @@ def main(argv: list[str] | None = None) -> int:
         f"{case} ({count} rows)" for case, count in report.case_counts.items()
     ))
     print(f"Unlabeled transition rows: {report.transition_rows}")
-    print("Input columns: " + ", ".join(INPUT_COLUMNS))
+    print("Historical selection columns: " + ", ".join(INPUT_COLUMNS))
     print(f"Individual CPU temperature columns: {len(report.cpu_temperature_columns)}")
     print(f"Time range (source local time): {report.start_time} to {report.end_time}")
     print("Time ordering: strictly increasing; timestamp spacing: 5 minutes")

@@ -1,0 +1,56 @@
+{
+  "inputs": [
+    "total_cpu_power_W",
+    "server_inlet_air_temp_tunnel_C",
+    "tunnel_fan_setpoint_fraction"
+  ],
+  "input_units": [
+    "W",
+    "degC",
+    "fraction"
+  ],
+  "target": "equilibrium_max_cpu_temp_C",
+  "airflow_model": "results/setpoint/model.json",
+  "development": "data/derived/setpoint/development.csv",
+  "held_out": "data/derived/setpoint/held_out.csv",
+  "decision_variables": [
+    "S_fraction"
+  ],
+  "objective": "minimize S_fraction",
+  "proposed_derivative_signs": [
+    1,
+    1,
+    -1
+  ],
+  "synthetic_required": [
+    "P_W",
+    "T_inlet_C",
+    "S_fraction",
+    "Q_predicted_m3_h",
+    "u_inlet_m_s",
+    "individual_cpu_powers_W",
+    "individual_cpu_temperatures_C",
+    "T_max_C",
+    "delta_p_CFD_Pa",
+    "convergence_metrics",
+    "conservation_metrics",
+    "model_metadata",
+    "simulation_metadata",
+    "non_throttling_validity",
+    "prescribed_power_scenario"
+  ],
+  "disturbances": [
+    "P_W",
+    "T_inlet_C"
+  ],
+  "workload_migration": "NO-GO",
+  "thermal_constraint": "mu_Tmax_C + k * sigma_Tmax_C <= T_safe_C",
+  "control_limits": [
+    "S_min <= S_fraction <= S_max",
+    "optional abs(S_fraction - S_previous) <= delta_S_max"
+  ],
+  "T_safe_C": null,
+  "k": null,
+  "online_uq_initial": "conditional inlet uncertainty at known external power",
+  "infeasibility": "warn and report unmet demand; no automatic workload reduction"
+}

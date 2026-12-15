@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from scipy.spatial import Delaunay
 
-from configs.data_config import DEFAULT_DATA_PATH, EXPECTED_CASE_IDS, INPUT_COLUMNS
+from configs.data_config import DEFAULT_DATA_PATH, EXPECTED_CASE_IDS, LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from thermal_twin.data import DatasetValidationError, load_dataset, validate_dataset
 from thermal_twin.preprocessing import CPU_COLUMNS, TARGET_COLUMN, extract_steady_states
 

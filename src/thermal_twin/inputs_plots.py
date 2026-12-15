@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from configs.data_config import INPUT_COLUMNS
+from configs.data_config import LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from thermal_twin.input_models import candidate_densities
 
 AXIS_LABELS = ("Total CPU power (W)", "Inlet temperature (°C)", "Fan signal\n(raw; unit unverified)")

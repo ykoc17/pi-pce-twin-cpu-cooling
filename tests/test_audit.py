@@ -12,7 +12,7 @@ from thermal_twin.audit import (
     dependency_statistics, prepare_audit_data, run_audit, summarize_cases, timestamp_audit,
 )
 from thermal_twin.cli import main
-from configs.data_config import INPUT_COLUMNS
+from configs.data_config import LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from thermal_twin.data import DatasetValidationError
 
 

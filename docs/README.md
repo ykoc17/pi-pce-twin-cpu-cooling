@@ -7,12 +7,15 @@ python3.12 -m venv .venv-linux
 source .venv-linux/bin/activate
 python -m pip install -r requirements-linux-lock.txt -e '.[dev]'
 python -m pip check
-thermal-twin inspect
-python -m thermal_twin.experimental
+thermal-twin setpoint
 python -m pytest -q
 ```
 
 [pyproject.toml](../pyproject.toml) declares dependency ranges and the build backend. The [Linux lock](../requirements-linux-lock.txt) pins the tested runtime and test dependencies. The editable install uses pip build isolation. No OpenFOAM or CAD installation is needed for these steps.
+
+The [canonical release](setpoint.md) reads frozen intervals and writes separate tables under data/derived/setpoint and analyses under results/setpoint. Use `thermal_twin.setpoint.load_development()` for new research.
+
+## Historical Stage I reproduction
 
 The [experimental module](../src/thermal_twin/experimental.py) loads raw measurements, checks the dictionary, and runs the existing selector in memory. It compares every exported field with the frozen CSV at the original 12 significant digits, allowing platform newline differences. It then independently joins samples by inclusive timestamps and verifies case, cadence, sample count, input and sensor means, target and electrical totals. Missing or nonfinite required channels in accepted intervals stop the export. Missing data elsewhere remain untouched.
 
@@ -29,7 +32,7 @@ Only the three named CSVs under data/derived are regenerated. The legacy preproc
 | src/thermal_twin, scripts, tests | Reusable modules, existing wrappers and regression suite. |
 | results, docs | Existing evidence and future per-study results, plus the [validation protocol](validation.md) and [decision register](decisions.md). |
 
-## Measurement contract
+## Historical F measurement contract
 
 The twin maps **(P, T_inlet, F) → T_max**. The coordinates can be specified independently. Observed settings are correlated. Only the three columns in `configs.data_config.INPUT_COLUMNS` enter the public model. Never select all numeric columns as features.
 
@@ -53,3 +56,7 @@ The primary evidence is the [dictionary](../data/raw/DATA_DICTIONARY.csv), [cura
 See the [empirical airflow mapping](airflow.md) for the development fit, limitations and presentation update.
 
 See the [fan control, CPU allocation and auxiliary power study](relationships.md) for development-only comparisons and open CFD decisions.
+
+## Cooling-control revision
+
+See the [workload study](workload.md) and [cooling schema](../configs/twin.json). Reproduce with `python -m thermal_twin.workload`. Keep measured or forecast P external. The only routine control is S.

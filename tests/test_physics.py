@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from configs.data_config import INPUT_COLUMNS
+from configs.data_config import LEGACY_INPUT_COLUMNS as INPUT_COLUMNS
 from configs.physics_config import DEFAULT_PHYSICS_CONFIG, PhysicsConfig
 from thermal_twin.cli import main
 from thermal_twin.data import DatasetValidationError
