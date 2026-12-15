@@ -1,0 +1,8 @@
+{
+  "variant": "M0",
+  "mesh_level": "coarse",
+  "physical": {},
+  "solver": {"iterations": 1200, "write_interval": 200, "timeout_s": 3600},
+  "workers": 2,
+  "development_ids": ["ss_0008", "ss_0012", "ss_0013"]
+}

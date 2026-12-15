@@ -1,0 +1,178 @@
+{
+  "ss_0012": {
+    "position": 2,
+    "partition": "development",
+    "sample": {
+      "sample_id": "ss_0012",
+      "P_W": 1045.27272727,
+      "T_inlet_C": 45.0,
+      "S_fraction": 0.688318181818
+    },
+    "variant": "M0",
+    "mesh_level": "coarse",
+    "stage": 3,
+    "run_id": "a772a4cc16914de880d1ae0447076c08",
+    "config_hash": "46fd4558520c9716faf78e61f50660ded72283f3bba4675bf1da39f3ee8ea1f1",
+    "status": "success",
+    "started_utc": "2026-12-15T17:38:08.573632+00:00",
+    "quality": {
+      "thermal_stationarity": true,
+      "residuals": true,
+      "mass": true,
+      "energy": true,
+      "regions": true,
+      "interfaces": true,
+      "contact": true
+    },
+    "runtime_s": 4.586631112993928,
+    "reused_solution": {
+      "source_run_id": "5fd825f4cbd442cfb42db299683979fe",
+      "source_hash": "e77478d8bf0a0d3a9e5558704820fe961ffd07c2d890a9e6d7533d13040b1043"
+    },
+    "outputs": {
+      "CPU1_max_C": 270.0015879523211,
+      "CPU1_volAverage_C": 269.441845202531,
+      "CPU2_max_C": 299.6261090132231,
+      "CPU2_volAverage_C": 299.165506488961,
+      "T_max_C": 299.6261090132231,
+      "inlet_kg_s": 0.009802371883349117,
+      "outlet_kg_s": 0.009802371883325585,
+      "mass_error_fraction": -2.4005949000565273e-12,
+      "outlet_C": 56.77730451203348,
+      "dp_Pa": 0.8534880025314217,
+      "sensible_W": 116.13819172178128,
+      "kinetic_W": 0.003223860794356626,
+      "inlet_conduction_out_W": -1.4427597841515374e-06,
+      "net_out_W": 116.14141413981585,
+      "energy_error_fraction": -1.115230130466216e-11,
+      "u_inlet_m_s": 1.2963391094650936,
+      "Q_server_m3_h": 30.819684524066922,
+      "CPU1_W": 58.07070707055555,
+      "CPU2_W": 58.07070707055555,
+      "Re": 5057.4745489226125,
+      "non_throttling_validity": "unverified",
+      "prescribed_power_scenario": "equal_fixed",
+      "solver_wall_s": 215.3595729610024
+    },
+    "Q_m3_h": 277.3771607166023,
+    "attempts": [
+      "a772a4cc16914de880d1ae0447076c08"
+    ]
+  },
+  "ss_0008": {
+    "position": 1,
+    "partition": "development",
+    "sample": {
+      "sample_id": "ss_0008",
+      "P_W": 384.735294118,
+      "T_inlet_C": 35.0088235294,
+      "S_fraction": 0.607397058824
+    },
+    "variant": "M0",
+    "mesh_level": "coarse",
+    "stage": 3,
+    "run_id": "c870b86cb7644702adb9dd3208d55219",
+    "config_hash": "410657bda5d02064ed96bb7fcc1201cd3181c043e22accfd3ac62e6080f90fd5",
+    "status": "success",
+    "started_utc": "2026-12-15T17:41:03.007439+00:00",
+    "quality": {
+      "thermal_stationarity": true,
+      "residuals": true,
+      "mass": true,
+      "energy": true,
+      "regions": true,
+      "interfaces": true,
+      "contact": true
+    },
+    "runtime_s": 3.657271511001454,
+    "reused_solution": {
+      "source_run_id": "5aeef2089f1f431db48bbe350b867eee",
+      "source_hash": "7575c884605dddf22777bfc6b4db46c30f3dbc8d1d2efc59fbe1bbc119aa34b6"
+    },
+    "outputs": {
+      "CPU1_max_C": 124.52046650987904,
+      "CPU1_volAverage_C": 124.30205631652302,
+      "CPU2_max_C": 139.82789754427904,
+      "CPU2_volAverage_C": 139.65544816237002,
+      "T_max_C": 139.82789754427904,
+      "inlet_kg_s": 0.008581735751515203,
+      "outlet_kg_s": 0.00858173575200361,
+      "mass_error_fraction": 5.6912487095408894e-11,
+      "outlet_C": 39.960167653849,
+      "dp_Pa": 0.6825144942055603,
+      "sensible_W": 42.74607365461612,
+      "kinetic_W": 0.0022933291049726462,
+      "inlet_conduction_out_W": -9.660691226486927e-07,
+      "net_out_W": 42.74836601765197,
+      "energy_error_fraction": 1.0622303037166603e-10,
+      "u_inlet_m_s": 1.1349130408611867,
+      "Q_server_m3_h": 26.981876598650203,
+      "CPU1_W": 21.374183006555555,
+      "CPU2_W": 21.374183006555555,
+      "Re": 4427.694711582236,
+      "non_throttling_validity": "unverified",
+      "prescribed_power_scenario": "equal_fixed",
+      "solver_wall_s": 246.64338657899498
+    },
+    "Q_m3_h": 242.8368893878518,
+    "attempts": [
+      "c870b86cb7644702adb9dd3208d55219"
+    ]
+  },
+  "ss_0013": {
+    "position": 3,
+    "partition": "development",
+    "sample": {
+      "sample_id": "ss_0013",
+      "P_W": 385.621621622,
+      "T_inlet_C": 44.6054054054,
+      "S_fraction": 0.713945945946
+    },
+    "variant": "M0",
+    "mesh_level": "coarse",
+    "stage": 3,
+    "run_id": "2ea98a2bab594a9a9274d233b5ba9638",
+    "config_hash": "5c9df98e1ff98c8b73dcc9c26f460572c120dd726d1a463c3e16157ae9814ce7",
+    "status": "success",
+    "started_utc": "2026-12-15T17:37:39.368252+00:00",
+    "quality": {
+      "thermal_stationarity": true,
+      "residuals": true,
+      "mass": true,
+      "energy": true,
+      "regions": true,
+      "interfaces": true,
+      "contact": true
+    },
+    "runtime_s": 233.79724471399823,
+    "outputs": {
+      "CPU1_max_C": 125.54672288931204,
+      "CPU1_volAverage_C": 125.344748410504,
+      "CPU2_max_C": 135.48575946702005,
+      "CPU2_volAverage_C": 135.31706222271305,
+      "T_max_C": 135.48575946702005,
+      "inlet_kg_s": 0.010190901048985557,
+      "outlet_kg_s": 0.010190901048896266,
+      "mass_error_fraction": -8.76187699691605e-12,
+      "outlet_C": 48.78440325639764,
+      "dp_Pa": 0.9124673515606462,
+      "sensible_W": 42.843280104565416,
+      "kinetic_W": 0.003568363655929288,
+      "inlet_conduction_out_W": -1.6183879025797845e-06,
+      "net_out_W": 42.84684684983344,
+      "energy_error_fraction": 6.872258317969226e-11,
+      "u_inlet_m_s": 1.3477211176745376,
+      "Q_server_m3_h": 32.04126094004153,
+      "CPU1_W": 21.423423423444447,
+      "CPU2_W": 21.423423423444447,
+      "Re": 5257.933824504465,
+      "non_throttling_validity": "unverified",
+      "prescribed_power_scenario": "equal_fixed",
+      "solver_wall_s": 230.57751952300168
+    },
+    "Q_m3_h": 288.3713484603738,
+    "attempts": [
+      "2ea98a2bab594a9a9274d233b5ba9638"
+    ]
+  }
+}

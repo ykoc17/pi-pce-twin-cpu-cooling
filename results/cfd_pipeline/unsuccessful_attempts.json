@@ -1,0 +1,323 @@
+[
+  {
+    "run_id": "5aeef2089f1f431db48bbe350b867eee",
+    "config_hash": "7575c884605dddf22777bfc6b4db46c30f3dbc8d1d2efc59fbe1bbc119aa34b6",
+    "partition": "development",
+    "job": {
+      "inputs": {
+        "P_W": 384.735294118,
+        "T_inlet_C": 35.0088235294,
+        "S_fraction": 0.607397058824,
+        "Q_m3_h": 242.8368893878518
+      },
+      "variant": "M0",
+      "configuration": {
+        "level": "coarse",
+        "iterations": 1200,
+        "write_interval": 200,
+        "air": {
+          "rho": 1.145,
+          "Cp": 1006,
+          "mu": 1.89e-05,
+          "Pr": 0.71
+        },
+        "CPU": {
+          "rho": 2330,
+          "Cp": 1006,
+          "kappa": 130
+        },
+        "SinkBase": {
+          "rho": 2719,
+          "Cp": 1006,
+          "kappa": 202.4
+        },
+        "intensity": 0.05,
+        "length_over_Dh": 0.07,
+        "timeout_s": 3600
+      },
+      "mesh_id": "2bb16790dbfda70c08b7b1a57b0ea9171a505c3310efc2259b2061de5b7783eb",
+      "mesh_spec": {
+        "units": "mm",
+        "depth": 165.1,
+        "x": [
+          0,
+          195,
+          217.5,
+          262.5,
+          285,
+          335,
+          357.5,
+          402.5,
+          425,
+          508
+        ],
+        "y": [
+          0,
+          4,
+          8,
+          32,
+          40
+        ],
+        "nx": [
+          130,
+          30,
+          60,
+          30,
+          40,
+          30,
+          60,
+          30,
+          56
+        ],
+        "ny": [
+          8,
+          8,
+          24,
+          12
+        ],
+        "levels": {
+          "coarse": 1,
+          "medium": 2,
+          "fine": 4
+        }
+      },
+      "cad_sha256": {
+        "HEATWISE_fin_zones.step": "b3466c1792fb1e4d50c2c64ce50376510a06798862cca0d477a7bc56c16a752e",
+        "HEATWISE_2D.step": "f7989f8bc4f08d276297dfb685ce6b826ee917f44118beea2ddb8fb25b71818d",
+        "HEATWISE_2D.FCStd": "94e0226c202e9a4c54cbb785884141a9936045e31e7fe8969324323487aef6d5"
+      },
+      "code_sha256": {
+        "cfd.py": "5ead6c725cca698f607030174ca0fccfe66bfe99c3913f1c93cb969522380320",
+        "m0.py": "bcbba308f210b23264080e5151ee4eeed46980b32b57ee1a6766ab1e177c0e47",
+        "mesh.py": "77589afed7be896615b0eb8b7ac2c0b84d2f52d1ea46571439d8db3df62f4cbd",
+        "mesh_checks.py": "c2bc795ab745a4ab9e1e5e6fc46bdbf766c285592b09761311e7309d2a2e09ff",
+        "m0_report.py": "1c4349b5e774506b38f535a7b2f7832d12e1a965a26f72049f8e4a1ff549521a"
+      },
+      "solver": "chtMultiRegionSimpleFoam",
+      "solver_version": "Using: OpenFOAM-2512 (2512) - visit www.openfoam.com\nBuild: _bd2b6720-20260127\nArch:  LSB;label=32;scalar=64",
+      "mapping_sha256": "0a6b047c1c7f563eb7365996f0f78271ce1c0906d7a36f7911e1114335b0bd7c"
+    },
+    "status": "interrupted",
+    "started_utc": "2026-12-15T17:36:45.630046+00:00",
+    "quality": {},
+    "runtime_s": null,
+    "error": "Worker lost before final status",
+    "solver_wall_s": 246.64338657899498,
+    "observation_id": "ss_0008"
+  },
+  {
+    "run_id": "0cfdf451ddfe479f8e74b7bd947ac8fb",
+    "config_hash": "916a5d71ab5e7815b573356505264b20faa7ca3031ec900af99fa3ec574c05f8",
+    "partition": "development",
+    "job": {
+      "inputs": {
+        "P_W": 386.407407407,
+        "T_inlet_C": 25.0185185185,
+        "S_fraction": 0.471888888889,
+        "Q_m3_h": 185.6690247065099
+      },
+      "variant": "M0",
+      "configuration": {
+        "level": "coarse",
+        "iterations": 1200,
+        "write_interval": 200,
+        "air": {
+          "rho": 1.145,
+          "Cp": 1006,
+          "mu": 1.89e-05,
+          "Pr": 0.71
+        },
+        "CPU": {
+          "rho": 2330,
+          "Cp": 1006,
+          "kappa": 130
+        },
+        "SinkBase": {
+          "rho": 2719,
+          "Cp": 1006,
+          "kappa": 202.4
+        },
+        "intensity": 0.05,
+        "length_over_Dh": 0.07,
+        "timeout_s": 3600
+      },
+      "mesh_id": "2bb16790dbfda70c08b7b1a57b0ea9171a505c3310efc2259b2061de5b7783eb",
+      "mesh_spec": {
+        "units": "mm",
+        "depth": 165.1,
+        "x": [
+          0,
+          195,
+          217.5,
+          262.5,
+          285,
+          335,
+          357.5,
+          402.5,
+          425,
+          508
+        ],
+        "y": [
+          0,
+          4,
+          8,
+          32,
+          40
+        ],
+        "nx": [
+          130,
+          30,
+          60,
+          30,
+          40,
+          30,
+          60,
+          30,
+          56
+        ],
+        "ny": [
+          8,
+          8,
+          24,
+          12
+        ],
+        "levels": {
+          "coarse": 1,
+          "medium": 2,
+          "fine": 4
+        }
+      },
+      "cad_sha256": {
+        "HEATWISE_fin_zones.step": "b3466c1792fb1e4d50c2c64ce50376510a06798862cca0d477a7bc56c16a752e",
+        "HEATWISE_2D.step": "f7989f8bc4f08d276297dfb685ce6b826ee917f44118beea2ddb8fb25b71818d",
+        "HEATWISE_2D.FCStd": "94e0226c202e9a4c54cbb785884141a9936045e31e7fe8969324323487aef6d5"
+      },
+      "code_sha256": {
+        "cfd.py": "5ead6c725cca698f607030174ca0fccfe66bfe99c3913f1c93cb969522380320",
+        "m0.py": "bcbba308f210b23264080e5151ee4eeed46980b32b57ee1a6766ab1e177c0e47",
+        "mesh.py": "77589afed7be896615b0eb8b7ac2c0b84d2f52d1ea46571439d8db3df62f4cbd",
+        "mesh_checks.py": "c2bc795ab745a4ab9e1e5e6fc46bdbf766c285592b09761311e7309d2a2e09ff",
+        "m0_report.py": "1c4349b5e774506b38f535a7b2f7832d12e1a965a26f72049f8e4a1ff549521a"
+      },
+      "solver": "chtMultiRegionSimpleFoam",
+      "solver_version": "Using: OpenFOAM-2512 (2512) - visit www.openfoam.com\nBuild: _bd2b6720-20260127\nArch:  LSB;label=32;scalar=64",
+      "mapping_sha256": "0a6b047c1c7f563eb7365996f0f78271ce1c0906d7a36f7911e1114335b0bd7c"
+    },
+    "status": "failed",
+    "started_utc": "2026-12-15T17:33:06.834577+00:00",
+    "quality": {},
+    "runtime_s": 254.94734360800066,
+    "error": "ValueError: Check backflow before using upwind energy audit",
+    "observation_id": "ss_0004",
+    "reverse_faces": 1,
+    "outlet_faces": 52,
+    "reverse_kg_s": 9.3848346992202e-07,
+    "net_kg_s": 0.006561451643597457
+  },
+  {
+    "run_id": "5fd825f4cbd442cfb42db299683979fe",
+    "config_hash": "e77478d8bf0a0d3a9e5558704820fe961ffd07c2d890a9e6d7533d13040b1043",
+    "partition": "development",
+    "job": {
+      "inputs": {
+        "P_W": 1045.27272727,
+        "T_inlet_C": 45.0,
+        "S_fraction": 0.688318181818,
+        "Q_m3_h": 277.3771607166023
+      },
+      "variant": "M0",
+      "configuration": {
+        "level": "coarse",
+        "iterations": 1200,
+        "write_interval": 200,
+        "air": {
+          "rho": 1.145,
+          "Cp": 1006,
+          "mu": 1.89e-05,
+          "Pr": 0.71
+        },
+        "CPU": {
+          "rho": 2330,
+          "Cp": 1006,
+          "kappa": 130
+        },
+        "SinkBase": {
+          "rho": 2719,
+          "Cp": 1006,
+          "kappa": 202.4
+        },
+        "intensity": 0.05,
+        "length_over_Dh": 0.07,
+        "timeout_s": 3600
+      },
+      "mesh_id": "2bb16790dbfda70c08b7b1a57b0ea9171a505c3310efc2259b2061de5b7783eb",
+      "mesh_spec": {
+        "units": "mm",
+        "depth": 165.1,
+        "x": [
+          0,
+          195,
+          217.5,
+          262.5,
+          285,
+          335,
+          357.5,
+          402.5,
+          425,
+          508
+        ],
+        "y": [
+          0,
+          4,
+          8,
+          32,
+          40
+        ],
+        "nx": [
+          130,
+          30,
+          60,
+          30,
+          40,
+          30,
+          60,
+          30,
+          56
+        ],
+        "ny": [
+          8,
+          8,
+          24,
+          12
+        ],
+        "levels": {
+          "coarse": 1,
+          "medium": 2,
+          "fine": 4
+        }
+      },
+      "cad_sha256": {
+        "HEATWISE_fin_zones.step": "b3466c1792fb1e4d50c2c64ce50376510a06798862cca0d477a7bc56c16a752e",
+        "HEATWISE_2D.step": "f7989f8bc4f08d276297dfb685ce6b826ee917f44118beea2ddb8fb25b71818d",
+        "HEATWISE_2D.FCStd": "94e0226c202e9a4c54cbb785884141a9936045e31e7fe8969324323487aef6d5"
+      },
+      "code_sha256": {
+        "cfd.py": "5ead6c725cca698f607030174ca0fccfe66bfe99c3913f1c93cb969522380320",
+        "m0.py": "bcbba308f210b23264080e5151ee4eeed46980b32b57ee1a6766ab1e177c0e47",
+        "mesh.py": "77589afed7be896615b0eb8b7ac2c0b84d2f52d1ea46571439d8db3df62f4cbd",
+        "mesh_checks.py": "c2bc795ab745a4ab9e1e5e6fc46bdbf766c285592b09761311e7309d2a2e09ff",
+        "m0_report.py": "1c4349b5e774506b38f535a7b2f7832d12e1a965a26f72049f8e4a1ff549521a"
+      },
+      "solver": "chtMultiRegionSimpleFoam",
+      "solver_version": "Using: OpenFOAM-2512 (2512) - visit www.openfoam.com\nBuild: _bd2b6720-20260127\nArch:  LSB;label=32;scalar=64",
+      "mapping_sha256": "0a6b047c1c7f563eb7365996f0f78271ce1c0906d7a36f7911e1114335b0bd7c"
+    },
+    "status": "interrupted",
+    "started_utc": "2026-12-15T17:33:06.835250+00:00",
+    "quality": {},
+    "runtime_s": null,
+    "error": "Worker lost before final status",
+    "solver_wall_s": 215.3595729610024,
+    "observation_id": "ss_0012"
+  }
+]

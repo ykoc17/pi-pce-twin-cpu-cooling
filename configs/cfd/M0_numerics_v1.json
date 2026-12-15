@@ -1,0 +1,73 @@
+{
+  "id": "M0-numerics-v1",
+  "status": "provisional_for_development",
+  "production_approved": false,
+  "recheck_after": "Changes to geometry, materials, sources, flow physics, fin closure, turbulence or boundaries",
+  "variant": "M0",
+  "mesh_level": "medium",
+  "solver": "chtMultiRegionSimpleFoam",
+  "foam_version": 2512,
+  "model_sha256": "3a69ed192e984cf5716d3d350f01c904a876ae9da7db4c8eb56e570d517b3be7",
+  "mesh_sha256": "268f408bd85b25bae01131140f3a67d3cef93bfefe83a9d25d4c243413232ddf",
+  "mapping_sha256": "0a6b047c1c7f563eb7365996f0f78271ce1c0906d7a36f7911e1114335b0bd7c",
+  "initialization": "uniform inlet velocity and temperature",
+  "flow_iterations": 1800,
+  "flow_interval": 200,
+  "heat_iterations": 120,
+  "heat_interval": 60,
+  "method": "constant-property flow then implicit coupled energy on fixed flux",
+  "advection": "first-order upwind",
+  "relaxation": {
+    "U": 0.65,
+    "p_rgh": 0.3,
+    "k": 0.6,
+    "omega": 0.6,
+    "h": 1.0
+  },
+  "linear": {
+    "pressure_tolerance": 1e-08,
+    "field_tolerance": 1e-11,
+    "relative_tolerance": 0.01
+  },
+  "checks": {
+    "max_final100_residual": 1e-05,
+    "temperature_span_K": 0.01,
+    "max_socket_flow_drift_K": 0.1,
+    "max_dp_drift_fraction": 0.001,
+    "max_mass_fraction": 1e-05,
+    "max_energy_fraction": 0.001,
+    "max_regional_W": 0.02,
+    "max_interface_W": 0.01,
+    "max_jump_K": 0.01
+  },
+  "refinement": {
+    "max_peak_change_K": 1,
+    "max_rise_fraction": 0.01,
+    "max_dp_fraction": 0.01,
+    "max_outlet_change_K": 0.1
+  },
+  "flow_system_sha256": {
+    "Air/fvSchemes": "78b6fa119df20875cd3598ddcf7dfb319e746cdae0377830a0332b7dc6ed526f",
+    "Air/fvSolution": "7c6f75041835fc2f720f869d6b93ce9e687ed0ed67eb825e3690469cc4ac470f",
+    "CPU1/fvSchemes": "78b6fa119df20875cd3598ddcf7dfb319e746cdae0377830a0332b7dc6ed526f",
+    "CPU1/fvSolution": "4f37465e23611adce45221f013c012f2ac4aaace41fafdcb7d6b678da0834bed",
+    "CPU2/fvSchemes": "78b6fa119df20875cd3598ddcf7dfb319e746cdae0377830a0332b7dc6ed526f",
+    "CPU2/fvSolution": "4f37465e23611adce45221f013c012f2ac4aaace41fafdcb7d6b678da0834bed",
+    "SinkBase1/fvSchemes": "78b6fa119df20875cd3598ddcf7dfb319e746cdae0377830a0332b7dc6ed526f",
+    "SinkBase1/fvSolution": "4f37465e23611adce45221f013c012f2ac4aaace41fafdcb7d6b678da0834bed",
+    "SinkBase2/fvSchemes": "78b6fa119df20875cd3598ddcf7dfb319e746cdae0377830a0332b7dc6ed526f",
+    "SinkBase2/fvSolution": "4f37465e23611adce45221f013c012f2ac4aaace41fafdcb7d6b678da0834bed"
+  },
+  "thermal_system_sha256": {
+    "Air/fvSchemes": "78b6fa119df20875cd3598ddcf7dfb319e746cdae0377830a0332b7dc6ed526f",
+    "Air/fvSolution": "130a08e618b52d7a477f268fb41781b68308ac3db1486f9ba6f26e7625dd9732",
+    "CPU1/fvSchemes": "78b6fa119df20875cd3598ddcf7dfb319e746cdae0377830a0332b7dc6ed526f",
+    "CPU1/fvSolution": "4f37465e23611adce45221f013c012f2ac4aaace41fafdcb7d6b678da0834bed",
+    "CPU2/fvSchemes": "78b6fa119df20875cd3598ddcf7dfb319e746cdae0377830a0332b7dc6ed526f",
+    "CPU2/fvSolution": "4f37465e23611adce45221f013c012f2ac4aaace41fafdcb7d6b678da0834bed",
+    "SinkBase1/fvSchemes": "78b6fa119df20875cd3598ddcf7dfb319e746cdae0377830a0332b7dc6ed526f",
+    "SinkBase1/fvSolution": "4f37465e23611adce45221f013c012f2ac4aaace41fafdcb7d6b678da0834bed",
+    "SinkBase2/fvSchemes": "78b6fa119df20875cd3598ddcf7dfb319e746cdae0377830a0332b7dc6ed526f",
+    "SinkBase2/fvSolution": "4f37465e23611adce45221f013c012f2ac4aaace41fafdcb7d6b678da0834bed"
+  }
+}

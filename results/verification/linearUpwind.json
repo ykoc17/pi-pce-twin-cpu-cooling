@@ -1,0 +1,182 @@
+{
+  "config": {
+    "level": "coarse",
+    "iterations": 120,
+    "write_interval": 60,
+    "air": {
+      "rho": 1.145,
+      "Cp": 1006,
+      "mu": 1.89e-05,
+      "Pr": 0.71
+    },
+    "CPU": {
+      "rho": 2330,
+      "Cp": 1006,
+      "kappa": 130
+    },
+    "SinkBase": {
+      "rho": 2719,
+      "Cp": 1006,
+      "kappa": 202.4
+    },
+    "intensity": 0.05,
+    "length_over_Dh": 0.07,
+    "timeout_s": 3600,
+    "pressure_tolerance": 1e-08,
+    "field_tolerance": 1e-11,
+    "relative_tolerance": 0.01
+  },
+  "inputs": {
+    "P_W": 384.735294118,
+    "T_inlet_C": 35.0088235294,
+    "T_K": 308.15882352939997,
+    "Q_m3_h": 242.8368893878518,
+    "Q_server_m3_h": 26.981876598650203,
+    "inlet_m2": 0.0066040000000000005,
+    "velocity_m_s": 1.1349130408611867,
+    "P_server_W": 42.74836601311111,
+    "P_cpu_W": 21.374183006555555,
+    "volume_m3": {
+      "CPU1": 2.9718e-05,
+      "CPU2": 2.9718e-05
+    },
+    "source_W_m3": {
+      "CPU1": 719233.562371477,
+      "CPU2": 719233.562371477
+    },
+    "S": 0.607397058824,
+    "Dh_m": 0.06439785470502193,
+    "Re": 4427.694711582236,
+    "k_m2_s2": 0.004830103538687947,
+    "omega_s_inv": 28.14803957524102
+  },
+  "results": {
+    "inlet_kg_s": 0.008581735751515203,
+    "outlet_kg_s": 0.008581735751727288,
+    "mass_error_fraction": 2.4713596828240996e-11,
+    "outlet_C": 39.96015920480977,
+    "dp_Pa": 0.6647660450400487,
+    "sensible_W": 42.746000710773195,
+    "kinetic_W": 0.002365999564002997,
+    "inlet_conduction_out_W": -6.991436888923923e-07,
+    "net_out_W": 42.74836601119351,
+    "energy_error_fraction": -4.485778415386221e-11
+  },
+  "integrated_sources_W": {
+    "CPU1": 21.374183006555555,
+    "CPU2": 21.374183006555555
+  },
+  "temperatures": {
+    "CPU1_max_C": 117.68778771856,
+    "CPU1_volAverage_C": 117.58635019506801,
+    "CPU2_max_C": 131.66594594257901,
+    "CPU2_volAverage_C": 131.49581366378504,
+    "T_max_C": 131.66594594257901
+  },
+  "heat_into_region_W": {
+    "Air": {
+      "bottom": 0.0,
+      "top": 0.0,
+      "Air_to_SinkBase1": 21.3707480796579,
+      "Air_to_CPU1": 0.00343492576864549,
+      "Air_to_SinkBase2": 21.3701029101429,
+      "Air_to_CPU2": 0.00408009774012104
+    },
+    "CPU1": {
+      "bottom": 0.0,
+      "CPU1_to_Air": -0.00343492576864677,
+      "CPU1_to_SinkBase1": -21.3707480805181
+    },
+    "SinkBase1": {
+      "SinkBase1_to_Air": -21.3707480796579,
+      "SinkBase1_to_CPU1": 21.3707480805113
+    },
+    "CPU2": {
+      "bottom": 0.0,
+      "CPU2_to_SinkBase2": -21.3701029091424,
+      "CPU2_to_Air": -0.00408009774011865
+    },
+    "SinkBase2": {
+      "SinkBase2_to_CPU2": 21.3701029091577,
+      "SinkBase2_to_Air": -21.3701029101429
+    }
+  },
+  "regional_imbalance_W": {
+    "Air": 2.1160602159397968e-09,
+    "CPU1": 2.688054223654035e-10,
+    "SinkBase1": 8.534009054983471e-10,
+    "CPU2": -3.269633452873677e-10,
+    "SinkBase2": -9.851994775544881e-10
+  },
+  "interface_error_W": {
+    "CPU1_to_Air": -1.2802259252708836e-15,
+    "SinkBase1_to_Air": 0.0,
+    "SinkBase1_to_CPU1": -6.799893981224159e-12,
+    "CPU2_to_Air": 2.39044894989604e-15,
+    "SinkBase2_to_CPU2": 1.5301537814593758e-11,
+    "SinkBase2_to_Air": 0.0
+  },
+  "max_interface_jump_K": {
+    "CPU1_to_Air": 0.0,
+    "SinkBase1_to_Air": 1.000444171950221e-11,
+    "SinkBase1_to_CPU1": 1.000444171950221e-11,
+    "CPU2_to_Air": 0.0,
+    "SinkBase2_to_CPU2": 1.000444171950221e-11,
+    "SinkBase2_to_Air": 1.000444171950221e-11
+  },
+  "yPlus_min_max_mean": {
+    "bottom": [
+      1.12521590671996e-06,
+      3.92400769798541,
+      0.720553467533939
+    ],
+    "top": [
+      0.374504503152819,
+      4.64643868533993,
+      1.94190155073997
+    ],
+    "Air_to_SinkBase1": [
+      9.38241820574231e-07,
+      5.74858925294449,
+      1.6901735081778
+    ],
+    "Air_to_CPU1": [
+      7.66071238582278e-07,
+      9.40178366975465e-06,
+      4.08576352948039e-06
+    ],
+    "Air_to_SinkBase2": [
+      4.14164541422209e-06,
+      4.55005474001251,
+      2.14825342531745
+    ],
+    "Air_to_CPU2": [
+      3.20044663808218e-06,
+      1.91550311278974e-05,
+      1.06496767665328e-05
+    ]
+  },
+  "last_100_span_K": {
+    "CPU1_max_C": 0.0,
+    "CPU1_volAverage_C": 0.0,
+    "CPU2_max_C": 0.0,
+    "CPU2_volAverage_C": 0.0,
+    "T_max_C": 0.0
+  },
+  "final_initial_residuals": {
+    "h_initial": 9.1587630207764e-12
+  },
+  "solver_wall_s": 4.73,
+  "flow_final_residuals": {
+    "Ux_initial": 5.8261565192481e-11,
+    "Uy_initial": 3.2272939345008e-10,
+    "p_rgh_initial": 8.4357796839868e-09,
+    "k_initial": 1.4574403782991e-10,
+    "omega_initial": 9.6949746285751e-12
+  },
+  "flow_last100_max": 1.4527596059161e-08,
+  "audit_label": "linearUpwind",
+  "flow_time_s": 118.42,
+  "active_flow_steps": 1200,
+  "accepted": true
+}

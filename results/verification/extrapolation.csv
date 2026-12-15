@@ -1,0 +1,11 @@
+window,quantity,reason
+ss_0008,CPU1_max_C,change at drift or precision floor
+ss_0012,CPU1_max_C,oscillating or noncontracting
+ss_0008,CPU2_max_C,oscillating or noncontracting
+ss_0012,CPU2_max_C,oscillating or noncontracting
+ss_0008,T_max_C,oscillating or noncontracting
+ss_0012,T_max_C,oscillating or noncontracting
+ss_0008,outlet_C,change at drift or precision floor
+ss_0012,outlet_C,change at drift or precision floor
+ss_0008,dp_Pa,change at drift or precision floor
+ss_0012,dp_Pa,change at drift or precision floor

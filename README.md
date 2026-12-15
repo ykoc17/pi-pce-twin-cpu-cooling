@@ -1,6 +1,10 @@
 # thermal-twin
 
-[Stage II geometry and mesh review](docs/mesh.md) covers the CAD audit, OpenFOAM setup and three verified grids. Thermal simulation is pending manual review.
+[M0 numerical verification](docs/numerical_verification.md) records the mesh and solver studies, provisional development settings, local sign checks and measured scaling. Peak grid independence remains open.
+
+[CFD automation and development runs](docs/cfd_pipeline.md) covers configuration, caching, failed runs, cumulative designs and the three-point M0 smoke test.
+
+[Stage II geometry and mesh review](docs/mesh.md) covers the CAD audit, OpenFOAM setup and three verified grids. [M0](docs/M0.md) adds one steady coarse-grid run for numerical review.
 
 [Cooling-control decision and workload feasibility](docs/workload.md) · Workload migration is NO-GO. External CPU power and inlet temperature are disturbances. Only S is optimized to minimize cooling effort under the proposed thermal constraint. Reproduce the study with `python -m thermal_twin.workload`.
 
