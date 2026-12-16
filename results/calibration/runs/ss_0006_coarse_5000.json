@@ -1,0 +1,359 @@
+{
+  "window": "ss_0006",
+  "run": {
+    "run_id": "d83ac9074f42496e837df990cbf22806",
+    "config_hash": "c06b7f4400ab2f2bcfab1c9c49b70d1b066cf1b4a8d7e1c6cc6f54e4e22ea928",
+    "partition": "development",
+    "job": {
+      "inputs": {
+        "P_W": 1326.76923077,
+        "T_inlet_C": 35.0,
+        "S_fraction": 0.583461538462,
+        "Q_m3_h": 232.67437898058455
+      },
+      "variant": "M1",
+      "configuration": {
+        "level": "coarse",
+        "iterations": 1200,
+        "write_interval": 200,
+        "air": {
+          "rho": 1.145,
+          "Cp": 1006,
+          "mu": 1.89e-05,
+          "Pr": 0.71
+        },
+        "CPU": {
+          "rho": 2330,
+          "Cp": 1006,
+          "kappa": 130
+        },
+        "SinkBase": {
+          "rho": 2719,
+          "Cp": 1006,
+          "kappa": 202.4
+        },
+        "fin": {
+          "D_m2_inv": 1000000,
+          "F_m_inv": 5,
+          "H_W_m3K": 5000
+        },
+        "intensity": 0.05,
+        "length_over_Dh": 0.07,
+        "timeout_s": 3600,
+        "pressure_tolerance": 1e-08,
+        "field_tolerance": 1e-11,
+        "relative_tolerance": 0.01
+      },
+      "mesh_id": "2bb16790dbfda70c08b7b1a57b0ea9171a505c3310efc2259b2061de5b7783eb",
+      "mesh_spec": {
+        "units": "mm",
+        "depth": 165.1,
+        "x": [
+          0,
+          195,
+          217.5,
+          262.5,
+          285,
+          335,
+          357.5,
+          402.5,
+          425,
+          508
+        ],
+        "y": [
+          0,
+          4,
+          8,
+          32,
+          40
+        ],
+        "nx": [
+          130,
+          30,
+          60,
+          30,
+          40,
+          30,
+          60,
+          30,
+          56
+        ],
+        "ny": [
+          8,
+          8,
+          24,
+          12
+        ],
+        "levels": {
+          "coarse": 1,
+          "medium": 2,
+          "fine": 4
+        }
+      },
+      "cad_sha256": {
+        "HEATWISE_fin_zones.step": "b3466c1792fb1e4d50c2c64ce50376510a06798862cca0d477a7bc56c16a752e",
+        "HEATWISE_2D.step": "f7989f8bc4f08d276297dfb685ce6b826ee917f44118beea2ddb8fb25b71818d",
+        "HEATWISE_2D.FCStd": "94e0226c202e9a4c54cbb785884141a9936045e31e7fe8969324323487aef6d5"
+      },
+      "code_sha256": {
+        "cfd.py": "c3045b78bbb535c9255a39a80edbd94d22310ab8e99e51c35fe5d276e8e7d7ad",
+        "m0.py": "5491bd7efb69fb99bb0910c3b7071520ec93f1e1f9fb713869ff774f2567410d",
+        "m1.py": "ac63a5682c7fa14ea8a721f8ea9aba9fa4f08f7270aa2791d0659a402004153e",
+        "mesh.py": "77589afed7be896615b0eb8b7ac2c0b84d2f52d1ea46571439d8db3df62f4cbd",
+        "mesh_checks.py": "c2bc795ab745a4ab9e1e5e6fc46bdbf766c285592b09761311e7309d2a2e09ff",
+        "m0_report.py": "d611244328ab444d44adfc8c01fd51c55f9a33fb9017a30943baf72d0008238f"
+      },
+      "solver": "chtMultiRegionSimpleFoam",
+      "solver_version": "Using: OpenFOAM-2512 (2512) - visit www.openfoam.com\nBuild: _bd2b6720-20260127\nArch:  LSB;label=32;scalar=64",
+      "mapping_sha256": "0a6b047c1c7f563eb7365996f0f78271ce1c0906d7a36f7911e1114335b0bd7c"
+    },
+    "status": "success",
+    "started_utc": "2026-12-16T00:13:54.843590+00:00",
+    "quality": {
+      "thermal_stationarity": true,
+      "residuals": true,
+      "mass": true,
+      "energy": true,
+      "regions": true,
+      "interfaces": true,
+      "contact": true,
+      "active_residuals": true,
+      "pressure_stability": true,
+      "outlet_stability": true
+    },
+    "runtime_s": 31.956922989003942,
+    "outputs": {
+      "CPU1_max_C": 79.902791634849,
+      "CPU1_volAverage_C": 79.55127892833605,
+      "CPU2_max_C": 95.00329899344803,
+      "CPU2_volAverage_C": 94.66224929781004,
+      "T_max_C": 95.00329899344803,
+      "inlet_kg_s": 0.008222597652245919,
+      "outlet_kg_s": 0.00822259765238998,
+      "mass_error_fraction": 1.7520235317195765e-11,
+      "outlet_C": 52.82096252034944,
+      "dp_Pa": 4.758991941502124,
+      "sensible_W": 147.41381221065407,
+      "kinetic_W": 0.0049920523537481274,
+      "inlet_conduction_out_W": -8.46764906864282e-07,
+      "net_out_W": 147.4188034162429,
+      "energy_error_fraction": -1.794875359450998e-11,
+      "u_inlet_m_s": 1.0874179275027132,
+      "Q_server_m3_h": 25.852708775620506,
+      "CPU1_W": 73.70940170944444,
+      "CPU2_W": 73.70940170944444,
+      "Re": 4242.399579116634,
+      "non_throttling_validity": "unverified",
+      "prescribed_power_scenario": "equal_fixed",
+      "solver_wall_s": 73.34393093399558
+    }
+  },
+  "summary": {
+    "config": {
+      "level": "coarse",
+      "iterations": 160,
+      "write_interval": 80,
+      "air": {
+        "rho": 1.145,
+        "Cp": 1006,
+        "mu": 1.89e-05,
+        "Pr": 0.71
+      },
+      "CPU": {
+        "rho": 2330,
+        "Cp": 1006,
+        "kappa": 130
+      },
+      "SinkBase": {
+        "rho": 2719,
+        "Cp": 1006,
+        "kappa": 202.4
+      },
+      "fin": {
+        "D_m2_inv": 1000000,
+        "F_m_inv": 5,
+        "H_W_m3K": 5000
+      },
+      "intensity": 0.05,
+      "length_over_Dh": 0.07,
+      "timeout_s": 3600,
+      "pressure_tolerance": 1e-08,
+      "field_tolerance": 1e-11,
+      "relative_tolerance": 0.01
+    },
+    "inputs": {
+      "P_W": 1326.76923077,
+      "T_inlet_C": 35.0,
+      "T_K": 308.15,
+      "Q_m3_h": 232.67437898058455,
+      "Q_server_m3_h": 25.852708775620506,
+      "inlet_m2": 0.0066040000000000005,
+      "velocity_m_s": 1.0874179275027132,
+      "P_server_W": 147.41880341888887,
+      "P_cpu_W": 73.70940170944444,
+      "volume_m3": {
+        "CPU1": 2.9718e-05,
+        "CPU2": 2.9718e-05
+      },
+      "source_W_m3": {
+        "CPU1": 2480294.828368142,
+        "CPU2": 2480294.828368142
+      },
+      "S": 0.583461538462,
+      "Dh_m": 0.06439785470502193,
+      "Re": 4242.399579116634,
+      "k_m2_s2": 0.00443429155895361,
+      "omega_s_inv": 26.97006885650611
+    },
+    "results": {
+      "inlet_kg_s": 0.008222597652245919,
+      "outlet_kg_s": 0.00822259765238998,
+      "mass_error_fraction": 1.7520235317195765e-11,
+      "outlet_C": 52.82096252034944,
+      "dp_Pa": 4.758991941502124,
+      "sensible_W": 147.41381221065407,
+      "kinetic_W": 0.0049920523537481274,
+      "inlet_conduction_out_W": -8.46764906864282e-07,
+      "net_out_W": 147.4188034162429,
+      "energy_error_fraction": -1.794875359450998e-11
+    },
+    "integrated_sources_W": {
+      "CPU1": 73.70940170944444,
+      "CPU2": 73.70940170944444
+    },
+    "temperatures": {
+      "CPU1_max_C": 79.902791634849,
+      "CPU1_volAverage_C": 79.55127892833605,
+      "CPU2_max_C": 95.00329899344803,
+      "CPU2_volAverage_C": 94.66224929781004,
+      "T_max_C": 95.00329899344803
+    },
+    "heat_into_region_W": {
+      "Air": {
+        "bottom": 0.0,
+        "top": 0.0,
+        "Air_to_SinkBase1": 10.1573933937328,
+        "Air_to_CPU1": 0.0113684894651472,
+        "Air_to_SinkBase2": 7.56151226946925,
+        "Air_to_CPU2": 0.0112500090994964
+      },
+      "CPU1": {
+        "bottom": 0.0,
+        "CPU1_to_Air": -0.0113684894651478,
+        "CPU1_to_SinkBase1": -73.6980332199942
+      },
+      "SinkBase1": {
+        "SinkBase1_to_Air": -10.1573933937327,
+        "SinkBase1_to_CPU1": 73.6980332200067
+      },
+      "CPU2": {
+        "bottom": 0.0,
+        "CPU2_to_SinkBase2": -73.6981516995196,
+        "CPU2_to_Air": -0.0112500090994958
+      },
+      "SinkBase2": {
+        "SinkBase2_to_CPU2": 73.6981516995304,
+        "SinkBase2_to_Air": -7.56151226946925
+      }
+    },
+    "regional_imbalance_W": {
+      "Air": 6.845510824859957e-10,
+      "CPU1": -1.4907186596246902e-11,
+      "SinkBase1": -1.6849810435815016e-10,
+      "CPU2": 8.25338020149502e-10,
+      "SinkBase2": 1.3428689271677285e-09
+    },
+    "interface_error_W": {
+      "CPU1_to_Air": -6.002143226879753e-16,
+      "SinkBase1_to_Air": 9.947598300641403e-14,
+      "SinkBase1_to_CPU1": 1.2505552149377763e-11,
+      "CPU2_to_Air": 6.002143226879753e-16,
+      "SinkBase2_to_CPU2": 1.0800249583553523e-11,
+      "SinkBase2_to_Air": 0.0
+    },
+    "max_interface_jump_K": {
+      "CPU1_to_Air": 0.0,
+      "SinkBase1_to_Air": 1.000444171950221e-11,
+      "SinkBase1_to_CPU1": 3.001332515850663e-11,
+      "CPU2_to_Air": 0.0,
+      "SinkBase2_to_CPU2": 3.001332515850663e-11,
+      "SinkBase2_to_Air": 1.000444171950221e-11
+    },
+    "yPlus_min_max_mean": {
+      "bottom": [
+        2.04223875366794e-06,
+        3.82057474843992,
+        0.692466612975517
+      ],
+      "top": [
+        1.69987074202056,
+        4.5279392251564,
+        3.24641725242368
+      ],
+      "Air_to_SinkBase1": [
+        1.89648045830044e-06,
+        6.27860760574392,
+        2.65225728094369
+      ],
+      "Air_to_CPU1": [
+        1.54846980999858e-06,
+        2.44539410571729e-05,
+        1.44894072683456e-05
+      ],
+      "Air_to_SinkBase2": [
+        2.70944666856499e-06,
+        4.38199901985001,
+        2.57346504303982
+      ],
+      "Air_to_CPU2": [
+        2.21225394108946e-06,
+        1.28383387157871e-05,
+        7.32902369347342e-06
+      ]
+    },
+    "last_100_span_K": {
+      "CPU1_max_C": 0.0,
+      "CPU1_volAverage_C": 0.0,
+      "CPU2_max_C": 0.0,
+      "CPU2_volAverage_C": 0.0,
+      "T_max_C": 0.0
+    },
+    "final_initial_residuals": {
+      "h_initial": 8.2495507787698e-12,
+      "Ux_initial": 3.9043292222587e-10,
+      "Uy_initial": 4.1961599548651e-09,
+      "p_rgh_initial": 9.6912233399379e-09,
+      "k_initial": 1.095407813957e-10,
+      "omega_initial": 6.7122735885686e-10
+    },
+    "solver_wall_s": 73.34393093399558,
+    "fin_exchange": {
+      "FinZone1": {
+        "air_W": 63.5406398264423,
+        "base_W": -63.5406398264425,
+        "volume_m3": 0.0003566159999999999,
+        "mean_Ux_m_s": 1.2428958577364677,
+        "mean_air_C": 42.842461628234844,
+        "mean_base_C": 78.47778916622667,
+        "base_span_K": 3.226697828309966,
+        "inferred_from_base_walls_W": 63.540639826274
+      },
+      "FinZone2": {
+        "air_W": 66.13663942871844,
+        "base_W": -66.13663942871828,
+        "volume_m3": 0.0003566159999999998,
+        "mean_Ux_m_s": 1.1128739503700351,
+        "mean_air_C": 56.514076512105134,
+        "mean_base_C": 93.60531158216281,
+        "base_span_K": 2.9964928151300114,
+        "inferred_from_base_walls_W": 66.13663943006115
+      }
+    },
+    "last100_residual": 1.3421587658474e-08,
+    "dp_drift_Pa": 1.3589156466764507e-09,
+    "outlet_drift_K": 0.0,
+    "flow_steps": 1200,
+    "flow_s": 47.71718318499916,
+    "energy_s": 25.626747748996422
+  }
+}

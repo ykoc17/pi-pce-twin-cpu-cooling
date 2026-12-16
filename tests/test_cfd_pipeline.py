@@ -40,7 +40,7 @@ def test_bad_inputs(bad):
 
 
 @pytest.mark.parametrize("bad",[
-    dict(variant="M1"),dict(mesh_level="huge"),dict(physical={"air":{"mu":0}}),
+    dict(variant="M9"),dict(mesh_level="huge"),dict(physical={"air":{"mu":0}}),
     dict(physical={"CPU":{"Cp":700}}),dict(physical={"alpha":0.4}),
     dict(solver={"iterations":105}),dict(solver={"write_interval":0}),
     dict(solver={"iterations":True}),dict(solver={"silent":True}),

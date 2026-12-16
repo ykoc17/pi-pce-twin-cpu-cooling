@@ -1,0 +1,26 @@
+{
+  "hashes": {
+    "configs/cfd/validation_v1.json": "d35aa8170ef89d7706403f29f2c23be87cd85ca9c7cf4cde1beed47937d19a45",
+    "data/derived/setpoint/held_out.csv": "226358d735e79892d65afdb6df4b25369942313e1a6f097ed07a085636e3dccc",
+    "data/derived/workload/held_out.csv": "bcd9a5c62bf8fdf92ac98d3fb1ef6161e665bda96713973a7008e76f93a635ea",
+    "data/raw/ocp_air_cooling_5min.csv": "7a729dcc9d90d1fd7dc0cf761070a2b45ddb367d7710f1e0e92657c32853f1b1",
+    "/home/koc/heatwise_thermal_twin/src/thermal_twin/validation_report.py": "7a410f9985e70ca1a3d4bc25a73355dbe021fbacd68617284fd7eade6f59cec6",
+    "/home/koc/heatwise_thermal_twin/src/thermal_twin/validation_flow.py": "3a0f0e9426fc2e98a996c8aa81894c5fba77b02911791f9b4732515e6ec9def1",
+    "results/validation_v1/primary/ss_0014.json": "404f371d219ae70ef07230b4e0ca2343787cac2c4159ac18b0cab4ac5dc68eaa",
+    "results/validation_v1/primary/ss_0015.json": "2983986ecc8b56d793011f2319ac1957779eea3042365f229d660d97fe2a3bb4",
+    "results/validation_v1/primary/ss_0016.json": "976893efbe503d0100f1438214d7a13447f7badee9d08ab8edf70865fec56498",
+    "results/validation_v1/primary/ss_0017.json": "14d24d6fb2e69f1fad0ed49364b0e4972ae2a884cc1825f7666d85e265586efe",
+    "results/validation_v1/measured_flow/ss_0014.json": "2eaad584f6fe2e32bb354cc4409351f76d2b368911286c016bfbf873f7537698",
+    "results/validation_v1/measured_flow/ss_0015.json": "be639ca73bee28e1e2e62754716c1c0721722a213a5cef4cfaca81a2e76c7609",
+    "results/validation_v1/measured_flow/ss_0016.json": "99b62c423001ae6c93fd00951754caddfe9617b342d54f61de349cde19face51",
+    "results/validation_v1/measured_flow/ss_0017.json": "ffed322f1156201b9dc5945dcac3bcfca447d43e901942a938c20b122dd3daba",
+    "results/validation_v1/primary.csv": "3782cce17371a9074d6c9770337816cde5b9974758e2be5e7d31228251e5c510",
+    "results/validation_v1/measured_flow.csv": "7506380104ce399e4b08f3918a6f87cd9bf279b29e870dafca73e28b359037d1",
+    "results/validation_v1/decomposition.csv": "d5ae97d4292e615415a8fdbddf52cfdc5a43b085c7d3d4e7e8f9f69d0b4f6fd5",
+    "results/validation_v1/metrics.csv": "161f1ecfd09a4f1bcdaeb153f307c09d89b7e840b4e025195fc13db1251e560f"
+  },
+  "peak_increases_with_observed_load": true,
+  "primary_runs": 4,
+  "diagnostic_runs": 4,
+  "cases": 1
+}

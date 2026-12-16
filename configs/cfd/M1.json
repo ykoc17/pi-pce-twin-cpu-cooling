@@ -1,0 +1,12 @@
+{
+  "observation_id": "ss_0008",
+  "level": "coarse",
+  "iterations": 1200,
+  "write_interval": 200,
+  "air": {"rho": 1.145, "Cp": 1006, "mu": 0.0000189, "Pr": 0.71},
+  "CPU": {"rho": 2330, "Cp": 1006, "kappa": 130},
+  "SinkBase": {"rho": 2719, "Cp": 1006, "kappa": 202.4},
+  "fin": {"D_m2_inv": 1000000, "F_m_inv": 5, "H_W_m3K": 15000},
+  "intensity": 0.05,
+  "length_over_Dh": 0.07
+}

@@ -1,0 +1,12 @@
+{
+  "variant": "M1",
+  "parameter": "H_W_m3K",
+  "initial": 15000,
+  "bounds": [5000,15000],
+  "nodes": [5000,6500,15000],
+  "resolution_W_m3K": 10,
+  "direct_check_K": 0.1,
+  "mesh": "coarse",
+  "mesh_checks": ["ss_0008","ss_0012"],
+  "screen": "no apparent"
+}

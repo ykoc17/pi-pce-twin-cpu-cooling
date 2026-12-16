@@ -1,0 +1,156 @@
+{
+  "1": {
+    "airflow": {
+      "cases": [
+        2,
+        3,
+        5
+      ],
+      "model": "linear",
+      "coefficients": {
+        "a": -21.5638482185269,
+        "b": 434.2142151557777
+      },
+      "range_S": [
+        0.561,
+        0.916
+      ],
+      "train_sha256": "804b8d42cd785d9a8f752cfd124a548ddb59047618a2b0f89096225b27834e5f"
+    },
+    "train_windows": [
+      "ss_0006",
+      "ss_0007",
+      "ss_0008",
+      "ss_0011",
+      "ss_0012",
+      "ss_0013",
+      "ss_0019"
+    ],
+    "study": "omit_1",
+    "H": 6646.929957255422,
+    "rounded": 6650,
+    "initial_J": 132.1100316679458,
+    "fitted_J": 3.1179462427300946,
+    "optimality": 2.8021771555807266e-07,
+    "active_bound": 0,
+    "sensitivity_norm": 0.002915449125687234,
+    "message": "`ftol` termination condition is satisfied.",
+    "nfev": 9
+  },
+  "2": {
+    "airflow": {
+      "cases": [
+        1,
+        3,
+        5
+      ],
+      "model": "power",
+      "coefficients": {
+        "a": 412.32412749101013,
+        "b": 1.056198438783245
+      },
+      "range_S": [
+        0.434,
+        0.916
+      ],
+      "train_sha256": "696f456faa13b4d6e78112856fc6aa4cc8a2f16a53abfeb7437288349492e25e"
+    },
+    "train_windows": [
+      "ss_0002",
+      "ss_0003",
+      "ss_0004",
+      "ss_0011",
+      "ss_0012",
+      "ss_0013",
+      "ss_0019"
+    ],
+    "study": "omit_2",
+    "H": 6334.727382303459,
+    "rounded": 6330,
+    "initial_J": 160.01140101395146,
+    "fitted_J": 9.551237258103278,
+    "optimality": 1.2339947077282398e-07,
+    "active_bound": 0,
+    "sensitivity_norm": 0.0031924176243084464,
+    "message": "`ftol` termination condition is satisfied.",
+    "nfev": 8
+  },
+  "3": {
+    "airflow": {
+      "cases": [
+        1,
+        2,
+        5
+      ],
+      "model": "power",
+      "coefficients": {
+        "a": 412.34361829265583,
+        "b": 1.0636262064437298
+      },
+      "range_S": [
+        0.434,
+        0.916
+      ],
+      "train_sha256": "0449a1b70b11db5da1c9121ed0f36d872d395ac677156b2f062007224ccc20ea"
+    },
+    "train_windows": [
+      "ss_0002",
+      "ss_0003",
+      "ss_0004",
+      "ss_0006",
+      "ss_0007",
+      "ss_0008",
+      "ss_0019"
+    ],
+    "study": "omit_3",
+    "H": 6149.583771692106,
+    "rounded": 6150,
+    "initial_J": 175.36096014136484,
+    "fitted_J": 8.947977940938031,
+    "optimality": 4.622438577612327e-08,
+    "active_bound": 0,
+    "sensitivity_norm": 0.003386709848860598,
+    "message": "`ftol` termination condition is satisfied.",
+    "nfev": 8
+  },
+  "5": {
+    "airflow": {
+      "cases": [
+        1,
+        2,
+        3
+      ],
+      "model": "power",
+      "coefficients": {
+        "a": 413.1683139442084,
+        "b": 1.0657934825100586
+      },
+      "range_S": [
+        0.434,
+        0.722
+      ],
+      "train_sha256": "7ed031d8ea0e3599205c946aa4fae7b187c7830791cff0eb9c189b56c2351391"
+    },
+    "train_windows": [
+      "ss_0002",
+      "ss_0003",
+      "ss_0004",
+      "ss_0006",
+      "ss_0007",
+      "ss_0008",
+      "ss_0011",
+      "ss_0012",
+      "ss_0013"
+    ],
+    "study": "omit_5",
+    "H": 6037.759523301506,
+    "rounded": 6040,
+    "initial_J": 183.76039069912568,
+    "fitted_J": 7.2637502468470965,
+    "optimality": 3.2253818910627884e-08,
+    "active_bound": 0,
+    "sensitivity_norm": 0.0035153207888609012,
+    "message": "`ftol` termination condition is satisfied.",
+    "nfev": 8
+  }
+}

@@ -21,3 +21,7 @@ These are window-mean extrema. The development S bands are 0.435091–0.471889, 
 ## Workload feasibility screen
 
 The [screen](workload.md) uses development-only criteria and preserves every window. The screened subset changes neither partition membership nor validation authority. Three reserved candidates remain unscored. Do not use the screen as a hardware threshold or select a mapping from reserved results.
+
+## Physical validation status
+
+Case 4 was released for the [frozen M1 v1 physical gate](validation_v1.md) after the [snapshot](../configs/cfd/validation_v1.json). The earlier requirement to freeze the surrogate before accessing Case 4 was superseded for this gate by the decision to validate CFD before generating synthetic data. No surrogate has been fitted or frozen. Maintain the case exclusion for all training and design choices. Any later experimental surrogate comparison on Case 4 reuses these observations. Reserve fresh experiments for independent confirmation of changes.

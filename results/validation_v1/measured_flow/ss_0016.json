@@ -1,0 +1,147 @@
+{
+  "run_id": "f3765d2687dc48d8b6896bb6bc5a77de",
+  "config_hash": "5d21dbf83e57f62e1e1448acb04655e15e5e132d7e17c0deb7506f3aca6cd638",
+  "partition": "diagnostic",
+  "job": {
+    "inputs": {
+      "P_W": 1030.4,
+      "T_inlet_C": 45.0066666667,
+      "Q_m3_h": 327.0
+    },
+    "variant": "M1",
+    "configuration": {
+      "level": "coarse",
+      "iterations": 1200,
+      "write_interval": 200,
+      "air": {
+        "rho": 1.145,
+        "Cp": 1006,
+        "mu": 1.89e-05,
+        "Pr": 0.71
+      },
+      "CPU": {
+        "rho": 2330,
+        "Cp": 1006,
+        "kappa": 130
+      },
+      "SinkBase": {
+        "rho": 2719,
+        "Cp": 1006,
+        "kappa": 202.4
+      },
+      "fin": {
+        "D_m2_inv": 1000000,
+        "F_m_inv": 5,
+        "H_W_m3K": 6280
+      },
+      "intensity": 0.05,
+      "length_over_Dh": 0.07,
+      "timeout_s": 3600,
+      "pressure_tolerance": 1e-08,
+      "field_tolerance": 1e-11,
+      "relative_tolerance": 0.01
+    },
+    "mesh_id": "2bb16790dbfda70c08b7b1a57b0ea9171a505c3310efc2259b2061de5b7783eb",
+    "mesh_spec": {
+      "units": "mm",
+      "depth": 165.1,
+      "x": [
+        0,
+        195,
+        217.5,
+        262.5,
+        285,
+        335,
+        357.5,
+        402.5,
+        425,
+        508
+      ],
+      "y": [
+        0,
+        4,
+        8,
+        32,
+        40
+      ],
+      "nx": [
+        130,
+        30,
+        60,
+        30,
+        40,
+        30,
+        60,
+        30,
+        56
+      ],
+      "ny": [
+        8,
+        8,
+        24,
+        12
+      ],
+      "levels": {
+        "coarse": 1,
+        "medium": 2,
+        "fine": 4
+      }
+    },
+    "cad_sha256": {
+      "HEATWISE_fin_zones.step": "b3466c1792fb1e4d50c2c64ce50376510a06798862cca0d477a7bc56c16a752e",
+      "HEATWISE_2D.step": "f7989f8bc4f08d276297dfb685ce6b826ee917f44118beea2ddb8fb25b71818d",
+      "HEATWISE_2D.FCStd": "94e0226c202e9a4c54cbb785884141a9936045e31e7fe8969324323487aef6d5"
+    },
+    "code_sha256": {
+      "cfd.py": "c3045b78bbb535c9255a39a80edbd94d22310ab8e99e51c35fe5d276e8e7d7ad",
+      "m0.py": "5491bd7efb69fb99bb0910c3b7071520ec93f1e1f9fb713869ff774f2567410d",
+      "m1.py": "ac63a5682c7fa14ea8a721f8ea9aba9fa4f08f7270aa2791d0659a402004153e",
+      "mesh.py": "77589afed7be896615b0eb8b7ac2c0b84d2f52d1ea46571439d8db3df62f4cbd",
+      "mesh_checks.py": "c2bc795ab745a4ab9e1e5e6fc46bdbf766c285592b09761311e7309d2a2e09ff",
+      "m0_report.py": "d611244328ab444d44adfc8c01fd51c55f9a33fb9017a30943baf72d0008238f"
+    },
+    "solver": "chtMultiRegionSimpleFoam",
+    "solver_version": "Using: OpenFOAM-2512 (2512) - visit www.openfoam.com\nBuild: _bd2b6720-20260127\nArch:  LSB;label=32;scalar=64",
+    "mapping_sha256": null
+  },
+  "status": "success",
+  "started_utc": "2026-12-16T00:40:14.690778+00:00",
+  "quality": {
+    "thermal_stationarity": true,
+    "residuals": true,
+    "mass": true,
+    "energy": true,
+    "regions": true,
+    "interfaces": true,
+    "contact": true,
+    "active_residuals": true,
+    "pressure_stability": true,
+    "outlet_stability": true
+  },
+  "runtime_s": 136.42286896199948,
+  "outputs": {
+    "CPU1_max_C": 72.56855024227605,
+    "CPU1_volAverage_C": 72.30182934244101,
+    "CPU2_max_C": 80.65364008196605,
+    "CPU2_volAverage_C": 80.39212614521404,
+    "T_max_C": 80.65364008196605,
+    "inlet_kg_s": 0.011556018518518398,
+    "outlet_kg_s": 0.011556018518499581,
+    "mass_error_fraction": -1.6282896668750668e-12,
+    "outlet_C": 54.853950443281235,
+    "dp_Pa": 7.397578715645957,
+    "sensible_W": 114.47816604116748,
+    "kinetic_W": 0.010725175677995968,
+    "inlet_conduction_out_W": -2.3313333564792973e-06,
+    "net_out_W": 114.48888888551211,
+    "energy_error_fraction": -2.9494406916796834e-11,
+    "u_inlet_m_s": 1.5282544810103864,
+    "Q_server_m3_h": 36.333333333333336,
+    "CPU1_W": 57.24444444444445,
+    "CPU2_W": 57.24444444444445,
+    "Re": 5962.257935098644,
+    "non_throttling_validity": "unverified",
+    "prescribed_power_scenario": "equal_fixed",
+    "solver_wall_s": 130.8878880619959
+  }
+}

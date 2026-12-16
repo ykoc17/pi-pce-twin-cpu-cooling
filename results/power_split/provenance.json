@@ -1,0 +1,13 @@
+{
+  "files": {
+    "data/derived/setpoint/development.csv": "f489a3e7510b7cd350c42efd6345964b2448879ce658a88b43a389b1adcdf351",
+    "data/derived/workload/development.csv": "712eba2642aba5936dadf21ed8c8b84daf795efe65b7a00b10993b16c43219fc",
+    "results/workload/sockets.csv": "d1da203e84e1d0ffb8c20dd4b2fddefb255b9cfd9f82be8e74efce5e0501b697",
+    "configs/cfd/power_split.json": "8c8abd01a57a61c54e366e4a32b921d9751ed4e8459297e469596c4e06e1d633"
+  },
+  "unit": "steady window",
+  "case_weight": "equal in mean RMSE",
+  "screen": "no apparent",
+  "power_unit": "W",
+  "alpha": "sum CPU1 W / total CPU W"
+}

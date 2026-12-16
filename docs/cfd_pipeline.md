@@ -1,6 +1,6 @@
 # Reusable OpenFOAM pipeline
 
-This workflow automates [M0](M0.md) on the [verified meshes](mesh.md). Use the repository root in Ubuntu or WSL with the editable Linux environment, Gmsh CLI and OpenCFD v2512. The commands below run the small development example.
+This workflow automates [M0](M0.md), [M1 with effective fins](M1.md) and [M2 and M3 power sharing](power_split.md) on the [verified meshes](mesh.md). Use the repository root in Ubuntu or WSL with the editable Linux environment, Gmsh CLI and OpenCFD v2512. The commands below run the small development example.
 
 ```bash
 source .venv-linux/bin/activate
@@ -42,7 +42,8 @@ I chose the P, inlet and flow limits as broad commissioning guards for unit mist
 
 ## Configuration and execution
 
-- The [model configuration](../configs/cfd/M0.json) supplies defaults. The single-job interface replaces the original observation and mesh selection. M0 is the only implemented variant. Register future variants in MODELS with an explicit configuration, validation, preparation and corresponding extraction contract. Unknown names are rejected.
+- The [model configuration](../configs/cfd/M0.json) supplies defaults. The single-job interface replaces the original observation and mesh selection. M0 remains the default. Select variant="M1" to use the [fin configuration](../configs/cfd/M1.json) with optional physical.fin overrides and staged flow and heat solves. M1 uses wmake and one process per case. Register future variants in MODELS with an explicit configuration, validation, preparation and corresponding extraction contract. Unknown names are rejected.
+- [M4 through M7](physical_variants.md) extend M1 with physical.effects overrides for the selected [variant](../configs/cfd/physical_variants.json). M4 and M4b differ in auxiliary heat placement. M5 scales the representative flow, M6 adds contact resistance and M7 combines M4b and M6.
 - Mesh levels are coarse, medium and fine. Physical overrides can set air, CPU and SinkBase material properties in SI units, intensity and length_over_Dh. Require positive properties, fractions in (0,1] and the common Cp convention described in M0.
 - Solver settings include iterations, write_interval, timeout_s, pressure_tolerance, field_tolerance and relative_tolerance. Defaults are 1,200 iterations, write every 200, 3,600 seconds, 1e−8, 1e−11 and 0.01. Require at least 100 iterations and a final write. Every five seconds the driver records recent residuals and iteration in case/progress.json. The wall timeout applies to the solver. There is no adaptive early stopping.
 - New solver jobs regenerate and check their mesh and dictionaries in isolation. The existing M0 checks read the final field files, signed opening fluxes and CPU source selections. Each successful job has a full case/history.csv and summary.json. See [the numerical checks](M0.md#numerical-checks) for the residual, stationarity, mass, energy, regional and contact limits. Numerical success makes no claim of grid independence, non-throttling validity or experimental agreement.

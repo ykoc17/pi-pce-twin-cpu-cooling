@@ -1,0 +1,7 @@
+{
+  "M4": {"air_heat_fraction": 0.5},
+  "M4b": {"air_heat_fraction": 0.5},
+  "M5": {"eta_Q": 0.85},
+  "M6": {"contact_m2K_W": 0.00005},
+  "M7": {"air_heat_fraction": 0.5, "contact_m2K_W": 0.00005}
+}

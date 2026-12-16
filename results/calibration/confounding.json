@@ -1,0 +1,12 @@
+{
+  "direction_cosine": -0.9991564843505598,
+  "normalized_condition": 48.68294281198978,
+  "equivalent_H_change": 112.09915724044097,
+  "linearized_max_difference_K": 0.022314486531714306,
+  "contact_step_m2K_W": 5e-05,
+  "windows": [
+    "ss_0008",
+    "ss_0012",
+    "ss_0006"
+  ]
+}

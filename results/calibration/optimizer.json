@@ -1,0 +1,12 @@
+{
+  "study": "all_screen_negative",
+  "H": 6283.36526995934,
+  "rounded": 6280,
+  "initial_J": 162.7476482666062,
+  "fitted_J": 7.745886944377459,
+  "optimality": 5.914124883422112e-07,
+  "active_bound": 0,
+  "sensitivity_norm": 0.003247414145303004,
+  "message": "`ftol` termination condition is satisfied.",
+  "nfev": 8
+}

@@ -1,0 +1,42 @@
+{
+  "initial_J": 162.74764829005917,
+  "verified_J": 7.740636095062081,
+  "reduction_pct": 95.24378006294369,
+  "H": 6280,
+  "max_interpolation_K": 0.004061210109369995,
+  "no_intermittent": {
+    "study": "no_intermittent",
+    "H": 6325.003954695442,
+    "rounded": 6330,
+    "initial_J": 129.16467703811546,
+    "fitted_J": 6.5588230896877135,
+    "optimality": 4.135962807877774e-08,
+    "active_bound": 0,
+    "sensitivity_norm": 0.0028773700149161635,
+    "message": "`ftol` termination condition is satisfied.",
+    "nfev": 8
+  },
+  "refit_with_check": {
+    "study": "refit_with_check",
+    "H": 6282.503086037654,
+    "rounded": 6280,
+    "initial_J": 162.7476482667037,
+    "fitted_J": 7.740569978779972,
+    "optimality": 1.3381365085483543e-06,
+    "active_bound": 0,
+    "sensitivity_norm": 0.003251863168465741,
+    "message": "`ftol` termination condition is satisfied.",
+    "nfev": 8
+  },
+  "unique_runs": 44,
+  "energy_s": 1515.4365304889798,
+  "flow_s_once": 2302.625261985995,
+  "mesh_max_K": 0.28499517517900586,
+  "mesh_max_fraction": 0.009739534265675216,
+  "contact_H": 6392,
+  "contact_delta_K": {
+    "CPU1_max_C": 0.028109325390005324,
+    "CPU2_max_C": -0.0018695399040211669
+  },
+  "contact_energy_s": 19.084459869001876
+}

@@ -14,12 +14,14 @@ import time
 import traceback
 import uuid
 
-from thermal_twin import mesh, mesh_checks, m0, m0_report, setpoint
+from thermal_twin import mesh, mesh_checks, m0, m1, m0_report, setpoint
 
 ROOT = Path("runs/cfd/pipeline")
 MAPPING = Path("results/setpoint/model.json")
 SOLVER = "chtMultiRegionSimpleFoam"
-MODELS = {"M0": m0}
+MODELS = {"M0": m0, "M1": m1, "M2": m1, "M3": m1, "measured_split": m1}
+VARIANTS = Path("configs/cfd/physical_variants.json")
+MODELS.update(dict.fromkeys(("M4","M4b","M5","M6","M7"),m1))
 PARTITIONS = ("development","diagnostic","train","test")
 
 
@@ -70,14 +72,37 @@ def configuration(variant="M0",mesh_level="coarse",physical=None,solver=None):
     cfg.pop("observation_id")
     cfg.update(level=mesh_level,timeout_s=3600,pressure_tolerance=1e-8,
                field_tolerance=1e-11,relative_tolerance=0.01)
+    if model is m1:
+        cfg["iterations"] = {"coarse":1200,"medium":1800,"fine":3600}[mesh_level]
+    if variant in ("M2","M3"):
+        artifact = m1.SPLIT.read_bytes()
+        fit = json.loads(artifact)
+        cfg["split"] = dict(kind=variant,range_W=fit["range_W"],**fit[variant],
+                            fit_sha256=digest(artifact))
+    if variant=="measured_split":
+        cfg["split"] = dict(kind=variant,alpha=None)
+    if variant in ("M4","M4b","M5","M6","M7"):
+        cfg["effects"] = json.loads(VARIANTS.read_text())[variant]
+        if "air_heat_fraction" in cfg["effects"]:
+            cfg["aux_distribution"] = "uniform" if variant=="M4" else "forward_flow"
+            cfg["auxiliary"] = json.loads(Path("configs/cfd/auxiliary.json").read_text())
     for group,updates in (("physical",physical),("solver",solver)):
         if updates is None:
             continue
         allowed = {"iterations","write_interval","timeout_s","pressure_tolerance","field_tolerance","relative_tolerance"} if group=="solver" else {
             "air","CPU","SinkBase","intensity","length_over_Dh"}
+        if group=="physical" and model is m1:
+            allowed.add("fin")
+            if "effects" in cfg:
+                allowed.add("effects")
+            if variant=="measured_split":
+                allowed.add("measured_alpha")
         if not isinstance(updates,dict) or updates.keys()-allowed:
             raise ValueError(f"Unknown {group} parameters")
         for key,val in updates.items():
+            if key=="measured_alpha":
+                cfg["split"]["alpha"] = number(key,val,0,1)
+                continue
             if isinstance(cfg[key],dict):
                 if not isinstance(val,dict) or val.keys()-cfg[key].keys():
                     raise ValueError(f"Unknown {key} properties")
@@ -111,7 +136,7 @@ def identity(data,variant,cfg):
     cad = {p.name:digest(p.read_bytes()) for p in Path("geometry").glob("HEATWISE*")
            if p.suffix in (".step",".FCStd")}
     code = {p.name:digest(p.read_bytes()) for p in map(Path,[
-        __file__, MODELS[variant].__file__, mesh.__file__,mesh_checks.__file__,m0_report.__file__])}
+        __file__, m0.__file__, MODELS[variant].__file__, mesh.__file__,mesh_checks.__file__,m0_report.__file__])}
     return dict(inputs=data,variant=variant,configuration=cfg,mesh_id=digest([spec,cad,cfg["level"]]),
                 mesh_spec=spec,cad_sha256=cad,code_sha256=code,solver=SOLVER,solver_version=version(),
                 mapping_sha256=digest(MAPPING.read_bytes()) if "S_fraction" in data else None)
@@ -200,6 +225,8 @@ def matching_solution(folder,job):
 def execute(folder,job):
     case = folder/"case"
     model = MODELS[job["variant"]]
+    if model is m1:
+        return m1.execute(folder,job)
     model.prepare(case,job["configuration"],job["inputs"])
     if not matching_solution(folder,job):
         solve(case,job["configuration"])
@@ -217,6 +244,12 @@ def run(*,P_W,T_inlet_C,S_fraction=None,Q_m3_h=None,variant="M0",mesh_level="coa
     data = point(P_W,T_inlet_C,S_fraction=S_fraction,Q_m3_h=Q_m3_h)
     if Q_m3_h is not None and partition!="diagnostic":
         raise ValueError("Direct flow is diagnostic only")
+    if variant=="measured_split" and partition not in ("diagnostic","development"):
+        raise ValueError("Measured splits are restricted to diagnostics")
+    if "split" in cfg:
+        m1.share(cfg["split"],data["P_W"])
+    if "auxiliary" in cfg:
+        m1.auxiliary_W(cfg,data["P_W"])
     job = identity(data,variant,cfg)
     key = digest(job)
     directory = Path(root)/partition/key
@@ -253,7 +286,7 @@ def run(*,P_W,T_inlet_C,S_fraction=None,Q_m3_h=None,variant="M0",mesh_level="coa
                               "CPU2_W":summary["integrated_sources_W"]["CPU2"],
                               "Re":inputs["Re"],
                               "non_throttling_validity":"unverified",
-                              "prescribed_power_scenario":"equal_fixed",
+                              "prescribed_power_scenario":cfg.get("split",{}).get("kind","equal_fixed"),
                               "solver_wall_s":summary["solver_wall_s"]}
             m0_report.check_balance(summary)
             rec["status"] = "success"

@@ -1,0 +1,12 @@
+{
+  "window": "ss_0012",
+  "parameters": [
+    "eta_Q",
+    "D",
+    "F_d",
+    "H"
+  ],
+  "thermal_rank": 2,
+  "hypothetical_with_pressure_rank": 3,
+  "interpretation": "Observed CPU temperatures alone cannot separate four local responses. Pressure scope unverified."
+}

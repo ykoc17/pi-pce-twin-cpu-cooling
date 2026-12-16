@@ -78,9 +78,9 @@ def surface_data(case, folder, name, n):
     return {patch: list(map(float,stats)) for _,patch,*stats in rows}
 
 
-def sources(case, data, last):
+def sources(case, data, last, alpha=0.5):
     log = (case/"solver.log").read_text()
-    selected = re.findall(r"selected (\d+) cell\(s\) with volume (\S+)",log)
+    selected = re.findall(r"Source: cpuHeating\s+State: active\s+- selecting all cells\s+- selected (\d+) cell\(s\) with volume (\S+)",log)
     require(len(selected)==2,"Expected two CPU source selections")
     watts = {}
     for (r,vol),(count,v) in zip(data["volume_m3"].items(),selected):
@@ -90,7 +90,8 @@ def sources(case, data, last):
         cells = len(read_value(last/r/"T"))
         require(int(count)==cells and np.isclose(float(v),vol,atol=0,rtol=1e-8),"Source selection mismatch")
         watts[r] = q*vol
-        require(np.isclose(watts[r],data["P_W"]/18,rtol=1e-10),"Source power mismatch")
+        target = data["P_W"]/9*(alpha if r=="CPU1" else 1-alpha)
+        require(np.isclose(watts[r],target,rtol=1e-10,atol=1e-12),"Source power mismatch")
     return watts
 
 
@@ -123,7 +124,11 @@ def report(case, out, *, batch=False):
     last = case/str(n)
     hist = history(case,n)
     geo = {r:geometry(case,r) for r in REGIONS}
-    power = sources(case,data,last)
+    alpha = 0.5
+    if "split" in cfg:
+        from thermal_twin.m1 import share
+        alpha = share(cfg["split"],data["P_W"])
+    power = sources(case,data,last,alpha)
     result = transport(last/"Air",geo["Air"][1],data,cfg["air"])
     # Outward inlet conduction on the orthogonal grid, zero outlet gradient.
     cells,area,boundary = geo["Air"][1]["inlet"]
@@ -132,8 +137,26 @@ def report(case, out, *, batch=False):
     grad = (read_value(last/"Air/T")[cells]-data["T_K"])/dx
     result["inlet_conduction_out_W"] = cfg["air"]["Cp"]*np.sum(alpha*area*grad)
     result["net_out_W"] = result["sensible_W"]+result["kinetic_W"]+result["inlet_conduction_out_W"]
-    result["energy_error_fraction"] = result["net_out_W"]/sum(power.values())-1
+    aux = 0.
+    if "auxiliary" in cfg:
+        log = (case/"solver.log").read_text()
+        if cfg["aux_distribution"]=="forward_flow":
+            samples = np.array(re.findall(r"Integrated auxiliary watts (\S+)",log),dtype=float)
+            require(len(samples)==n and np.allclose(samples,data["aux_air_W"],rtol=1e-9,atol=1e-10),
+                    "Flow-weighted source mismatch")
+            aux = float(samples[-1])
+        else:
+            match = re.search(r"Source: auxiliaryHeat\s+State: active\s+- selecting all cells\s+- selected (\d+) cell\(s\) with volume (\S+)",log)
+            require(match and int(match[1])==len(geo["Air"][0]),"Auxiliary selection mismatch")
+            text = (case/"system/Air/fvOptions").read_text().split("auxiliaryHeat")[-1]
+            require("volumeMode specific;" in text,"Wrong auxiliary units")
+            aux = float(re.search(r"h\s*\((\S+) 0\)",text)[1])*float(match[2])
+        require(np.isclose(aux,data["aux_air_W"],rtol=1e-9,atol=1e-10),"Auxiliary integral mismatch")
+        result.update(aux_air_W=aux,total_heat_W=sum(power.values())+aux)
+    result["energy_error_fraction"] = result["net_out_W"]/(sum(power.values())+aux)-1
     heat,errors,jumps = {},{},{}
+    contact = {}
+    resistance = cfg.get("effects",{}).get("contact_m2K_W",0)
     for r in REGIONS:
         vals = surface_data(case,r,"flux_"+r,n)
         heat[r] = {p:v[-1] for p,v in vals.items()}
@@ -145,13 +168,25 @@ def report(case, out, *, batch=False):
                 continue
             reverse = b+"_to_"+r
             errors[p] = heat[r][p]+heat[b][reverse]
-            def ordered(region,patch):
+            def ordered(region,patch,field="T"):
                 centres = geo[region][1][patch][2].round(12)
-                return read_value(last/region/"T",patch)[np.lexsort(centres.T[::-1])]
-            jumps[p] = float(np.max(np.abs(ordered(r,p)-ordered(b,reverse))))
+                values = np.broadcast_to(read_value(last/region/field,patch),(len(centres),))
+                return values[np.lexsort(centres.T[::-1])]
+            delta = ordered(r,p)-ordered(b,reverse)
+            jumps[p] = float(np.max(np.abs(delta)))
+            if resistance and r.startswith("SinkBase") and b.startswith("CPU"):
+                q = ordered(r,p,"wallHeatFlux")
+                qr = ordered(b,reverse,"wallHeatFlux")
+                contact[p] = dict(mean_jump_K=float(-delta.mean()),
+                                  law_error_K=float(np.max(np.abs(delta+resistance*q))),
+                                  flux_error_W_m2=float(np.max(np.abs(q+qr))))
     require(len(errors)==6,"Missing interface")
     balance = {r:sum(heat[r].values())+power.get(r,0)-(result["net_out_W"] if r=="Air" else 0)
                for r in REGIONS}
+    balance["Air"] += aux
+    if resistance:
+        require(len(contact)==2,"Missing finite contacts")
+        meta["contact_checks"] = contact
     temperatures = hist.filter(regex="_C$").iloc[-1].to_dict()
     for r in power:
         t = read_value(last/r/"T")-273.15
@@ -179,17 +214,27 @@ def report(case, out, *, batch=False):
 
 def quality(meta):
     result = meta["results"]
-    return {
+    checks = {
         "thermal_stationarity": max(meta["last_100_span_K"].values()) < 0.01,
         "residuals": max(meta["final_initial_residuals"].values()) < 1e-5,
         "mass": abs(result["mass_error_fraction"]) < 1e-5,
         "energy": abs(result["energy_error_fraction"]) < 0.001,
         "regions": max(map(abs,meta["regional_imbalance_W"].values())) < 0.02,
         "interfaces": max(map(abs,meta["interface_error_W"].values())) < 0.01,
-        "contact": max(meta["max_interface_jump_K"].values()) < 0.01,
+        "contact": all(meta.get("contact_checks",{}).get(p,{}).get("law_error_K",jump)<0.01
+                       for p,jump in meta["max_interface_jump_K"].items()),
     }
+
+
+    if "contact_checks" in meta:
+        checks["contact_flux"] = max(x["flux_error_W_m2"] for x in meta["contact_checks"].values())<0.1
+    if "fin_exchange" in meta:
+        checks.update(active_residuals=meta["last100_residual"]<1e-5,
+                      pressure_stability=meta["dp_drift_Pa"]<0.001*abs(result["dp_Pa"]),
+                      outlet_stability=meta["outlet_drift_K"]<0.01)
+    return checks
 
 
 def check_balance(meta):
     failed = [key for key, passed in quality(meta).items() if not passed]
-    require(not failed, f"M0 balance or convergence check failed: {failed}")
+    require(not failed, f"CFD balance or convergence check failed: {failed}")

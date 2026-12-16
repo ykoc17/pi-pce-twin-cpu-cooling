@@ -1,0 +1,23 @@
+{
+  "variant": "M1",
+  "physical": {
+    "fin": {
+      "H_W_m3K": 6280
+    }
+  },
+  "status": "provisional_development_only",
+  "windows": [
+    "ss_0002",
+    "ss_0003",
+    "ss_0004",
+    "ss_0006",
+    "ss_0007",
+    "ss_0008",
+    "ss_0011",
+    "ss_0012",
+    "ss_0013",
+    "ss_0019"
+  ],
+  "mapping": "0a6b047c1c7f563eb7365996f0f78271ce1c0906d7a36f7911e1114335b0bd7c",
+  "spec": "acae7e4f543725f094fde7a7a1f0c06c26d32c97f740d6252c14d1dfc96b828a"
+}
