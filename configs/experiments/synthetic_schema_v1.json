@@ -1,0 +1,28 @@
+{
+  "version": "M1-v1-sequential",
+  "key": ["partition", "sequence_index"],
+  "identity": ["sample_id", "partition", "training_stage", "sequence_index", "model_id", "model_sha256", "config_hash", "run_id", "status", "error"],
+  "partition": ["train", "test"],
+  "training_stage": {"A":[1,50], "B":[51,75], "C":[76,100], "D":[101,150], "test":null},
+  "status": ["pending", "running", "interrupted", "failed", "success"],
+  "input_units": {"P_W":"W", "T_inlet_C":"degC", "S_fraction":"fraction"},
+  "derived_units": {
+    "Q_predicted_m3_h":"m3/h", "Q_server_m3_h":"m3/h", "u_inlet_m_s":"m/s",
+    "inlet_area_m2":"m2", "CPU1_W":"W", "CPU2_W":"W",
+    "CPU1_max_C":"degC", "CPU2_max_C":"degC", "CPU1_volAverage_C":"degC",
+    "CPU2_volAverage_C":"degC", "T_max_C":"degC", "outlet_C":"degC",
+    "delta_p_CFD_Pa":"Pa", "runtime_s":"s", "solver_wall_s":"s"
+  },
+  "diagnostic_units": {
+    "max_residual_100":"fraction", "max_span_100_K":"K", "dp_drift_Pa":"Pa",
+    "mass_error_fraction":"fraction", "energy_error_fraction":"fraction",
+    "inlet_kg_s":"kg/s", "outlet_kg_s":"kg/s", "max_region_imbalance_W":"W",
+    "max_interface_error_W":"W", "net_out_W":"W"
+  },
+  "flags": ["numerically_valid","inside_dev_hull","inside_calibration_hull","in_fan_band","pilot"],
+  "interpretation": ["non_throttling_validity", "prescribed_power_scenario"],
+  "nullable": {"demo_limit_C":"degC", "thermal_limit_exceeded":"boolean"},
+  "missing_results": "Leave unavailable outputs null on unsuccessful attempts. Preserve their status and error. Never impute.",
+  "eligible_label": "status == success and numerically_valid",
+  "thermal_flag": "null without a configured limit or peak, otherwise T_max_C > demo_limit_C"
+}
