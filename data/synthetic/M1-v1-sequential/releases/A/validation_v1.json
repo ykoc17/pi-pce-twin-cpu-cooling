@@ -1,0 +1,378 @@
+{
+  "created_utc": "2026-12-16T00:33:06.242217+00:00",
+  "snapshot": {
+    "version": "M1-validation-v1",
+    "model": {
+      "variant": "M1",
+      "configuration": {
+        "level": "coarse",
+        "iterations": 1200,
+        "write_interval": 200,
+        "air": {
+          "rho": 1.145,
+          "Cp": 1006,
+          "mu": 1.89e-05,
+          "Pr": 0.71
+        },
+        "CPU": {
+          "rho": 2330,
+          "Cp": 1006,
+          "kappa": 130
+        },
+        "SinkBase": {
+          "rho": 2719,
+          "Cp": 1006,
+          "kappa": 202.4
+        },
+        "fin": {
+          "D_m2_inv": 1000000,
+          "F_m_inv": 5,
+          "H_W_m3K": 6280
+        },
+        "intensity": 0.05,
+        "length_over_Dh": 0.07,
+        "timeout_s": 3600,
+        "pressure_tolerance": 1e-08,
+        "field_tolerance": 1e-11,
+        "relative_tolerance": 0.01
+      },
+      "mesh_id": "2bb16790dbfda70c08b7b1a57b0ea9171a505c3310efc2259b2061de5b7783eb",
+      "mesh_spec": {
+        "units": "mm",
+        "depth": 165.1,
+        "x": [
+          0,
+          195,
+          217.5,
+          262.5,
+          285,
+          335,
+          357.5,
+          402.5,
+          425,
+          508
+        ],
+        "y": [
+          0,
+          4,
+          8,
+          32,
+          40
+        ],
+        "nx": [
+          130,
+          30,
+          60,
+          30,
+          40,
+          30,
+          60,
+          30,
+          56
+        ],
+        "ny": [
+          8,
+          8,
+          24,
+          12
+        ],
+        "levels": {
+          "coarse": 1,
+          "medium": 2,
+          "fine": 4
+        }
+      },
+      "cad_sha256": {
+        "HEATWISE_fin_zones.step": "b3466c1792fb1e4d50c2c64ce50376510a06798862cca0d477a7bc56c16a752e",
+        "HEATWISE_2D.step": "f7989f8bc4f08d276297dfb685ce6b826ee917f44118beea2ddb8fb25b71818d",
+        "HEATWISE_2D.FCStd": "94e0226c202e9a4c54cbb785884141a9936045e31e7fe8969324323487aef6d5"
+      },
+      "code_sha256": {
+        "cfd.py": "c3045b78bbb535c9255a39a80edbd94d22310ab8e99e51c35fe5d276e8e7d7ad",
+        "m0.py": "5491bd7efb69fb99bb0910c3b7071520ec93f1e1f9fb713869ff774f2567410d",
+        "m1.py": "ac63a5682c7fa14ea8a721f8ea9aba9fa4f08f7270aa2791d0659a402004153e",
+        "mesh.py": "77589afed7be896615b0eb8b7ac2c0b84d2f52d1ea46571439d8db3df62f4cbd",
+        "mesh_checks.py": "c2bc795ab745a4ab9e1e5e6fc46bdbf766c285592b09761311e7309d2a2e09ff",
+        "m0_report.py": "d611244328ab444d44adfc8c01fd51c55f9a33fb9017a30943baf72d0008238f"
+      },
+      "solver": "chtMultiRegionSimpleFoam",
+      "solver_version": "Using: OpenFOAM-2512 (2512) - visit www.openfoam.com\nBuild: _bd2b6720-20260127\nArch:  LSB;label=32;scalar=64",
+      "mapping_sha256": "0a6b047c1c7f563eb7365996f0f78271ce1c0906d7a36f7911e1114335b0bd7c"
+    },
+    "candidate": {
+      "variant": "M1",
+      "physical": {
+        "fin": {
+          "H_W_m3K": 6280
+        }
+      },
+      "status": "provisional_development_only",
+      "windows": [
+        "ss_0002",
+        "ss_0003",
+        "ss_0004",
+        "ss_0006",
+        "ss_0007",
+        "ss_0008",
+        "ss_0011",
+        "ss_0012",
+        "ss_0013",
+        "ss_0019"
+      ],
+      "mapping": "0a6b047c1c7f563eb7365996f0f78271ce1c0906d7a36f7911e1114335b0bd7c",
+      "spec": "acae7e4f543725f094fde7a7a1f0c06c26d32c97f740d6252c14d1dfc96b828a"
+    },
+    "mapping": {
+      "selected": "power",
+      "development_cases": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "observed_bands": {
+        "1": [
+          0.434,
+          0.492
+        ],
+        "2": [
+          0.561,
+          0.618
+        ],
+        "3": [
+          0.662,
+          0.722
+        ],
+        "5": [
+          0.865,
+          0.916
+        ]
+      },
+      "models": {
+        "linear": {
+          "formula": "a+b*S",
+          "coefficients": {
+            "a": -16.2835578984804,
+            "b": 427.35274922968705
+          },
+          "min_Q_m3_h": 169.18753526720377,
+          "min_slope": 427.35274922968705,
+          "positive": true,
+          "increasing": true,
+          "mean_case_RMSE": 3.1226230958782435
+        },
+        "quadratic": {
+          "formula": "a+b*S+c*S**2",
+          "coefficients": {
+            "a": -5.793583347394944,
+            "b": 394.3770021648675,
+            "c": 24.481627782896194
+          },
+          "min_Q_m3_h": 169.97729707483273,
+          "min_slope": 415.6270550804214,
+          "positive": true,
+          "increasing": true,
+          "mean_case_RMSE": 7.0090671133555915
+        },
+        "power": {
+          "formula": "a*S**b",
+          "coefficients": {
+            "a": 412.622691456992,
+            "b": 1.0633228698847015
+          },
+          "min_Q_m3_h": 169.85864150967106,
+          "min_slope": 416.16262249949335,
+          "positive": true,
+          "increasing": true,
+          "mean_case_RMSE": 2.62795569607666
+        },
+        "cube_root": {
+          "formula": "a+b*cbrt(S)",
+          "coefficients": {
+            "a": -563.5541845383567,
+            "b": 958.5749339673189
+          },
+          "min_Q_m3_h": 162.19960383882926,
+          "min_slope": 338.77225202464695,
+          "positive": true,
+          "increasing": true,
+          "mean_case_RMSE": 14.845483188329322
+        }
+      },
+      "valid_S": [
+        0.434,
+        0.916
+      ],
+      "predictor": "tunnel_fan_setpoint_fraction",
+      "unit": "fraction",
+      "output": "tunnel_airflow_m3_h",
+      "n": 999,
+      "selection": "minimum equal-case mean RMSE among positive increasing candidates",
+      "estimator": "unweighted least squares in m3/h",
+      "comparison_F": {
+        "selected": "cube_root",
+        "development_cases": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "valid_F": [
+          0.12,
+          0.766
+        ],
+        "observed_bands": {
+          "1": [
+            0.12,
+            0.145
+          ],
+          "2": [
+            0.213,
+            0.266
+          ],
+          "3": [
+            0.338,
+            0.391
+          ],
+          "5": [
+            0.677,
+            0.766
+          ]
+        },
+        "models": {
+          "linear": {
+            "formula": "a+b*F",
+            "coefficients": {
+              "a": 151.636857989346,
+              "b": 309.3203148724475
+            },
+            "min_Q_m3_h": 188.7552957740397,
+            "min_slope": 309.3203148724475,
+            "positive": true,
+            "increasing": true,
+            "mean_case_RMSE": 32.21930446558764
+          },
+          "quadratic": {
+            "formula": "a+b*F+c*F**2",
+            "coefficients": {
+              "a": 106.65949119002943,
+              "b": 593.5258871898156,
+              "c": -324.0150191126351
+            },
+            "min_Q_m3_h": 173.21678137758536,
+            "min_slope": 97.13487790925865,
+            "positive": true,
+            "increasing": true,
+            "mean_case_RMSE": 20.660783469607267
+          },
+          "power": {
+            "formula": "a*F**b",
+            "coefficients": {
+              "a": 421.6017479305068,
+              "b": 0.41885938706535547
+            },
+            "min_Q_m3_h": 173.46378714455045,
+            "min_slope": 206.1816540813764,
+            "positive": true,
+            "increasing": true,
+            "mean_case_RMSE": 5.589456276010477
+          },
+          "cube_root": {
+            "formula": "a+b*cbrt(F)",
+            "coefficients": {
+              "a": -68.06969545611753,
+              "b": 484.4445937127433
+            },
+            "min_Q_m3_h": 170.87892581557975,
+            "min_slope": 192.88732007945498,
+            "positive": true,
+            "increasing": true,
+            "mean_case_RMSE": 3.4697182524769508
+          }
+        }
+      },
+      "versions": {
+        "python": "3.12.3",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1"
+      },
+      "sha256": {
+        "data/raw/ocp_air_cooling_5min.csv": "7a729dcc9d90d1fd7dc0cf761070a2b45ddb367d7710f1e0e92657c32853f1b1",
+        "configs/experiments/validation.json": "73df4f25ecf3d8edb3b6546d9c2f783d469f83deeb08f06647bb669818a0c960",
+        "data/raw/CASES.csv": "814a806918a52941158afdda375b7e4841c4ef42ac973d7c37abcfb718859659",
+        "data/raw/DATA_DICTIONARY.csv": "f054f435214ccfc430f5ca7f70464ff0bb91883dc414efafa791692dbad193e3",
+        "data/derived/development.csv": "5d1b16dc39f3ac5d198daa21de041cb4da581733f1e4a06d1ec86a1b72fb84a3"
+      }
+    },
+    "hashes": {
+      "validation_v1.py": "8ecd9b110f9078053cbaa598491ed880abcfb7ed2de4d9388b140d514af646ff",
+      "coverage.csv": "9c193418c6b0314db4425297381bd5fd06d4f13f7db5df71d333c878f9560400",
+      "candidate.json": "5a171b9496f2f80792d49e59df25e8ef02a752385d2b307fb1d0863daf6ccb6e",
+      "validation.json": "73df4f25ecf3d8edb3b6546d9c2f783d469f83deeb08f06647bb669818a0c960",
+      "workload.json": "9aa42e811ba1933186afb4553c2f3a085b0578cdb7d38cd730af6d9bd0520745",
+      "data_config.py": "4846203b978e4507218009a87de0a4a81ff3282b7c3ea252a2e4a109922ef713",
+      "verification.py": "978ee8f9d30fb2a35dbf91a9b8482d50db4531a00414d3c2e28722427e265b47",
+      "setpoint.py": "fd328f8b3aab3322b3427793ce210bf9d6a3e3337a9fcd6be259fc9117b5ca51",
+      "airflow.py": "dfe6a4db9bd0594819545f674566ce2e3e550c679aa057f533c5934514c6affa",
+      "experimental.py": "c72ba33d16a7b4df99761e60be5f3b660475124fb859a9355d68aa1ec3bc0b46",
+      "workload.py": "235e7768f4e8671f55e7b38cbd1805dbedbd60647f1f512979878034ebd68f68",
+      "preprocessing.py": "e2b7284b411a4db04eb4e4596ace089771c8b1bd36cd26303efa0cfd71b10f64"
+    },
+    "screen": {
+      "levels": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "screen_C": 94,
+      "persistent_fraction": 0.5,
+      "paired_deficit": 0.1,
+      "interpretation": "Development plateau screen only. Neither hardware onset nor an operating limit.",
+      "acceptance": [
+        "Require traceable demand or independent validation of its proxy.",
+        "Require multiple cases per retained load for grouped testing and at least one independently tested interior level for continuous use.",
+        "Require independently justified non-throttling limits and a power error budget linked to thermal headroom.",
+        "Withhold approval if any gate is unresolved. Case 4 cannot determine this decision."
+      ]
+    },
+    "case": 4,
+    "windows": [
+      "ss_0014",
+      "ss_0015",
+      "ss_0016",
+      "ss_0017"
+    ],
+    "groups": {
+      "all": [
+        "no apparent",
+        "suspected",
+        "strong",
+        "indeterminate"
+      ],
+      "normal": [
+        "no apparent"
+      ],
+      "throttling": [
+        "suspected",
+        "strong"
+      ],
+      "indeterminate": [
+        "indeterminate"
+      ]
+    },
+    "inputs": [
+      "total_cpu_power_W",
+      "server_inlet_air_temp_tunnel_C",
+      "tunnel_fan_setpoint_fraction"
+    ],
+    "assumptions": "P/18 per CPU, Q/9, no bypass or auxiliary heat, ideal contact, SST, 160 energy steps",
+    "observation": "max of two solid peaks vs max of 18 sensor window means. Positions vs means of nine.",
+    "eligibility": "All four original windows prescribed power. Normal subset only no apparent throttling.",
+    "score": "Prediction minus measurement. Equal windows. Normalize RMSE by observed range. R2 descriptive only for >=4 variable observations.",
+    "decision": "No deployment. Require four accepted primary solves and increasing peak with load in this case for educational use. Conditional only if extrapolation, systematic misses or insufficient independent cases. No approved engineering tolerance.",
+    "surrogate": "Separate synthetic tests. Provisional 1 K RMSE review scale from numerical budget. No experimental tuning."
+  }
+}

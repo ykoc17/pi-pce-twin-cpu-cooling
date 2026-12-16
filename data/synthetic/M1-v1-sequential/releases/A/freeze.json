@@ -1,0 +1,46 @@
+{
+  "hashes": {
+    "configs/experiments/sampling_v1.json": "5cd9bea942e1ca15cbc22dedfe5128a520251dcea9bd31851cc82e9efc9c9b07",
+    "results/setpoint/reference.json": "417c0a457d168772cf6f14350c40960600cf21908a94470c986d5c240827c967",
+    "configs/cfd/validation_v1.json": "d35aa8170ef89d7706403f29f2c23be87cd85ca9c7cf4cde1beed47937d19a45",
+    "src/thermal_twin/sampling_v1.py": "779163f45e273f908ec10c957292ce94c446415924e85695cea360990d184355",
+    "data/synthetic/M1-v1-sequential/train.csv": "f689fd0126a23c3bd4155b4b68c8822d6bcab7df6747274e2533202cb0fde14f",
+    "data/synthetic/M1-v1-sequential/test.csv": "e47ee41047f4430284361c585bea84d391ef39586c522322d524673e83a4cfeb"
+  },
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pilot_ids": [
+    "tr033",
+    "tr007",
+    "tr003",
+    "tr016",
+    "tr023",
+    "tr034",
+    "tr042",
+    "tr001",
+    "tr020",
+    "tr038"
+  ],
+  "min_cross_distance": 0.03109827138207015,
+  "model": "M1-validation-v1",
+  "bounds": [
+    [
+      384.735294118,
+      1786.22580645
+    ],
+    [
+      25.0,
+      45.0555555556
+    ],
+    [
+      0.43509090909090903,
+      0.9021428571428572
+    ]
+  ],
+  "stages": {
+    "A": 50,
+    "B": 75,
+    "C": 100,
+    "D": 150
+  }
+}

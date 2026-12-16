@@ -1,0 +1,22 @@
+{
+  "version": "M1-v1-sequential",
+  "stage": "A",
+  "n": 50,
+  "partition": "train",
+  "created_utc": "2026-12-16T13:52:48.077842+00:00",
+  "previous_stage": null,
+  "failed_attempts": 0,
+  "sha256": {
+    "records.json.gz": "d5cdb826538f792d470ff8ff786c408d517b281070e9240835671ca3b154adf8",
+    "failed_attempts.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "A-098651a51db0443f8e847fdc78f776a0.csv": "a3e92935c7ab38d8a6118f25a51688454dd82c6dc5035e9c72b7f62f440cbd9f",
+    "inputs.csv": "6a650322e45449f9515a72ae88b6af329c46278f9fab011339b85ee4617f77bf",
+    "batches.json": "fad47767e6a2eb5242da25cfa24fc87bbfd917faa8feb25fc8c6a2f603b1a3ec",
+    "sampling_v1.json": "5cd9bea942e1ca15cbc22dedfe5128a520251dcea9bd31851cc82e9efc9c9b07",
+    "train.csv": "df2cc6d9eb4b2398f214a1c1ce0b716e3e462311f8d7137735535db08871b80b",
+    "synthetic_schema_v1.json": "cf65ee0d23f9005dceef23d792d672073e0b2134f10cdf52f010654c0da4b984",
+    "freeze.json": "9cc27166c261a93a1528aa838e296d866e32e79c4c06cc23bc477a0a35d0502e",
+    "timing.json": "5d2cdf5ff5734300a469f31599caa22d0366760000e597e35fa0b8e482bf829c",
+    "validation_v1.json": "d35aa8170ef89d7706403f29f2c23be87cd85ca9c7cf4cde1beed47937d19a45"
+  }
+}

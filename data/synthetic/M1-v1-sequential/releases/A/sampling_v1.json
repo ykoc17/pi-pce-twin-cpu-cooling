@@ -1,0 +1,11 @@
+{
+  "dataset": "M1-v1-sequential",
+  "reference": "results/setpoint/reference.json",
+  "stages": {"A":50,"B":75,"C":100,"D":150},
+  "train_seed": 140521,
+  "sobol_seed": 140522,
+  "test_seed": 937241,
+  "swaps": 2500,
+  "demo_limit_C": null,
+  "workers": 2
+}

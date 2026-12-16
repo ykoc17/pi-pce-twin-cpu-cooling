@@ -1,0 +1,51 @@
+{
+  "stage": "A",
+  "n": 50,
+  "pilots": 10,
+  "new": 40,
+  "failed_attempts": 0,
+  "valid": 50,
+  "invalid": 0,
+  "primary_status_counts": {
+    "success": 50
+  },
+  "thermal_limit_C": null,
+  "thermal_exceedances": null,
+  "limit_unclassified": 50,
+  "workers": [
+    2
+  ],
+  "production_s": 2226.966640189996,
+  "pilot_s": 549.5806375440006,
+  "total_wall_s": 2776.5472777339965,
+  "mean_s": 110.91840019053969,
+  "max_s": 148.78722636699968,
+  "min_s": 93.95193085700157,
+  "new_mean_s": 111.21180913969928,
+  "new_max_s": 127.29109073899599,
+  "minimum_free_disk_GiB": 198.571,
+  "minimum_available_MiB": 6686,
+  "peak_1min_load": 2.9,
+  "portable_bytes": 154025,
+  "case_bytes": 1442963955,
+  "flow_bytes": 1023983879,
+  "max_abs": {
+    "source_error_W": 0.0,
+    "energy_error_fraction": 6.066969149287615e-11,
+    "mass_error_fraction": 2.8147439986157255e-11,
+    "max_residual_100": 1.6878615666382e-08,
+    "max_span_100_K": 1.0231815394945443e-12,
+    "max_region_imbalance_W": 5.071299824521702e-09,
+    "max_interface_error_W": 1.7607248992135283e-11,
+    "dp_drift_Pa": 9.638194242711506e-09,
+    "outlet_drift_K": 0.0
+  },
+  "support": {
+    "inside_dev_hull": 5,
+    "inside_calibration_hull": 3,
+    "in_fan_band": 23
+  },
+  "cpu2_hotter": 50,
+  "hottest": "tr001",
+  "coolest": "tr003"
+}
