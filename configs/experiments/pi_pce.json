@@ -1,0 +1,7 @@
+{
+  "collocation_side": 5,
+  "diagnostic_side": 31,
+  "tol": 1e-8,
+  "max_refinements": 30,
+  "selection": "Require solver success and sign feasibility, then minimize paired five-fold RMSE with lower degree on ties."
+}

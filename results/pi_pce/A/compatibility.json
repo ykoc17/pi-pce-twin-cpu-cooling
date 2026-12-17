@@ -1,0 +1,40 @@
+{
+  "total_pairs": 1225,
+  "comparable": 305,
+  "wrong_order": 0,
+  "smallest_rise_K": 7.16822994025199,
+  "isolated_pairs": 0,
+  "increasing_resistance_steps": 0,
+  "m0_slopes": [
+    {
+      "window": "ss_0008",
+      "variable": "P_W",
+      "slope": 0.272444766736
+    },
+    {
+      "window": "ss_0008",
+      "variable": "T_inlet_C",
+      "slope": 0.999999997428
+    },
+    {
+      "window": "ss_0008",
+      "variable": "S_fraction",
+      "slope": -149.863778802
+    },
+    {
+      "window": "ss_0012",
+      "variable": "P_W",
+      "slope": 0.243597818304
+    },
+    {
+      "window": "ss_0012",
+      "variable": "T_inlet_C",
+      "slope": 1.00000000871
+    },
+    {
+      "window": "ss_0012",
+      "variable": "S_fraction",
+      "slope": -321.134426625
+    }
+  ]
+}

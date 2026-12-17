@@ -1,0 +1,285 @@
+{
+  "format": "standard-legendre-v1",
+  "status": "provisional",
+  "inputs": [
+    "P_W",
+    "T_inlet_C",
+    "S_fraction"
+  ],
+  "target": "T_max_C",
+  "reference": "independent uniform",
+  "degree": 3,
+  "bounds": [
+    [
+      384.735294118,
+      1786.22580645
+    ],
+    [
+      25.0,
+      45.0555555556
+    ],
+    [
+      0.43509090909090903,
+      0.9021428571428572
+    ]
+  ],
+  "powers": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      2,
+      1,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ]
+  ],
+  "coefficients": [
+    76.40079752716757,
+    -3.930971350350726,
+    5.791737429853531,
+    15.42513514054491,
+    0.7211607567801143,
+    -0.0067345617540647785,
+    0.006911965703834829,
+    -1.4644469387146644,
+    -0.005338654510904076,
+    -0.0002949901710745903,
+    -0.14376981858801374,
+    0.011378779331925321,
+    -0.013651295613928959,
+    -0.00883341004063025,
+    0.27976832550396796,
+    -0.008169979843472161,
+    0.006592211485822052,
+    -0.005436894608938438,
+    -0.0015692956542292281,
+    -0.0005579246574661619
+  ],
+  "mean_C": 76.40079752716757,
+  "variance_K2": 289.69582818892223,
+  "metadata": {
+    "stage": "A",
+    "train_sha256": "df2cc6d9eb4b2398f214a1c1ce0b716e3e462311f8d7137735535db08871b80b",
+    "split_file": "results/pce_splits/A.json",
+    "split_sha256": "f0af954542c2430df97b679723b518bbaf13a1f72ff62ae1705ce48e715aa1c5",
+    "model_sha256": [
+      "d35aa8170ef89d7706403f29f2c23be87cd85ca9c7cf4cde1beed47937d19a45"
+    ],
+    "regression": {
+      "max_degree": 6,
+      "min_ratio": 2.0,
+      "folds": 5,
+      "repeats": 20,
+      "seed": 160531,
+      "learning_sizes": [
+        20,
+        30,
+        40,
+        50,
+        60,
+        75,
+        80,
+        100,
+        120
+      ],
+      "selection": "minimum pooled out-of-fold RMSE, lower degree on ties"
+    },
+    "constraints": {
+      "collocation_side": 5,
+      "diagnostic_side": 31,
+      "tol": 1e-08,
+      "max_refinements": 30,
+      "selection": "Require solver success and sign feasibility, then minimize paired five-fold RMSE with lower degree on ties."
+    },
+    "signed_derivatives": [
+      1.0,
+      1.0,
+      -1.0
+    ],
+    "solver": "feasible OLS or SLSQP on QR displacement",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "regularization": null,
+    "cv": {
+      "kind": "cv",
+      "degree": 3,
+      "n_fit": 40,
+      "n_basis": 20,
+      "ratio": 2.0,
+      "r2": 0.9999119533653984,
+      "mae_K": 0.11192447076287829,
+      "rmse_K": 0.15981941117681212,
+      "nrmse_pct": 0.23740290183711987,
+      "bias_K": -0.007007475017091501,
+      "max_abs_K": 0.6520614008275061,
+      "under_K": 0.6520614008275061,
+      "repeat_sd_K": 0.01501355915054941,
+      "repeat_min_K": 0.1302243640504319,
+      "repeat_max_K": 0.1941674986956877,
+      "fold_sd_K": 0.04688508332723553,
+      "fold_min_K": 0.06300966236540047,
+      "fold_max_K": 0.25881679811007285,
+      "median_condition": 3.928701893866241,
+      "max_condition": 6.610171964904118,
+      "min_rank": 20,
+      "mean_fit_rmse_K": 0.04726880678363154
+    },
+    "diagnostics": {
+      "kind": "full",
+      "repeat": 0,
+      "fold": 0,
+      "n_fit": 50,
+      "degree": 3,
+      "n_basis": 20,
+      "ratio": 2.5,
+      "rank": 20,
+      "singular_values": [
+        9.301282329623934,
+        8.813049966305085,
+        8.33321636312475,
+        8.232538786288023,
+        7.990130305328525,
+        7.51788605781875,
+        7.419678648489094,
+        7.308825752365759,
+        7.178576275262166,
+        7.066815523413191,
+        6.994263667268238,
+        6.928539484418779,
+        6.79968700705025,
+        6.332443237473297,
+        6.089930345740961,
+        5.5190106116314,
+        5.347847022459418,
+        4.98972940099544,
+        4.1431901473524615,
+        3.779318477269317
+      ],
+      "condition": 2.4611004300289663,
+      "ols_P_min": 0.033224824163269,
+      "ols_P_violations": 0,
+      "ols_T_min": 0.9662607464929512,
+      "ols_T_violations": 0,
+      "ols_S_min": 6.888507068064982,
+      "ols_S_violations": 0,
+      "pi_P_min": 0.033224824163269,
+      "pi_P_violations": 0,
+      "pi_T_min": 0.9662607464929512,
+      "pi_T_violations": 0,
+      "pi_S_min": 6.888507068064982,
+      "pi_S_violations": 0,
+      "method": "feasible OLS",
+      "converged": true,
+      "sign_scope": "sampled",
+      "qp_calls": 0,
+      "iterations": 0,
+      "refinements": 0,
+      "initial_rows": 375,
+      "added_rows": [],
+      "diagnostic_points": 29791,
+      "min_constraint_margin": 0.033224824163269,
+      "stationarity": 0.0,
+      "coefficient_change_K": 0.0,
+      "training_sse_increase": 0.0,
+      "train_r2": 0.9999885478334076,
+      "train_mae_K": 0.048534230676695954,
+      "train_rmse_K": 0.057639071266059744,
+      "train_nrmse_pct": 0.08561965456511754,
+      "train_bias_K": 2.2026824808563106e-14,
+      "train_max_abs_K": 0.1587978434293973,
+      "train_under_K": 0.1587978434293973
+    }
+  }
+}
