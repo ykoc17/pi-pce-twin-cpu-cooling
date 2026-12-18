@@ -1,0 +1,24 @@
+{
+  "version": "stage-A-review-v1",
+  "approval": "explicit user approval before joint assessment",
+  "evaluation": "pooled repeated five-fold out-of-fold predictions",
+  "limits": {
+    "rmse_K": 0.5,
+    "mae_K": 0.4,
+    "max_abs_K": 1.0,
+    "under_K": 1.0,
+    "repeat_sd_K": 0.1,
+    "max_condition": 30.0
+  },
+  "full_rank": true,
+  "min_ratio": 2.0,
+  "grid_side": 31,
+  "sign_tolerance": 1e-8,
+  "allowed_violations": 0,
+  "minimum_paired_gain_K": 0.1,
+  "gain_must_exceed_paired_sd": true,
+  "families": ["standard_pce","pi_pce"],
+  "boundary": "unassessed by user instruction",
+  "thermal_limit_C": null,
+  "require_both": true
+}

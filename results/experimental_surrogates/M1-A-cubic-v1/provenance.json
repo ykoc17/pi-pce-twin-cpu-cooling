@@ -1,0 +1,26 @@
+{
+  "surrogate_manifest": "4d0693f6fa2f19d38190f6b694ef876edb84bf8b85d4540d90d4dceb189a9038",
+  "prompt13_manifest": "bdddab827f0ef6aa10d7564ced986ce487ab22525b4bcd13e902d627d83f4839",
+  "primary": "pi_pce",
+  "source": "results/validation_v1/primary.csv",
+  "groups": {
+    "all": [
+      "no apparent",
+      "suspected",
+      "strong",
+      "indeterminate"
+    ],
+    "normal": [
+      "no apparent"
+    ],
+    "throttling": [
+      "suspected",
+      "strong"
+    ],
+    "indeterminate": [
+      "indeterminate"
+    ]
+  },
+  "error": "prediction minus reference in K",
+  "nrmse": "100 RMSE / within-group reference range"
+}

@@ -98,16 +98,18 @@ def thermal_flags(peak,limit):
     return dict(demo_limit_C=limit,thermal_limit_exceeded=None if limit is None else bool(peak>limit))
 
 
-def extract(row,entry,snapshot):
+def extract(row,entry,snapshot, *, partition="train"):
+    if partition not in ("train","test") or row.get("partition",partition)!=partition:
+        raise ValueError("Unexpected partition")
     sample = {k:row[k] for k in batch.COLUMNS}
-    if entry["sample"]!=sample or entry["position"]!=row["sequence_index"] or entry["partition"]!="train":
+    if entry["sample"]!=sample or entry["position"]!=row["sequence_index"] or entry["partition"]!=partition:
         raise ValueError("Mismatched sample")
     meta = dict(**row,model_id=snapshot["version"],model_sha256=cfd.digest(gate.SPEC.read_bytes()),
                 run_id=entry.get("run_id"),config_hash=entry.get("config_hash"),status=entry["status"],
                 runtime_s=entry.get("runtime_s"),numerically_valid=False,error=entry.get("error"))
     if entry["status"]!="success":
         return meta
-    folder = cfd.ROOT/"train"/entry["config_hash"]/entry["run_id"]
+    folder = cfd.ROOT/partition/entry["config_hash"]/entry["run_id"]
     run = gate.load(folder/"run.json")
     summary = gate.load(folder/"summary.json")
     job = dict(snapshot["model"],inputs=cfd.point(**{k:sample[k] for k in COLS}))

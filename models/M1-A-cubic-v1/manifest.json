@@ -1,0 +1,97 @@
+{
+  "version": "M1-A-cubic-v1",
+  "decision": "STOP approved",
+  "roles": {
+    "primary": "pi_pce",
+    "comparison": "standard_pce"
+  },
+  "selection": "Methodological consistency on a training-only tie",
+  "independent_validation": "Separate approval required before testing and moment checks",
+  "sample_ids": [
+    "tr001",
+    "tr002",
+    "tr003",
+    "tr004",
+    "tr005",
+    "tr006",
+    "tr007",
+    "tr008",
+    "tr009",
+    "tr010",
+    "tr011",
+    "tr012",
+    "tr013",
+    "tr014",
+    "tr015",
+    "tr016",
+    "tr017",
+    "tr018",
+    "tr019",
+    "tr020",
+    "tr021",
+    "tr022",
+    "tr023",
+    "tr024",
+    "tr025",
+    "tr026",
+    "tr027",
+    "tr028",
+    "tr029",
+    "tr030",
+    "tr031",
+    "tr032",
+    "tr033",
+    "tr034",
+    "tr035",
+    "tr036",
+    "tr037",
+    "tr038",
+    "tr039",
+    "tr040",
+    "tr041",
+    "tr042",
+    "tr043",
+    "tr044",
+    "tr045",
+    "tr046",
+    "tr047",
+    "tr048",
+    "tr049",
+    "tr050"
+  ],
+  "inputs": [
+    "P_W",
+    "T_inlet_C",
+    "S_fraction"
+  ],
+  "target": "T_max_C",
+  "bounds": [
+    [
+      384.735294118,
+      1786.22580645
+    ],
+    [
+      25.0,
+      45.0555555556
+    ],
+    [
+      0.43509090909090903,
+      0.9021428571428572
+    ]
+  ],
+  "reference": "independent uniform",
+  "transform": "xi_i = 2*(x_i-lower_i)/(upper_i-lower_i)-1, reject outside bounds",
+  "basis": "product_i sqrt(2*k_i+1)*Legendre_k_i(xi_i), sum(k_i)<=3, ordered by powers",
+  "sha256": {
+    "candidates.csv": "eb5cb174c9f81eaf0150f2a745134b7a602c8a965f9998bc8375cfad4efd6ea1",
+    "cfd.json": "d35aa8170ef89d7706403f29f2c23be87cd85ca9c7cf4cde1beed47937d19a45",
+    "constraints.json": "c063dddb69d39a430238b5a1f105c0d5549ab4a2dcd4818f9e1fddb56895ce09",
+    "criteria.json": "97b431111db5d287c757a59ce7563db87e2b1b3aea7e5b03ace2498da51b36a8",
+    "pi_pce.json": "8c82e9e7a20f252fd928d1da7afa952a5b21fdc4ac9393da2c9d4680c22d2ebd",
+    "prior_review.json": "932e3a40f0b7f948f6b8e3e906e705c4bd5a1ad6a4b1956f244d58b6fb13a95d",
+    "regression.json": "f4258da628e7cedb06216d947bbaaf048f2af76e9cd175a094a343d04669e944",
+    "splits.json": "f0af954542c2430df97b679723b518bbaf13a1f72ff62ae1705ce48e715aa1c5",
+    "standard_pce.json": "8cb68278e234ba059138e0d438c90adb5060e5934c5a631b3b1d3a4ab79d054c",
+    "train.csv": "df2cc6d9eb4b2398f214a1c1ce0b716e3e462311f8d7137735535db08871b80b"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "freeze": "4d0693f6fa2f19d38190f6b694ef876edb84bf8b85d4540d90d4dceb189a9038",
+  "release_sha256": "b3315a0ff7f34ebe574a6f1629713ad501f84a253785d115b8a176f73af8c7aa",
+  "training_wall_s": 2776.5472777339965,
+  "test_wall_s": 2321.2883142970004,
+  "total_wall_s": 5097.835592030997,
+  "boundary": "unassessed by user instruction",
+  "models": {
+    "pi_pce": {
+      "role": "primary",
+      "checks": {
+        "rmse_K": true,
+        "mae_K": true,
+        "max_abs_K": true,
+        "under_K": true,
+        "derivatives": true
+      },
+      "passed": true
+    },
+    "standard_pce": {
+      "role": "comparison",
+      "checks": {
+        "rmse_K": true,
+        "mae_K": true,
+        "max_abs_K": true,
+        "under_K": true,
+        "derivatives": true
+      },
+      "passed": true
+    }
+  }
+}

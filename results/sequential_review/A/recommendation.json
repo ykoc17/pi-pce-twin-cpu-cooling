@@ -1,0 +1,18 @@
+{
+  "stage": "A",
+  "recommendation": "STOP",
+  "passing_degrees": {
+    "standard_pce": 3,
+    "pi_pce": 3
+  },
+  "first_pass": {
+    "standard_pce": "A",
+    "pi_pce": "A"
+  },
+  "criteria_sha256": "97b431111db5d287c757a59ce7563db87e2b1b3aea7e5b03ace2498da51b36a8",
+  "training_sha256": "df2cc6d9eb4b2398f214a1c1ce0b716e3e462311f8d7137735535db08871b80b",
+  "splits_sha256": "f0af954542c2430df97b679723b518bbaf13a1f72ff62ae1705ce48e715aa1c5",
+  "thermal_boundary": "unassessed by user instruction",
+  "cost": 2776.5472777339965,
+  "status": "awaiting manual decision"
+}

@@ -33,13 +33,13 @@ def admissible(r):
     # No upper-temperature filter. Engineering limits do not govern solver quality.
 
 
-def audit(row,entry,snap):
-    r = report.extract(row,entry,snap)
+def audit(row,entry,snap, *, partition="train"):
+    r = report.extract(row,entry,snap,partition=partition)
     require(r["numerically_valid"],f"Rejected run {row['sample_id']}")
     admissible(r)
-    folder = cfd.ROOT/"train"/r["config_hash"]/r["run_id"]
+    folder = cfd.ROOT/partition/r["config_hash"]/r["run_id"]
     flow_id = gate.load(folder/"flow.json")["id"]
-    flow = cfd.ROOT/"train/flows"/flow_id
+    flow = cfd.ROOT/partition/"flows"/flow_id
     case = folder/"case"
     meta = gate.load(folder/"summary.json")
     inputs = meta["inputs"]

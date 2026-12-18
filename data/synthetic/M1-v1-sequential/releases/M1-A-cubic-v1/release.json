@@ -1,0 +1,21 @@
+{
+  "freeze": "4d0693f6fa2f19d38190f6b694ef876edb84bf8b85d4540d90d4dceb189a9038",
+  "batches": [
+    {
+      "started": "2026-12-17T15:33:48.740958+00:00",
+      "workers": 2,
+      "freeze": "4d0693f6fa2f19d38190f6b694ef876edb84bf8b85d4540d90d4dceb189a9038",
+      "status": "success",
+      "failures": {},
+      "finished": "2026-12-17T16:12:30.030456+00:00",
+      "elapsed_s": 2321.2883142970004
+    }
+  ],
+  "sha256": {
+    "records.json.gz": "db4d6757762233900962bf12ba79ba4077d8c04dc7b38ff88bc5655042718f50",
+    "failed_attempts.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "inputs.csv": "e47ee41047f4430284361c585bea84d391ef39586c522322d524673e83a4cfeb",
+    "test.csv": "459078ef4c360e2461c1b44625bdde995e207fc22df28a3df1656d8db4ee90a5",
+    "manifest.json": "bbe584ebd8adbd689e3b155ec63b40c68a1a7da0f1172dda057d6a0e23db4c00"
+  }
+}
