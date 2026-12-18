@@ -1,0 +1,6 @@
+Case-balanced quantity,"Nominal H, RMSE in K","Fitted H, RMSE in K"
+Both positions,12.76,2.78
+CPU1,13.56,3.00
+CPU2,11.90,2.55
+Rack peak,14.69,3.27
+Socket gap,2.25,2.85

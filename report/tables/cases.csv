@@ -1,0 +1,6 @@
+Case,Inlet °C,DP label,Rows,Windows,Use
+1,25,2,249,4,Develop
+2,35,4,304,4,Develop
+3,45,6,237,5,Develop
+4,45,8,309,4,Validate
+5,45,10,209,2,Develop

@@ -1,0 +1,14 @@
+HEATWISE experimental release. Dataset for Performance evaluation of two-phase direct-to-chip liquid cooling combined with air cooling for data centers. Zenodo record 23237930. https://zenodo.org/records/23237930. Air benchmark, cases and data dictionary supplied locally.
+V. E. Ahmadi, H. A. Barestrand, J. Summers and C. Yilmaz (2026). Performance evaluation of two-phase direct-to-chip liquid cooling combined with air cooling for data centers. Case Studies in Thermal Engineering 78, 107650. doi:10.1016/j.csite.2026.107650.
+W. Kritzinger, M. Karner, G. Traar, J. Henjes and W. Sihn (2018). Digital Twin in manufacturing: A categorical literature review and classification. IFAC-PapersOnLine 51(11). doi:10.1016/j.ifacol.2018.08.474.
+S. V. Patankar (1980). Numerical Heat Transfer and Fluid Flow. Hemisphere Publishing. Catalogue record https://catalogue.library.cern/literature/6tzx9-nw027.
+F. R. Menter (1994). Two-equation eddy-viscosity turbulence models for engineering applications. AIAA Journal 32(8). doi:10.2514/3.12149.
+D. A. Nield and A. Bejan (2017). Convection in Porous Media. 5th ed., Springer. doi:10.1007/978-3-319-49562-0.
+OpenCFD. OpenFOAM v2512, build bd2b6720. Local solver source and tutorials for chtMultiRegionSimpleFoam, cpuCabinet and DarcyForchheimerTemplates.C. Implementation reference for the finite-volume equations and drag convention.
+P. Z. G. Qian (2009). Nested Latin hypercube designs. Biometrika 96(4), 957–970. doi:10.1093/biomet/asp045.
+D. Xiu and G. E. Karniadakis (2002). The Wiener–Askey polynomial chaos for stochastic differential equations. SIAM Journal on Scientific Computing 24(2). doi:10.1137/S1064827501387826.
+G. Blatman and B. Sudret (2011). Adaptive sparse polynomial chaos expansion based on least angle regression. Journal of Computational Physics 230. doi:10.1016/j.jcp.2010.12.021. Background on regression design and model selection.
+C. L. Lawson and R. J. Hanson (1995). Solving Least Squares Problems. SIAM Classics in Applied Mathematics. doi:10.1137/1.9781611971217.
+NIST Digital Library of Mathematical Functions. §3.5, Quadrature, especially Gauss quadrature. https://dlmf.nist.gov/3.5.
+D. Kraft (1988). A software package for sequential quadratic programming. DFVLR-FB 88-28. German Aerospace Center technical report.
+M. C. Kennedy and A. O’Hagan (2001). Bayesian calibration of computer models. Journal of the Royal Statistical Society, Series B 63(3), 425–464. doi:10.1111/1467-9868.00294.
