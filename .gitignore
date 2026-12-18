@@ -13,3 +13,5 @@ htmlcov/
 runs/cfd/*
 !runs/cfd/.gitkeep
 *:Zone.Identifier
+/runs/by_model/
+/runs/studies/

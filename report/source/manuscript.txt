@@ -511,3 +511,48 @@ For this report, scripts read released files, extract numerical tables, draw sch
 ^Open documentation issues
 The historical commissioning defaults remain M0 in some configuration entry points. The active study contract takes precedence over those defaults. The calibration candidate originally carried provisional status. The subsequent physical snapshot fixes its rounded value. A training-only recommendation favoring ordinary PCE precedes the final release decision. Early analyses used raw F and earlier data descriptions refer to a planned hybrid benchmark. Only measured S and the air dataset enter the final chain.
 Before external circulation confirm author and institutional information, bibliographic metadata for the dataset, equipment identity, pressure units, actual actuator authority and geometric assumptions. New engineering evidence is required for protection thresholds and quantitative margins.
+
++Input and validation rules for a new study
+^Measurements and control
+Use the input order in configs/twin.json. Supply total power P across 18 CPUs in W, inlet temperature in °C and directly measured fan setpoint S as a fraction. Total server electrical consumption also covers other loads. Retain the original fan signal F for steady-window selection and historical analyses. Never reconstruct S from F.
+Use load_development and airflow_m3_h from thermal_twin.setpoint with the stage 05 mapping. M1 divides tunnel flow in m³/h equally among nine servers and CPU power equally among 18 CPUs. The cubic predictors accept S directly. Stage 03 archives the early raw-fan regressions. Their commands and settings have been retired. The shared Legendre basis remains in use.
+Only S is a routine decision. Minimize S within the supported domain subject to an engineering-supplied thermal limit and margin. The 94 °C screen flags possible throttling. Workload commands are unknown. Treat workload fits as diagnostics and exclude scheduling, power recovery and throttling feedback from control predictions.
+^Independence of the evidence
+Preserve the case and time identifiers for all 19 windows. Develop on the 15 observations from cases 1, 2, 3 and 5. Fit learned preprocessing and mappings inside development folds. Reserve case 4 and its raw history. Its four windows constitute one independent experiment.
+Freeze CFD before evaluation. Separate measured-flow diagnostics from end-to-end predictions. Pressure is secondary. A representative pair of CPU solids only approximates the rack maximum across 18 sensors. Compare both surrogates on identical training splits and freeze selection before independent synthetic evaluation. Report CFD approximation errors separately from experimental discrepancies. Both holdouts have been evaluated for v1. Disclose reuse in any subsequent iteration.
+^Replay both cubics from the 50 accepted simulations
+Activate the Linux environment at the repository root. Start in a fresh shell with a unique study name. The copy includes the domain, flow perturbation checks and cost record. It excludes independent test targets. Compare the resulting manifest digest with the one in Appendix C.
+$python scripts/workspace.py verify
+$python scripts/workspace.py study replay --start training
+$cd runs/studies/replay
+$export PYTHONPATH=.:src
+$python -m thermal_twin.pce_study A
+$python -m thermal_twin.pi_study A
+$python -m thermal_twin.sequential_review
+$python -m thermal_twin.surrogate_freeze
+$sha256sum models/M1-A-cubic-v1/manifest.json
++Reproduction from raw measurements
+^Isolate the study
+From the repository root in a fresh Linux shell, activate the environment and run the commands below. The study contains separate copies of the code, configuration and inputs. Git ignores runs/studies, so archive reviewed studies explicitly.
+$python scripts/workspace.py study physics --start raw
+$cd runs/studies/physics
+$export PYTHONPATH=.:src
+$python -m thermal_twin preprocess
+$python -m thermal_twin.experimental
+$python -m thermal_twin.airflow
+$python -m thermal_twin.relationships
+$python -m thermal_twin.setpoint
+$python -m thermal_twin.workload
+The first two modules check the 19 windows. Airflow and relationships preserve earlier F studies. The measured-S branch supplies the current model.
+^Generate development cases
+Install Gmsh and OpenCFD v2512. Adjust the installation path as needed. The following commands build meshes and launch simulations. The calibrated M1 profile reuses the selected exchange coefficient. To vary it, copy the profile, edit physical.fin.H_W_m3K and choose another dataset name. Use one or two local workers.
+$source /usr/lib/openfoam/openfoam2512/etc/bashrc
+$python -m thermal_twin.mesh
+$python -m thermal_twin.cfd_batch --config configs/cfd/pipeline.json --dataset M0-smoke
+$python -m thermal_twin.cfd_batch --config configs/cfd/M1_calibrated.json --dataset M1-reference
+$python scripts/workspace.py runs
+^Review points in the numbered results
+07–10. The mesh, m0, m1 and cfd modules generate cases without static templates. Inspect cfd_review, verification, verification_report and verification_plots for numerical acceptance and cost. Browse local attempts under runs/by_model.
+11–15. Follow m1_study, power_split, split_study and physical_study individually before using --combined. Review their reports, calibration_runs, calibration_verify and calibration_report. Run validation_v1 freeze before validation_v1 primary, validation_flow and validation_report.
+16–17. Review sampling_v1 freeze and sampling_report design, then sampling_v1 pilot and sampling_report pilot. After approval, use production A, production_release A and production_report A. Preserve accepted records and failure logs.
+18–22. For a regression study edit standard_pce.json or pi_pce.json under configs/experiments in the training copy before fitting. Stop at sequential_review for changed settings. Reverify and recalibrate changed physics. Assign new versions and retain integrity checks. Use independent, independent_report and experimental_surrogates only for evaluation.

@@ -37,24 +37,6 @@ def main(argv: list[str] | None = None) -> int:
                             help="Initial interval to discard (default: preprocessing config)")
     preprocess.add_argument("--stability-window-minutes", type=float,
                             help="Sliding stability window (default: preprocessing config)")
-    from configs.input_config import DEFAULT_INPUTS_OUTPUT, DEFAULT_OBSERVATIONS_PATH
-    inputs = commands.add_parser("inputs", help="Legacy F: specify reference input distributions and diagnose sampling/coverage")
-    inputs.add_argument("--data", type=Path, default=DEFAULT_OBSERVATIONS_PATH,
-                        help="Accepted operating-period CSV (default: %(default)s)")
-    inputs.add_argument("--output", type=Path, default=DEFAULT_INPUTS_OUTPUT,
-                        help="Results directory (default: %(default)s)")
-    inputs.add_argument("--scenario", type=Path,
-                        help="Optional JSON specifying a Gaussian-copula operating scenario; never fitted automatically")
-    from configs.physics_config import DEFAULT_PHYSICS_OUTPUT
-    physics = commands.add_parser("fit-physics", help="Legacy thermal-rule experiment; historical F")
-    physics.add_argument("--data", type=Path, default=DEFAULT_OBSERVATIONS_PATH,
-                         help="Accepted operating-period CSV (default: %(default)s)")
-    physics.add_argument("--output", type=Path, default=DEFAULT_PHYSICS_OUTPUT,
-                         help="Results directory (default: %(default)s)")
-    from configs.pce_config import DEFAULT_PCE_OUTPUT
-    pce = commands.add_parser("fit-pce", help="Legacy F: fit measured-data PCE with monotonicity constraints")
-    pce.add_argument("--data", type=Path, default=DEFAULT_OBSERVATIONS_PATH)
-    pce.add_argument("--output", type=Path, default=DEFAULT_PCE_OUTPUT)
     commands.add_parser("setpoint", help="Build canonical P, inlet, S tables and analyses")
     args = parser.parse_args(argv)
     try:
@@ -62,34 +44,6 @@ def main(argv: list[str] | None = None) -> int:
             from thermal_twin.setpoint import main as release
             release()
             print("Canonical release in data/derived/setpoint and results/setpoint")
-            return 0
-        if args.command == "fit-pce":
-            from thermal_twin.monotonic_pce import run_pce
-            result = run_pce(args.data, args.output)
-            print(f"PCE with monotonicity constraints: {args.output / 'report.md'}")
-            print(result["metrics"][["method", "RMSE_C", "max_abs_error_C"]].to_string(index=False))
-            print("19 measured observations; no synthetic temperature targets. Early case-wise comparison only.")
-            return 0
-        if args.command == "fit-physics":
-            from thermal_twin.physics import run_physics
-            result = run_physics(args.data, args.output)
-            model = result["model"]
-            print(f"Thermal-resistance rule fitted to {result['observations']} observations: {args.output / 'report.md'}")
-            print(f"  offset={model.offset_C:.3f} C, K={model.K_C_per_W:.5f} C/W, gamma={model.gamma:.4f}, "
-                  f"F_ref={model.fan_reference:.6f} (raw, unverified unit)")
-            print(f"  RMSE: training {result['training']['RMSE_C']:.2f} C, "
-                  f"held-out cases {result['held_out']['RMSE_C']:.2f} C")
-            print(f"{result['check_points']} check points saved. They are not measurements; no PCE is fitted.")
-            return 0
-        if args.command == "inputs":
-            from thermal_twin.inputs import run_inputs
-            result = run_inputs(args.data, args.output, args.scenario)
-            print(f"Input models and diagnostics: {args.output / 'report.md'}")
-            print(f"A: independent uniform reference; exact spans of {result['observations']} period means.")
-            for parameter in result["parameters"]:
-                print(f"  {parameter['input']}: Uniform({parameter['lower']:.12g}, {parameter['upper']:.12g})")
-            print(f"B: {result['scenario']['status']}; no operating distribution estimated from the controlled design.")
-            print("Experimental sampling is not physical uncertainty. Fan-signal unit is unverified.")
             return 0
         if args.command == "preprocess":
             from configs.preprocessing_config import DEFAULT_PREPROCESSING_CONFIG

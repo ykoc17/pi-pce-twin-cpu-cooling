@@ -172,6 +172,12 @@ for l in lines:
         for i,b in enumerate((R/'references/sources.txt').read_text().splitlines(),1):
             p=doc.add_paragraph();p.paragraph_format.space_after=Pt(6)
             style(p.add_run(f'[{i}]   '+b),9.2)
+    elif op=='$':
+        p=doc.add_paragraph()
+        p.paragraph_format.space_after=Pt(1)
+        run=p.add_run(t)
+        run.font.name='Liberation Mono'
+        run.font.size=Pt(8)
     elif op=='>':
         p=doc.add_paragraph();p.paragraph_format.space_after=Pt(4)
         style(p.add_run(t),10,blue,True)
@@ -180,7 +186,7 @@ for l in lines:
         doc.add_paragraph(l)
 doc.save(R/'thermal_digital_twin_report.docx')
 paths=set(pics)
-for pat in ['docs/*.md','configs/cfd/*.json','configs/experiments/*.json','configs/twin.json','data/raw/*.csv','data/raw/README.md','paper.pdf','presentation/pdf/heatwise-thermal-twin-shortened.pdf','presentation/extend*.py','src/thermal_twin/*.py','models/M1-A-cubic-v1/*','data/derived/workload/*.csv','data/processed/steady_state.csv','configs/preprocessing_config.py','geometry/*.txt','data/synthetic/M1-v1-sequential/releases/M1-A-cubic-v1/*.csv','results/*/*.csv','results/*/*.json','results/independent/*/*.csv','results/experimental_surrogates/*/*.csv','results/sequential_review/A/*.csv','report/source/*','report/scripts/*.py','report/references/*']:
+for pat in ['scripts/workspace.py','scripts/results.tsv','configs/cfd/*.json','configs/experiments/*.json','configs/twin.json','data/raw/*.csv','data/raw/README.md','docs/paper.pdf','presentation/pdf/heatwise-thermal-twin-shortened.pdf','presentation/extend*.py','src/thermal_twin/*.py','models/M1-A-cubic-v1/*','data/derived/workload/*.csv','data/processed/steady_state.csv','configs/preprocessing_config.py','geometry/*.txt','data/synthetic/M1-v1-sequential/releases/M1-A-cubic-v1/*.csv','results/*/*.csv','results/*/*.json','results/independent/*/*.csv','results/experimental_surrogates/*/*.csv','results/sequential_review/A/*.csv','report/source/*','report/scripts/*.py','report/references/*']:
     paths.update(Path('.').glob(pat))
 manifest=dict(title=titletext,counts=dict(figures=counts['@'],tables=counts['%'],equations=counts['='],planned_pages=page),contents=toc,inventory_sha256={str(p):sha(p) for p in sorted(paths) if p.is_file()})
 (R/'report_manifest.json').write_text(json.dumps(manifest,indent=2))

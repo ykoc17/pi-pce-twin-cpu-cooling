@@ -104,8 +104,10 @@ def test_incremental(tmp_path,fake):
         batch.batch([dict(r,sample_id="other"+r["sample_id"]) for r in design[:50]],
                     stage=50,ids=["otherd0"],**options)
     batch.batch(rows(50,100),stage=50,ids=["d100"],**options)
-    assert "d100" in (folder/"test/samples.csv").read_text()
-    assert "d100" not in (folder/"train/samples.csv").read_text()
+    with (folder/"test/samples.csv").open() as stream:
+        assert [row["sample_id"] for row in csv.DictReader(stream)] == ["d100"]
+    with (folder/"train/samples.csv").open() as stream:
+        assert list(csv.DictReader(stream)) == samples
 
 
 def test_subset_guard(tmp_path,fake):

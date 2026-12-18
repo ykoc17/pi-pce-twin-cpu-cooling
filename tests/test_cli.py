@@ -44,3 +44,10 @@ def test_subcommand_is_required():
     with pytest.raises(SystemExit) as exc:
         main([])
     assert exc.value.code == 2
+
+
+def test_current_commands(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["--help"])
+    assert exc.value.code == 0
+    assert "{inspect,audit,preprocess,setpoint}" in capsys.readouterr().out

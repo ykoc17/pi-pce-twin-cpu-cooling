@@ -1,0 +1,8 @@
+{
+  "variant": "M1",
+  "mesh_level": "coarse",
+  "physical": {"fin": {"H_W_m3K": 6280}},
+  "solver": {},
+  "workers": 2,
+  "development_ids": ["ss_0008", "ss_0012"]
+}

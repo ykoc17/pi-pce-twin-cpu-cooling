@@ -6,8 +6,8 @@ Use the latest PDF in `presentation/pdf/` as the baseline. The original shortene
 
 # Current twin contract
 
-Use configs/twin.json and configs.data_config.INPUT_COLUMNS in the order P, T_inlet, measured S (fraction). Use thermal_twin.setpoint.load_development and thermal_twin.setpoint.airflow_m3_h. Preserve Stage I selection and legacy F results. Never infer measured S from F. Keep case 4 reserved, including its raw history, and refit mappings inside development folds. Pressure is a secondary observable. See docs/setpoint.md and docs/validation.md before changing the workflow.
+Use configs/twin.json and configs.data_config.INPUT_COLUMNS in the order P, T_inlet, measured S (fraction). Use thermal_twin.setpoint.load_development and thermal_twin.setpoint.airflow_m3_h. Preserve Stage I selection and legacy F results. Never infer measured S from F. Keep case 4 reserved, including its raw history, and refit mappings inside development folds. Pressure is a secondary observable. See Appendix C in report/source/manuscript.txt before changing the workflow.
 
 # Cooling control
 
-Follow docs/workload.md. Workload migration is NO-GO. P and inlet are externally supplied. Only S is a routine decision. Minimize S subject to a thermal risk constraint. Keep workload fits diagnostic, command labels unknown and the 94 °C screen separate from safety limits. Do not tune against case 4 or assume authority to schedule tasks.
+Follow Appendix C in report/source/manuscript.txt. Workload migration is NO-GO. P and inlet are externally supplied. Only S is a routine decision. Minimize S subject to a thermal risk constraint. Keep workload fits diagnostic, command labels unknown and the 94 °C screen separate from safety limits. Do not tune against case 4 or assume authority to schedule tasks.
