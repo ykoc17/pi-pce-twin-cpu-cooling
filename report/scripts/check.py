@@ -5,7 +5,6 @@ import pymupdf
 from PIL import Image,ImageDraw
 from docx import Document
 from docx.oxml.ns import qn
-import numpy as np
 R=Path('report')
 B=R/'thermal_digital_twin_report.docx'
 F=B.with_suffix('.pdf')
@@ -15,7 +14,15 @@ pdf=pymupdf.open(F)
 print(len(pdf),m['counts'])
 assert zipfile.ZipFile(B).testzip() is None
 assert len(doc.tables)==m['counts']['tables']
-assert len(list(doc.element.iter(qn('m:oMath'))))==m['counts']['equations']
+equations=list(doc.element.iter(qn('m:oMath')))
+assert len(equations)==m['counts']['equations']
+assert all('\\' not in ''.join(e.itertext()) for e in equations)
+assert all(list(doc.element.iter(qn(tag))) for tag in
+           ['m:f','m:sSub','m:sSup','m:nary','m:acc','m:rad','m:bar'])
+for bar in doc.element.iter(qn('m:bar')):
+    assert bar.find('.//'+qn('m:pos')).get(qn('m:val'))=='top'
+assert not any('Name]' in para.text or '{%' in para.text or '{@' in para.text
+               for para in doc.paragraphs)
 assert len(doc.inline_shapes)==m['counts']['figures']+1
 assert all(not rel.is_external for rel in doc.part.rels.values() if 'image' in rel.reltype)
 assert all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==sha for p,sha in m['inventory_sha256'].items())
@@ -40,7 +47,7 @@ for group,items in m['contents'].items():
     for k,(title,num) in enumerate(items,1):
         if num>len(pdf) or simple(title) not in simple(pdf[num-1].get_text()):
             issues.append((num,'index',title))
-print('issues',issues,'equation labels',len(eqs),'missing',sorted(set(range(1,58))-set(eqs)))
+print('issues',issues,'equation labels',len(eqs),'missing',sorted(set(range(1,m['counts']['equations']+1))-set(eqs)))
 assert not issues and len(pdf)==m['counts']['planned_pages']
 assert eqs==list(range(1,m['counts']['equations']+1))
 m['rendered_pages']=len(pdf)

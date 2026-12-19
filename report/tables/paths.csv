@@ -1,0 +1,8 @@
+Location,Contents
+data/,"Raw measurements, processed windows, derived partitions and synthetic releases"
+configs/ and geometry/,"Twin contract, study parameters, CAD and mesh inputs"
+src/thermal_twin/ and scripts/,"Scientific code, OpenFOAM generators and workspace tools"
+runs/by_model/,"Local index of solver attempts, generated from pipeline records"
+results/01–17,"Experimental studies, CFD decisions and the training release"
+results/18–22,"Regression, selection and independent checks"
+models/M1-A-cubic-v1/,Frozen PI-PCE and comparison PCE with provenance

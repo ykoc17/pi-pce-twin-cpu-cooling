@@ -1,528 +1,246 @@
-!Abstract
-How much accuracy is lost when a three-input polynomial replaces a coupled flow and heat-transfer calculation, and how much uncertainty remains when the calculation itself represents only one server? The distinction matters for cooling control. A fast model can reproduce a biased physical prediction with extraordinary precision.
-This study uses HEATWISE wind-tunnel data from nine servers. Nineteen steady observations were retained from five operating cases. Four cases supported development. The remaining group, Case 4, provided four correlated validation windows. A two-dimensional representative passage was modeled with steady conjugate heat transfer. A passive momentum sink and an energy-conserving exchange between each heat-sink base and an open air zone represented the unresolved fins. Deterministic calibration of one shared volumetric conductance gave 6,280 W/(m³ K).
-A nested design supplied 50 training solves over total CPU power, inlet temperature and external fan fraction. Ordinary and derivative-constrained cubic Legendre expansions gave the same 20 coefficients. The ordinary optimum satisfied all imposed inequalities. Both achieved 0.078 K root mean square error against 50 independent simulations. Across the four experimental windows the error was 5.44 K, falling to 1.18 K in the three windows with no apparent throttling. The largest error was an overprediction of 10.69 K at a suspected throttling condition. These results support efficient emulation of the frozen calculation within the studied domain. They leave substantial uncertainty about hardware behavior.
-The implemented computational foundation has undergone numerical checks and limited experimental validation. The proposed operational architecture conditions the cubic on power and fan fraction, projects inlet variability onto four local modes, and minimizes a scalar command subject to a thermal margin. Separate model review and independent protection would govern changes and command authority. The architecture, including the worked optimization example, remains conceptual. No live control trial or energy saving is reported.
-^Keywords
-Conjugate heat transfer · effective fins · orthonormal Legendre polynomials · constrained regression · design of experiments · forward uncertainty quantification · cooling control
-!Contents
+!How to use this report
+>Release M1-A-cubic-v1   /   Offline model for prescribed CPU power
+For the engineering decision, read Chapters 1, 9 and 11. For reproduction, start with Appendix C. Chapters 2–8 explain how the team moved from measurements to frozen coefficients. Chapter 10 describes proposed work.
+^Contents
 ~#
-^Reading guide
-Chapters 1–8 establish the computational evidence. Chapters 9–14 describe a proposed system and an illustrative calculation. Chapters 15–16 evaluate credibility and future work. The appendices preserve the observation ledger, coefficient vector and reproduction details.
-!List of figures
-~@
-!List of tables
-~%
-!Nomenclature
-%names|Principal symbols|Subscripts distinguish time, position and input index. A bar denotes an average over the stated support.
-Temperature offsets are applied only to absolute temperatures. A change of one degree Celsius equals one kelvin. The reference distribution concerns the surrogate inputs. A subscript t in the operational chapters indexes control decisions.
-!Abbreviations
-%abbr|Technical abbreviations|The same definitions apply to the figures and appendices.
-^Evidence conventions
-“Measured” denotes a channel or an explicitly defined aggregation. “Modeled” identifies a prediction of the representative passage. “Illustrative” identifies a constructed mathematical example. “Screen negative” means no apparent throttling by the diagnostic rule. It does not certify normal hardware operation.
-#1  Introduction
-^1.1  A temperature decision under limited information
-A server converts electrical input into heat along several paths. At fixed useful demand, more airflow can lower component temperatures, yet the cooling actuator itself consumes power. The hottest socket can constrain operation even when the average exhaust temperature appears acceptable. A thermal controller therefore needs a response to changing load and inlet conditions, along with evidence about where that response fails.
-The HEATWISE experiment [1, 2] provides a controlled setting for this question. Its thermal signals are informative but highly structured. Inlet temperature, fan action and processor behavior change together. At sufficiently severe conditions the processor can change its own power. A fitted association between power and cooling can then describe protection behavior rather than the response to a prescribed heat input.
-A digital twin would connect observations, a computational representation and decisions through managed information flows [3]. This investigation establishes a static computational foundation. There is no live data-center connection, real-time sensor interface or command authority. Closed-loop experimental validation was consequently unavailable.
-^1.2  Research questions
-First, can a five-region thermal calculation reproduce a useful measure of peak temperature while conserving energy? Second, can a space-filling design support a small polynomial whose derivatives agree with the prescribed-power physics? Third, which error dominates when that polynomial is compared with physical measurements? Finally, how could a future controller distinguish local uncertainty from the much broader reference distribution used to construct the polynomial?
-^1.3  Contributions and scope
-The study links traceable steady windows to an empirical airflow law, a conservative effective fin model and separate physical and synthetic tests. The polynomial offers analytic derivatives and moments, two properties especially useful when repeatedly comparing candidate controls. An independent simulation took about 93 s on average under concurrent load. Even a modest search involving ten fresh serial solves could therefore consume minutes. A static response evaluated in milliseconds makes such searches computationally plausible. This comparison alone establishes neither the required decision interval nor the suitability of the proposed law.
-#2  Experimental system and observables
-^2.1  What the tunnel controls
-Ahmadi and colleagues [2] compared air cooling with a two-phase direct-to-chip retrofit at the RISE ICE facility in Luleå, Sweden. The present analysis uses the air-only benchmark of the companion release [1]. Nine Open Compute Project Winterfell servers each housed two Intel Xeon E5-2678 v3 processors. The shared wind tunnel regulated flow using a rack pressure difference. The released external fan signal can vary within a pressure case. The internal pair of fans per server was reportedly fixed at 900 rpm. Tachometers describe those internal fans, while S describes the external actuator.
+^Reading the numbers
+Temperature levels are in °C and differences in K. Errors are prediction minus reference. A negative error means underprediction. RMSE denotes root mean squared error and MAE mean absolute error. All displayed values are rounded. The stored release uses full precision.
+#1  What the twin predicts
+The HEATWISE twin estimates the highest steady CPU temperature at a specified total CPU power, inlet air temperature and measured tunnel fan setpoint. It answers a cooling question at a given power. It cannot predict how power would change if a processor started or stopped throttling.
+=\mathbf{x}=(P,T_{\text{in}},S),\qquad \hat{T}_{\max}=f_{\text{PI}}(\mathbf{x})
+P is the sum of all 18 CPU powers in watts. The inlet temperature is in °C. S is a fraction. The first two inputs come from measurements or a scenario. Only S is available for routine cooling decisions.
+^What the evidence supports
+%summary|Three comparisons for the frozen release|The last two rows share three measurements from one case. The errors answer different questions.
+The cubic reproduces the selected computational fluid dynamics (CFD) model closely. The larger uncertainty is how well one simulated server represents the hottest sensor in the experimental rack. A fourth, hotter window changes the experimental result substantially.
+^Which predictor to use
+The primary predictor is the physics-informed polynomial chaos expansion (PI-PCE). Ordinary PCE is the comparison. Both have the same 20 coefficients because the ordinary cubic already met all sampled derivative constraints. Keeping PI-PCE as primary reflects the predeclared method. It earned no measured accuracy or sample-efficiency advantage.
+>Decision   Use the twin for offline studies and educational cooling demonstrations. Keep automatic actuation and thermal protection outside its authority.
+#2  Experimental evidence
+The air-only HEATWISE benchmark covers nine servers with two CPUs each [1, 2]. The original five-minute series has 1,333 rows, including 25 unlabelled transitions. The experiment changes inlet conditions and fan settings in groups. Adjacent timestamps share the same equipment and operating history.
 @rig|Experimental air path and instrumentation|Functional schematic derived from the study and channel dictionary. Arrows group flow and signal paths. Placement is schematic.
-{@} separates delivered flow from the cooling command. The dictionary attributes tunnel volume flow to the WT3–SA2 Venturi measurement. The server inlet channel measures upstream air. IPMI reports CPU temperatures from on-die sensors. Metered electrical demand covers the nine servers, including non-CPU components. Summed processor power covers only the sockets. Temperature sensor resolution, averaging and physical location all matter when comparing these signals.
-^2.2  Acquisition and scope
-The distributed air file contains 1,333 records and 219 columns, from 31 October to 5 November 2024. The retained time base is five minutes. Faster acquisition or control bandwidth cannot be recovered from this spacing. Time stamps are treated as supplied local times. No time-zone conversion is assumed. The paper reports ±0.1 °C for tunnel temperature measurements and ±0.5 °C for CPU readings [2]. Those instrument statements do not describe the uncertainty of the maximum across multiple sensors.
-+2.3  Cases, disturbances and the peak observable
-%cases|Air-only operating cases|DP is the source differential-pressure label. The unit discrepancy prevents use as a quantitative pressure boundary.
-{%} shows why a regression across all timestamps can give a misleading impression of independent input coverage. Only the hottest inlet setting has three pressure regimes. Protocol levels moved through nominal load steps using stress-ng. Neither an exact time-stamped command nor a completed-work counter survives in this release. The case identifier records a controlled regime.
-For a window W with n simultaneous records, use arithmetic means of reported total CPU power, upstream temperature and external fan fraction. The output is the largest of the 18 individual temperature means.
-=\bar x_W=\frac{1}{n}\sum_{r\in W}x_r,\quad X_W=(\bar P_W,\bar T_{\mathrm{in},W},\bar S_W)
-=T_{\mathrm{exp},W}=\max_{1\le i\le18}\left(\frac{1}{n}\sum_{r\in W}T_{i,r}\right)
-In {=} the maximizing sensor is selected after averaging. Averaging instantaneous maxima can give a higher value when the hottest sensor changes. Both observables can miss faster transient peaks. The numerical counterpart takes the hottest cell in either of two representative CPU solids. This reduces 18 physical devices to two positions and uses no fitted correction for rack extremes.
-^2.4  Why pressure is secondary
-The publication reports a 0–100 Pa controller range while its test table and curated case labels use kPa. The dictionary describes WT3–SA3 in Pa. Values near the numerical labels do not resolve this inconsistency. Tap locations, losses included in a rack measurement and correspondence to a single passage remain uncertain. Pressure is retained as a physical diagnostic. Imposing it along with prescribed flow would change the boundary-value problem.
-+2.5  Throttling and the choice of power
-A processor can reduce clock frequency and power as a protection response. Conditioning on the resulting measured watts answers a thermal question at that power. It cannot answer how much power the same demand would draw after a change of cooling. This distinction motivates the prescribed-power experiment used throughout.
-The development utilization clusters near 1.8, 26.8–26.9, 51.9–52.0, 77.3 and 102.8–103.3 percent suggest a protocol sequence. Values above 100 were retained. No calibrated continuous demand scale was inferred. The highest proxy group has three strong and one suspected window. Removing those leaves no clear full-load support for a transferable workload-to-power law. A change of commanded workload would also exceed the assumed scope of cooling control.
-^Screening rule and its consequences
-For each socket, at least half the readings at or above 94 °C indicate a persistent plateau. Under non-idle conditions, window-mean clock and watts each at least 10% below the paired socket strengthen the evidence. A persistent plateau with both deficits is strong, a plateau alone suspected and intermittent heat with both deficits indeterminate. Otherwise the screen finds no apparent evidence. The strongest socket determines the window classification. This is an empirical diagnostic without a direct throttle flag.
-Ten of 15 development windows were screen negative, two suspected and three strong. Changing the screen from 94 to 93 or 95 °C gives eight or twelve clear windows respectively. At the highest proxy level CPU2 averaged 94.09 °C, 1.77 GHz and 64.44 W in Case 1. These measurements illustrate why apparent cooling dependence in a socket power split may encode feedback. They do not identify a hardware trigger.
-^Final contract
-The twin treats P in W and inlet temperature in °C as externally supplied disturbances. Measured S is a fractional command, with the dictionary assigning low confidence to its original interpretation. It is the only proposed decision. A future interface must verify that the tunnel accepts this command rather than silently overriding it with an inner pressure controller. The response is peak temperature in °C. Work scheduling and recovery from throttling lie outside the model.
-#3  Data preparation and airflow
-^3.1  Recovering persistent operating levels
-Of the 1,333 time stamps, 25 lack a case label. Some telemetry has missing readings, including 15 missing values in several server 8 channels. Invalid cases, nonfinite segmentation inputs and departures from five-minute continuity break blocks. Rows are neither reordered nor interpolated. No missing sensor is replaced. Historical segmentation uses total CPU power, inlet temperature and raw external fan channel F, whose physical power unit is unresolved. The later substitution of measured S preserved the selected timestamps.
-Compare medians in two stable 15-minute neighborhoods separated by a 15-minute guard. The power change threshold is 80 W plus 4% of the larger absolute level. Inlet and F thresholds are 1 K and 0.06 raw units. Mean CPU utilization, when available, supplies additional evidence at a ten percentage-point step with a ten-point range criterion. Missing marker values leave the physical channels in control. Consolidate nearby detections less than 30 minutes apart at the strongest change, breaking ties early. CPU temperature does not define the level changes.
-@preprocessing/figures/case_2_selection|Steady-window selection in Case 2|Historical input and sensor traces distinguish retained samples from settling and rejected intervals.
-{@} shows why a plateau boundary is insufficient evidence of thermal equilibrium. Every candidate loses its first 20 minutes. Seven consecutive complete records then span the minimum retained duration of 30 minutes. Durations use elapsed time between endpoints.
-+3.2  Stability, grouping and statistical support
-Require every individual CPU to have sample SD at most 1 K and range at most 3 K. Absolute linear drift is limited to 0.08 K/min in each sliding 30-minute interval and 0.03 K/min across the retained span. Input ranges are limited to 40 W plus 4% of absolute mean power, 1 K and 0.025 plus 3% of absolute mean F. Checking both local and full spans prevents a slow drift from passing through a chain of similar neighbors.
-The longest passing interval per candidate is selected, preferring the earliest equal-length interval. From 25 candidates, 19 survived, covering 421 timestamps. Appendix A retains their identities. Steady-state selection conditions on thermal stability, so inference concerns persistent states rather than the transition population.
-@setpoint/inputs|Development input distribution and dependence|Measured setpoint is used directly. The fan and inlet vary together across cases.
-Across 15 development windows the Pearson correlations of power with inlet and S are 0.172 and 0.135. Inlet and S correlate at 0.886. The control schedule in Table 3 helps explain {@}. There is little evidence for extrapolating these correlations to a different operating policy.
-Development uses Cases 1, 2, 3 and 5. All histories and windows of Case 4 were reserved for the physical comparison under the prospective split. Its four windows span 388.68–1711.96 W, 44.982–45.007 °C and S from 0.78446 to 0.81839. Keeping all timestamps and sockets of each case together prevents near-replicates crossing folds. Chapter 5 records the limits of historical isolation.
-+3.3  From actuator fraction to volume flow
-CFD requires an inlet flux. Let Q denote measured tunnel flow in m³/h. Fit the following alternatives directly in flow units with unweighted least squares. The power model uses a log-linear starting estimate and a nonlinear fit in original units. The offset cube root is an empirical candidate inspired by fan affinity scaling. Neither S nor F establishes fan watts.
-=Q(S)\in\{a+bS,\ a+bS+cS^2,\ aS^b,\ a+bS^{1/3}\}
+The tunnel Venturi measures volumetric flow. The electrical meter includes non-CPU loads, so its reading cannot replace P. The inlet channel measures upstream air and the 18 on-die channels provide the experimental temperature target.
+%cases|Air-only operating cases|DP is the source differential-pressure label. Units and tap locations need confirmation.
+Cases 1, 2, 3 and 5 provide 15 development windows. Case 4 contributes four windows to one reserved experiment. Keep its entire time history out of fitting. Fit data-dependent mappings again inside each development fold.
++Selecting steady windows
+The selector keeps the historical raw fan channel F for change detection. Its physical unit is unresolved. The later switch to measured S retained the same timestamps. Missing segmentation inputs, case changes and gaps break the record into blocks. The selector never fills missing measurements.
+@02_preprocessing/preprocessing/figures/case_2_selection|Steady-window selection in Case 2|Historical input and sensor traces distinguish retained samples from settling and rejected intervals.
+The selector compares median levels in two 15-minute neighborhoods separated by a 15-minute guard. It checks power, inlet and F, with CPU utilization as a supplementary marker. It discards the first 20 minutes of each candidate and requires seven complete records spanning at least 30 minutes.
+Each CPU must have a sample standard deviation at most 1 K and a range at most 3 K. Absolute drift must stay within 0.08 K/min in 30-minute windows and 0.03 K/min over the retained span. The longest passing interval wins, with ties going to the earliest start. Of 25 candidates, 19 survived, covering 421 timestamps.
+^One target per window
+=T_{\text{exp},W}=\max_{1\le i\le18}\left(\frac{1}{n}\sum_{r\in W}T_{i,r}\right)
+Average each sensor over the same n samples in window W, then take the maximum. Taking the hottest reading at every timestamp first can switch sensors and inflate the target. Appendix A lists the retained windows.
+#3  From fan setting to airflow
+The CFD inlet needs volumetric flow. The frozen predictor accepts measured S directly because its CFD training runs already used the mapping. Never infer measured S from the historical F channel.
 Use the same 999 positive, finite five-minute pairs from development in every comparison. Hold one entire case out, refit on the remaining three and pool errors across omitted timestamps. Longer cases contribute more to pooled scores. Endpoint cases 1 and 5 require extrapolation in their folds. Cases 2 and 3 probe gaps.
-%mapping|Airflow regression comparison|Errors in m³/h. The final four columns use grouped out-of-fold predictions on development cases.
-The power law has the smallest pooled error in {%}. The quadratic achieves a close in-sample fit but deteriorates under case omission. The selected mapping is
+%mapping|Development airflow fits|Errors in m³/h. Cross-validation (CV), MAE, R² and bias use omitted cases.
 =Q(S)=412.622691\,S^{1.06332287},\quad 0.434\le S\le0.916
-The derivative of {=} is positive over the fitted interval. Application uses the mean S of a window once. This generally differs from averaging the nonlinear flow predictions. The model accepts gaps within the interval but rejects extrapolation. Coverage remains sparse between the observed bands 0.434–0.492, 0.561–0.618, 0.662–0.722 and 0.865–0.916.
-^Historical alternative
-The historical channel fit S = −0.121045 + 1.133395 F¹ᐟ³ had grouped RMSE 0.00767 in fractional units. The prior development fit was Q(F) = 484.444594 F¹ᐟ³ − 68.069695 on 0.120–0.766. Its grouped RMSE was 3.693 m³/h. A negative extrapolated intercept and uncertain signal units discourage mechanistic interpretation. Measured S is never reconstructed from F. Minimizing S is a proxy for actuator effort. It cannot quantify electricity savings.
-+3.4  Where empirical uncertainty enters
-@setpoint/airflow|Flow measurements and fitted responses|The development history provides many timestamp pairs but only four independently operated groups.
-The clustered support in {@} makes group testing more informative than a random timestamp split. A high pooled R² primarily confirms that the mapping resolves the large differences between fan bands. It provides weaker evidence about small command changes within a band. The linear competitor Q = −16.284 + 427.353 S is also monotone and positive on the measured domain. Its competitive error shows that a precise physical exponent is poorly established.
-^Consequences for the next model
-At fixed passage allocation a relative flow error produces the same relative inlet-speed error. Its temperature effect depends on load, resistance and local convection. The pooled error of 2.804 m³/h is a validation statistic with dependence within each case. Treating it as the SD of independent Gaussian actuator noise would add an unsupported assumption.
-Case 4 provides a useful interpolation test of S in the gap between Cases 3 and 5, while its combination with power and temperature can still lie outside the joint development hull. For that reason Chapter 5 compares mapped flow with separately prescribed measured flow. Neither diagnostic branch changes the selected law.
-Pressure, internal fan speeds, estimated non-CPU electrical demand and measured socket shares remain auxiliary observables. Feeding measured consequences of a particular hot state into a proposed counterfactual controller could inadvertently reveal the response it is meant to predict.
-#4  A representative conjugate heat-transfer model
-^4.1  Geometric reduction
-Resolving every device and blade would demand unavailable dimensions and a far larger mesh. The model instead cuts a longitudinal passage along two successive processors. It preserves the downstream wake and thermal coupling between fluid and solids. It suppresses lateral escape routes, individual fin channels and variations between parallel servers.
-@mesh/geometry|Longitudinal section and material regions|Dimensions describe the supplied CAD abstraction. Air travels from the left inlet to the right outlet.
-In {@} the passage extends 508 mm in x and 40 mm in y. CPU footprints begin at 217.5 and 357.5 mm, span 45 mm and rise from 0 to 4 mm. The bases cover 195–285 and 335–425 mm between 4 and 8 mm height. Their fin envelopes extend to 32 mm. Open regions beneath the base overhangs remain air. Four nonoverlapping conducting solids meet one connected air region. A fin zone is a subset of air cells, so geometric coincidence here is intentional.
-^Extent of verification
-FreeCAD archive geometry and the STEP representation provided geometric checks. Geometry notes indicate a board width of 165.1 mm, used as the single-cell extrusion depth. This gives verified mesh measures but an assumed passage width. The dataset identifies Winterfell servers while geometry references also mention Leopard V3.1. Physical correspondence and socket orientation require confirmation. Spreading heat across the entire extrusion reduces transverse concentration, and assuming equal server flow can miss the worst-cooled passage.
-+4.2  Balances and closure
-For a steady, forced, low-speed flow with constant density, the control-volume balances [4, 7] below retain the momentum sink and energy exchange of Section 4.5. The corresponding terms vanish outside the relevant zones.
-=\nabla\cdot(\rho U)=0
-=\nabla\cdot(\rho U\otimes U)=-\nabla p+\nabla\cdot\tau_{\mathrm{eff}}+s_U
-=\nabla\cdot[\rho U(h+K)]=\nabla\cdot(\alpha_{\mathrm{eff}}\nabla h)+s_A
-=-\nabla\cdot(\kappa\nabla T)=q_{\mathrm{CPU}}+s_B
-The final balance, {=}, applies to solids. CPU volumes carry generation and sink bases carry the signed exchange. In air U is the mean velocity vector, τ the effective viscous and turbulent stress in Pa, K = |U|²/2 and h the sensible enthalpy in J/kg. The enthalpy diffusion coefficient is μ/Pr + αₜ in kg/(m s), where Pr is the molecular Prandtl number and αₜ represents turbulent transport. The advected kinetic flux remains in the audit. Gravity, radiation, compressibility feedback and a separate drag heating source are absent.
-%materials|Frozen constant properties|Transport properties differ by region. The common heat capacity provides a consistent enthalpy conversion for the steady solve.
-At the low commissioning point a rectangular hydraulic diameter of 64.4 mm gives Re = ρUDₕ/μ ≈ 4,428. The wide-channel estimate with twice the height gives about 5,500. Steps and separated wakes motivated a steady k–ω SST Reynolds-averaged closure [5]. This blends near-wall and outer-flow models and limits turbulent shear stress. Neither transition nor wake unsteadiness was established experimentally. A steady solid balance does not identify a physical heat capacity for transient use.
-+4.3  Inputs, sources and boundary conditions
-The ideal partition of total CPU heat and tunnel flow is
-=P_s=P/9,\quad P_1=P_2=P/18,\quad q_i=P_i/V_i
-=Q_s=Q(S)/9,\quad U_{\mathrm{in}}=\frac{Q(S)}{9\cdot3600 A},\quad T_K=T_{\mathrm{in}}+273.15
-The factor 3,600 in {=} converts hours to seconds. Meshed inlet faces sum to 0.006604 m². Each CPU occupies 2.9718 × 10⁻⁵ m³. For 384.7353 W and S = 0.607397, Q = 242.837 m³/h, inlet speed is 1.1349 m/s and each source is 719,234 W/m³. Integration gives 21.374 W per CPU. The specific-volume scalarSemiImplicitSource on h uses a positive explicit term and zero implicit term. Dividing the input again by density or heat capacity would violate this balance.
-%bc|Boundary and interface specification|Reduced and static pressure coincide up to reference at zero gravity. Pressure loss is inlet minus outlet area-mean static pressure.
-For {%}, the inlet turbulence intensity I = 0.05 and scale ℓ = 0.07Dₕ provide k = 1.5(IU)² in m²/s² and ω = √k/(0.09⁰·²⁵ℓ) in s⁻¹. Six contacts use the implicit mapped turbulent temperature condition with radiative terms disabled. At ideal contact T is continuous and the two outward conductive heat fluxes sum to zero. All external solid and fluid thermal boundaries are initially insulated.
-+4.4  Finite volumes and the inactive baseline
-OpenCFD OpenFOAM v2512 solves steady multi-region heat transfer with chtMultiRegionSimpleFoam. SIMPLE iterates pressure and momentum. Orthogonal finite-volume diffusion and linear gradients are paired with first-order upwind advection of momentum, turbulent variables, enthalpy and kinetic energy. Bounded momentum and turbulence schemes aid convergence. Numerical diffusion can still alter the local wake and surface flux.
-The initial M0 commissioning run couples flow and energy. In the later staged calculation constant properties and zero buoyancy permit a separate flow solution. Velocity, pressure, face flux and turbulence fields are transferred to the implicit multi-region energy solve. For the frozen coarse M1 run, 1,200 flow and 160 energy iterations are numerical counts with no physical duration. Pressure and field linear tolerances are 10⁻⁸ and 10⁻¹¹, relative tolerance 0.01. Independent convergence checks are described in Chapter 5.
-@M0/fields|Inactive-fin M0 commissioning fields|Window 08, coarse mesh. Fin envelopes carry air without extra resistance or exchange.
-At 35.009 °C inlet, M0 predicts 124.52 and 139.83 °C against a measured rack peak of 50.35 °C. In {@}, a hot downstream assembly is consistent with upstream thermal and momentum wakes. Heat can leave only through the exposed surfaces of the modeled solids. With little surface area, the steady balance demands an unrealistically large temperature difference. The imposed power continues even at implausible temperatures. This makes M0 useful for numerical checks and unsuitable for physical prediction.
-+4.5  Homogenizing unresolved fins
-@fins|Three representations of a heat sink|Conceptual blades at left give no measured fin count. The open zone at right receives heat from its own conducting base.
-The intermediate model in {@} omits both effects of the fins. A porous obstruction alone could increase loss without supplying extra heat-transfer area. Raising fluid conductivity everywhere would change unrelated diffusion paths. A fully resolved second conducting phase needs unavailable ligament paths and contact properties. M1 instead combines the isotropic Darcy–Forchheimer source [6, 7] and a reduced exchange law.
-=s_U=-(\mu D+\frac{\rho F_d}{2}\sqrt{U\cdot U})U
-Both parts of {=} resist motion. The first scales linearly with superficial speed and the second quadratically. D = 10⁶ m⁻² and Fᵈ = 5 m⁻¹ are assumptions held fixed. The screened ranges were 2 × 10⁵ to 5 × 10⁶ m⁻² and 0–25 m⁻¹. The product Fᵈ times the 0.09 m length is 0.45, giving the inertial loss scale in velocity heads before redistribution. These constants do not identify fin spacing. The prescribed inlet fixes total flux, so changing drag can redirect air through or over the zones but cannot move the operating point on a fan curve.
-^Incremental area
-For each 90 × 24 mm envelope the fluid volume Vₐ = 0.000356616 m³. Interpret H as fin efficiency times film coefficient times additional surface area divided by Vₐ. An illustrative 30 W/(m² K) times 500 effective m²/m³ gives the nominal 15,000 W/(m³ K). The original solid surfaces keep their existing fluxes. Counting their area a second time would exaggerate the thermal conductance.
-+4.6  Conservative nonlocal exchange
-Let A denote an air zone, B its own base and overbars volume means. In each pair the implemented volumetric rates in W/m³ are
-=s_A(x)=H(\bar T_B-T_A(x)),\quad s_B(y)=H\frac{V_A}{V_B}(\bar T_A-T_B(y))
-=\int_A s_A\,dV=H V_A(\bar T_B-\bar T_A)=-\int_B s_B\,dV
-The volume ratio is essential for {=}. The base is thinner and needs a larger volumetric removal for the same watts. With a uniform temperature both terms vanish. Reversed differences permit reverse exchange. Each zone communicates with its corresponding base. There is no direct exchange between fin envelopes.
-The code adds the sources to enthalpy equations using a common reference and heat capacity. Local contributions are implicit and the opposing mean is lagged. Equal and opposite transfer therefore has to be checked at convergence using actual cell volumes. This all-to-all coupling can spread heat longitudinally more efficiently than separate fins. It supplies neither a fin-tip distribution nor independent estimates of efficiency, area and film coefficient.
-@M1/fields_ss_0012|Effective fin fields at window 12|Nominal conductance before calibration. Air remains mobile in the fin envelopes.
-{@} illustrates why pressure and heat transfer need separate diagnostics. A warm wake indicates advected energy. The pressure loss also responds to obstruction. Temperature alone cannot determine both coefficients.
-+4.7  Controlled model comparison
-%contrast|Matched M0 and nominal M1 calculations|Fin W is total incremental power into both zones. The last column is the measured rack maximum for context.
-At window 12 the server receives 116.14 W of CPU heat. Nominal M1 sends 110.58 W through volumetric exchange on the coarse grid. The remaining heat leaves through resolved surfaces. At window 08 the corresponding share is 40.81 of 42.75 W. The zones therefore carry roughly 95% of the heat at these points. They do not generate those watts.
-In {%} the large temperature reduction accompanies an increase in pressure loss from 0.85 to 5.96 Pa at window 12. The nominal coarse prediction undershoots the measured maximum by about 14.71 K. This reverses the M0 bias and motivates calibrating a heat-transfer scale. The table compares pre-calibration variants. Frozen M1 uses the smaller exchange coefficient established in Section 5.4.
-^4.8  Power allocation
-Let α denote the sum of CPU1 powers across nine servers divided by total socket power. The representative inputs are αP/9 and (1−α)P/9. Ten screen-negative windows have mean α = 0.5096201 and range 0.4959–0.5278. Individual server shares span 0.4503–0.5709. The mean rises to 0.6087 in the three strong windows. Applying that value in routine operation could encode thermal feedback unavailable at prediction time.
-M2 uses the screened constant. M3 tests α = 0.5379175 − 0.0000306666 P with P in watts over the screened range 384.735–1326.769 W. Only three separated power clusters support this slope. A measured-split diagnostic uses the actual allocation retrospectively. Even this extra information barely changes the peak score.
-+4.9  Competing paths for heat and air
-Subtracting CPU power from total server electricity gives an electrical residual g. A screened sensitivity fit in watts over the M2 range is
-=g(P)=-210.2231+1.4345445P-0.0003502721P^2
-For omitted development cases the screened quadratic gave pooled electrical RMSE 30.50 W versus 42.67 W for a linear alternative. The intercept in {=} cannot be interpreted as idle power. Memory, board components, conversion losses and internal fan work contribute in unknown proportions. M4 assumes half of g/9 enters the air, uniformly divided by the entire air volume. M4b uses the same watts multiplied locally by positive axial velocity and divided by its volume integral. The weights integrate to unity and prevent assigning the same watts twice.
-M5 reduces passage flow to 0.85 Q/9, a local allocation scenario that could combine bypass with unequal distribution. M6 applies a temperature jump ΔT = q″R″ for normal heat flux q″ in W/m² and area-specific contact resistance R″ = 5 × 10⁻⁵ m² K/W. The solver uses a series layer in the implicit mapped contact condition. M7 combines M4b and M6 with unchanged settings.
-%variants|Physical alternatives before calibration|Matched coarse runs at approximately 385, 1,045 and 1,327 W. Gap denotes CPU2 minus CPU1 temperature.
-In {%} additional heat lowers peak error but worsens the gap. A lower peak MAE alone cannot locate a heat source. The chosen M1 retains ideal contact, symmetric heating, no auxiliary source, equal airflow, no bypass and the two conservative fin mechanisms. Its one fitted parameter retains a clear interpretation as an effective scale conditional on those assumptions.
-+4.10  Stress-testing the selected structure
-@physical/effects|Effects of additional mechanisms|Development comparisons at unchanged CPU loads. M1 here retains nominal H.
-The matched comparison in {@} separates design choices from calibration. At the middle load the nominal peak was 70.15 °C. Uniform heating raised it to 74.51 °C and the same watts distributed by forward flow gave 74.04 °C. A reasonable change in spatial weighting matters even with no change in total power. The flow restriction gave 72.80 °C, contact resistance 70.54 °C and the combined scenario 74.42 °C. All are below the measured 84.86 °C.
-The contact experiment and auxiliary experiment primarily change the thermal path. In the fixed-property model the flow can be shared when dictionaries match. M5 instead changes inlet velocity, turbulence and the pressure field. If the reduced fraction 0.85 applied to every server, the remaining 15% would need a separate hydraulic path. The section calculation cannot establish that path.
-All 18 matched solves passed the inherited numerical checks. Mean charged solver time ranged from 81 to 105 s across those alternatives. Small timing differences provide weak evidence for choosing among them. Retaining one exchange scale protects the distinction between an identifiable response adjustment and an unverified component description.
-#5  Verification, calibration and physical validation
-^5.1  What numerical acceptance establishes
-Iterative convergence asks whether further iterations change a discrete solution. Spatial verification asks how that solution changes with the grid and schemes. Calibration estimates uncertain physics from development observations. Validation compares a fixed prediction with independent evidence. Passing one test cannot substitute for another.
+The power law gave the lowest omitted-case RMSE and stays positive and increasing. Apply it once to the window mean S. The fitted interval contains gaps between four operating bands. The evaluator rejects extrapolation. Chapter 7 gives the narrower surrogate limits.
+@05_setpoint/airflow|Tunnel flow against measured setpoint|The gaps between experimental cases limit evidence for detailed curve shape.
++Separating power from throttling
+^Why prescribe measured power?
+When cooling is insufficient, the processor can lower its clock and power. A model fitted to those watts can describe thermal response at that power. It cannot reconstruct the workload command or predict recovery after increasing fan speed. The project therefore rejected a workload-to-power input model.
+^Which observations inform normal cooling?
+For each socket, at least half the readings at or above 94 °C indicate a persistent plateau. Under non-idle conditions, window-mean clock and watts each at least 10% below the paired socket strengthen the evidence. A persistent plateau with both deficits is strong, a plateau alone suspected and intermittent heat with both deficits indeterminate. Otherwise the screen finds no apparent evidence. The strongest socket determines the window classification. This is an empirical diagnostic without a direct throttle flag.
+Of 15 development windows, ten had no apparent throttling, two were suspected and three showed strong evidence. Moving the screen from 94 °C to 93 or 95 °C changes the count of clear windows to eight or twelve. The calibration uses the ten clear windows. The design bounds retain all development windows.
+>94 °C is a diagnostic screen. Hardware engineers must supply any operating limit and margin separately.
+^Power split between CPU positions
+=\alpha=\frac{\sum_{j=1}^{9} P_{j,1}}{P},\qquad P_1=\frac{\alpha P}{9},\qquad P_2=\frac{(1-\alpha)P}{9}
+In the ten clear windows the mean share for position 1 was 0.5096, spanning 0.4959–0.5278. The three strong windows averaged 0.6087. A fit across both regimes risks learning the effect of throttling as a cooling law. The selected model divides power equally.
+^Electrical demand outside the CPUs
+Subtracting summed CPU power from total server demand estimates the electrical consumption of memory, board electronics, conversion losses and internal fans. A development quadratic reduced grouped RMSE from 42.67 to 30.50 W. Neither the fraction heating this air passage nor its spatial distribution was measured. M1 omits that source.
+#4  Representative server geometry
+The steady conjugate heat transfer model connects one air region to two CPU solids and two heat sink bases. A structured two-dimensional mesh has one cell through the depth. The effective fin envelopes occupy air cells. Treating them as solid blocks would close a real flow path.
+@07_mesh/geometry|Longitudinal section and material regions|Dimensions describe the supplied CAD abstraction. Air travels from the left inlet to the right outlet.
+The section measures 508 × 40 mm. Each 45 mm CPU and 90 mm base is 4 mm thick. The fin envelopes reach 32 mm above the floor. The extruded depth of 165.1 mm comes from a board-width assumption. It gives a mesh inlet area of 0.006604 m² and a CPU volume of 2.9718 × 10⁻⁵ m³ each.
+^What the mesh checks establish
 A scripted blockMesh construction aligns material edges. Region splitting and air-zone selection preserve conformal interfaces with matching faces. Each of five regions passed checkMesh at all levels. Maximum nonorthogonality was zero. One cell spans the empty direction. Air cell counts include the fin subsets.
 %mesh|Structured meshes|Both planar counts double per level. Each 4 mm solid thickness spans 8, 16 or 32 cells.
-The coarse lower-wall first center is 0.25 mm away. In M0 the maximum dimensionless wall distance y⁺ fell from 6.98 to 3.80 at window 12 across {%}. A passing mesh topology report gives no assurance of asymptotic near-wall resolution.
-@mesh/refinement|Planar refinement around the assembly|The empty dimension is unchanged. Resolution increases at the same physical interfaces.
-The refinement in {@} is planar, so the characteristic grid ratio is two. Normalizing temperature changes by the finer peak rise above inlet avoids masking errors with an absolute Kelvin denominator.
-+5.2  Discretization and iteration sensitivity
-Accept peak changes only within both 1 K and 1% of the finer rise, outlet change within 0.1 K and pressure change within 1%. Require active initial residuals below 10⁻⁵ across the last 100 iterations, peak and volume-average spans below 0.01 K, outlet drift below 0.01 K and pressure drift below 0.1% over 200 flow iterations. Mesh-series checks also limit socket drift to 0.1 K. A stable energy iteration can hide slowly evolving momentum.
-@verification/mesh|M0 refinement at two loads|Compare successive grids at fixed inputs. The turning peaks preclude routine Richardson extrapolation.
-In {@}, M0 peak sequences were 139.83, 140.00, 137.31 °C and 299.63, 302.90, 297.78 °C. Medium-to-fine changes were 2.628% and 2.023% of rise. Pressure changes were only 0.420% and 0.322%. Nonmonotone peak sequences offer no credible single leading error power, so no peak GCI is reported. The fine flow required extension to 3,800 iterations.
-Tightening tolerances tenfold or halving initial speed changed the tested peak by less than 10⁻⁶ K. Changing velocity relaxation from 0.65 to 0.55 shifted it by −0.037 K. Four hundred iterations failed the residual check at 0.00126. Momentum linear upwind shifted the medium peak by −4.665 K. Limited and blended energy schemes left approximately 42% and 17% imbalance on coarse at 120 iterations. They were excluded at that budget. Scheme uncertainty remains.
-+5.3  Conservation and the effect of active fins
-Use the absolute net mass flux divided by inlet mass flux. For energy compare net sensible and kinetic outflow plus conductive loss with integrated CPU watts, scaling by P/9. The volumetric fin rates cancel globally and enter each regional balance with their own signs. A globally small imbalance alone could hide equal local errors.
-Require relative mass and energy errors below 10⁻⁵ and 0.001 respectively, regional mismatch below 0.02 W, opposing interface error below 0.01 W and ideal-contact jump below 0.01 K. Across the six M0 grids mass and energy fractions stayed below 3.16 × 10⁻¹⁰ and 7.56 × 10⁻¹⁰. The largest opposing contact mismatch was about 5.6 × 10⁻⁵ W. This strong conservation coexists with the grid sensitivity of Section 5.2.
-@M1/refinement|Nominal M1 two-grid sensitivity|Only coarse and medium levels were compared for the active zones. The comparison cannot supply an observed asymptotic order.
-With nominal M1, {@} gives peak increases of 0.0074 and 0.0313 K and pressure changes under 0.49%. Most heat now follows the integrated exchange path. At the final conductance the two corresponding increases were 0.061 and 0.199 K. The largest individual CPU change was 0.285 K, or up to 0.974% of rise across the checks. The production coarse grid passes the tested criteria narrowly. Neither these differences nor the M0 fine-grid results provide a universal bound for M1.
-M0 perturbations at windows 08 and 12 raised peaks by 10.48 and 25.46 K for 10% more power. Raising inlet by 3 K gave about 3 K at window 08. Increasing S by 0.01 and 0.03 respectively lowered peaks by 1.50 and 9.63 K. These local directions motivate Chapter 7 without proving global monotonicity.
-+5.4  Identifiability and bounded calibration
-Holding the grid fixed at window 12, halving nominal H raises CPU2 by 9.80 K. Increasing D by 50% raises it by 0.51 K and adds 1.84 Pa. Doubling inertial resistance gives +0.19 K and +0.80 Pa. Reducing passage flow by 15% gives +2.65 K and −1.12 Pa. The temperature sensitivity matrix has rank two for four changes at this point. Even a comparable pressure signal would supply only one more scalar. Local sensitivity cannot uniquely assign the cause of an error.
-Contact and H sensitivity columns have cosine −0.99916 and joint normalized condition number 48.7. Similar fits could trade resistance against exchange. Only H was estimated. This avoids assigning poorly identified terms apparent precision. Mesh and iteration checks precede interpreting the fit, since otherwise H could compensate for discretization error.
-^A case-balanced objective
-Use ten clear windows in four development cases. For position i, average the nine sensor window means at that position and compare with its modeled solid peak. Define the signed difference e in K. Let nⱼ be the number of clear windows in case j and C the number of included cases.
+The CAD and STEP files support topology checks. The experiment names Winterfell servers while geometry notes also mention Leopard V3.1. The actual passage width, socket orientation and correspondence to the hardware still need confirmation.
++Heat generation and inlet conditions
+M1 assumes equal CPU power and flow across nine servers, no bypass and equal socket powers. Divide total flow Q in m³/h by 3,600 to obtain m³/s. Use inlet area A in m² and CPU volumes Vᵢ in m³. Subscript s denotes one server. Each qᵢ is a volumetric heat source in W/m³.
+=P_s=P/9,\quad P_1=P_2=P/18,\quad q_i=P_i/V_i
+=Q_s=Q(S)/9,\quad U_{\text{in}}=\frac{Q(S)}{9\cdot3600 A},\quad T_K=T_{\text{in}}+273.15
+At 384.7353 W and S = 0.607397 the tunnel supplies 242.837 m³/h. The representative inlet speed is 1.1349 m/s. Integrating 719,234 W/m³ over each CPU gives 21.374 W per socket. The positive volumetric term in scalarSemiImplicitSource acts on enthalpy without another division by density or heat capacity.
+%bc|Boundary conditions in the frozen model|Temperature and normal heat rate couple the fluid and solid regions.
+^Solver and observation model
+OpenCFD v2512 runs chtMultiRegionSimpleFoam [7]. The frozen profile uses 1,200 iterations. The inlet turbulence intensity is 5% and length scale is 7% of the hydraulic diameter. Pressure drop is an output. For the peak prediction, take the highest cell temperature across both CPU solids and convert to °C. One representative pair cannot resolve variation across 18 on-die sensors.
++Steady balances and material assumptions
+The finite-volume solver [4] conserves mass, momentum and energy in air. The solid equation balances conduction against the volumetric CPU and base exchange terms.
+=\nabla\cdot(\rho U)=0
+=\nabla\cdot(\rho U\otimes U)=-\nabla p+\nabla\cdot\tau_{\text{eff}}+s_U
+=\nabla\cdot[\rho U(h+K)]=\nabla\cdot(\alpha_{\text{eff}}\nabla h)+s_A
+=-\nabla\cdot(\kappa\nabla T)=q_{\text{CPU}}+s_B
+U is mean velocity, ρ density, p pressure and τ the effective stress. Air transports sensible enthalpy h and specific kinetic energy K. The effective enthalpy diffusivity includes molecular and turbulent transport. The solid conductivity is κ. The next page defines momentum resistance and the signed energy sources.
+%materials|Frozen constant properties|Transport properties differ by region. The common specific heat supports the steady enthalpy calculation.
+^Why use turbulence closure?
+At the low commissioning point, a 64.4 mm hydraulic diameter gives a Reynolds number near 4,430. Steps and separated wakes motivated the steady k–ω SST model [5]. The calculation cannot establish actual transition or capture transient wakes.
+^Limits of the formulation
+External walls are insulated. Ideal contact joins each CPU to its base. Gravity, radiation, compressibility feedback and separate drag heating are absent. The constant properties simplify comparisons across studies. A steady solution cannot validate response times or transient heat storage.
++How M1 represents unresolved fins
+M0 leaves both fin zones inactive. M1 adds resistance and a heat path to the air. In an air envelope A above base B, the Darcy–Forchheimer source opposes velocity [6]. D = 10⁶ m⁻² and the inertial coefficient is 5 m⁻¹. Both are assumed.
+=s_U=-(\mu D+\frac{\rho F_d}{2}\sqrt{U\cdot U})U
+The exchange coefficient H in W/(m³ K) connects local temperature to the other region’s volume average. The volume ratio converts the transferred watts into the correct base source density.
+=s_A(x)=H(\bar T_B-T_A(x)),\quad s_B(y)=H\frac{V_A}{V_B}(\bar T_A-T_B(y))
+=\int_A s_A\,dV=H V_A(\bar T_B-\bar T_A)=-\int_B s_B\,dV
+Equal integrated rates have opposite signs. The resolved base surfaces still conduct normally. This additional path represents unresolved fin area. It produces no net energy and can reverse if the air is hotter than the base.
+@11_M1/fields_ss_0012|Temperature and flow in nominal M1|Development window 12 before calibration. The two zones remain permeable.
+At this point 110.58 of 116.14 W passed through the added path. On the coarse mesh, activating the nominal fins reduced the peak from 299.63 to 70.15 °C and increased pressure drop from 0.85 to 5.96 Pa. The extreme M0 peak reflects its missing heat path.
+#5  Numerical verification
+Verification asks whether changes in resolution and solver settings alter the numerical answer. It uses fixed inputs and compares peak changes against both 1 K and 1% of the finer temperature rise above inlet. Outlet and pressure targets are 0.1 K and 1%. The last 100 iterations must satisfy the 10⁻⁵ residual threshold and temperature spans below 0.01 K. Flow checks also track pressure drift over 200 iterations.
+@10_verification/mesh|M0 refinement at two loads|Compare each operating point across meshes. The baseline omits the fin heat path.
+^Why the selected grid changed
+M0 failed the peak criterion. Medium-to-fine changes were 2.63% and 2.02% of rise. Nonmonotone sequences rule out a credible peak grid convergence index. Tighter tolerances and altered initialization had negligible effect, yet changing momentum convection shifted one medium-grid peak by 4.67 K. Four hundred iterations failed the residual check.
+The calibrated model uses the frozen discretization. Nominal M1 changed by 0.007 and 0.031 K from coarse to medium. At calibrated conductance the increases were 0.061 and 0.199 K. The largest individual CPU change reached 0.285 K, and the largest relative shift was 0.974% of rise.
+>Use the 24,232-cell coarse mesh for frozen M1. Two tested points and two grids provide a sensitivity check only. Recheck resolution and schemes after changing physics.
++Why retain M1?
+The development comparison changed one assumption at a time before combining auxiliary heating and contact resistance in M7. The nominal exchange coefficient was 15,000 W/(m³ K) throughout. The table compares the modeled maximum to the rack peak, and the CPU2 minus CPU1 temperature gap to its measured counterpart.
+%variants|Physical alternatives before calibration|Matched coarse runs at approximately 385, 1,045 and 1,327 W. Gap denotes CPU2 minus CPU1 temperature.
+^What changes the errors?
+The screened constant split M2 improves the gap but slightly increases the peak error. M3 relies on only three separated power clusters. Even feeding measured split retrospectively makes little difference to the peak.
+M4 puts half of estimated auxiliary power per server into the air uniformly. M4b weights it by positive axial velocity. Both reduce peak error while worsening the gap. M5 assigns 85% of equal-share flow to the passage. The factor combines possible bypass and uneven flow. M6 adds contact resistance of 5 × 10⁻⁵ m² K/W. M7 combines M4b and M6.
+^Identifiability
+At window 12, halving conductance raised CPU2 by 9.80 K. Increasing viscous drag by 50% raised it by 0.51 K. Cutting flow by 15% raised it by 2.65 K. The sensitivity matrix for two position temperatures and four parameter changes had rank two. The pressure channels could not separate them reliably. Retain the simpler M1 structure and calibrate only its dominant heat transfer scale.
+#6  Calibration on development cases
+At each CPU position, compare the modeled solid peak with the mean of nine same-position sensor averages. Let e be that residual in K, C the four development cases and nⱼ the clear windows in each. The objective weights each case equally and each position equally within a window.
 =J(H)=\frac{1}{2C}\sum_{j=1}^{C}\frac{1}{n_j}\sum_{w=1}^{n_j}\sum_{i=1}^{2}e_{jwi}(H)^2
-Minimize {=} over 5,000–15,000 W/(m³ K). Both positions have the same unit scale and no justified precision difference. Each case contributes equally. The rack maximum and gap reuse these sensors and are retained as diagnostics. Outlet mixing and pressure scope are too uncertain to justify residual weights.
-^Forward interpolation and optimization
-Run direct solutions at 5,000, 6,500 and 15,000 for each window. Interpolate each peak by a quadratic in reciprocal H within the bracket. This uses a resistance-like coordinate. Start bounded trust-region reflective least squares at 15,000 with the same parameter scale. Relative cost and step tolerances were 10⁻¹² and gradient tolerance 10⁻¹⁰. Eight evaluations reached the relative cost stopping condition. A 401-point profile and direct calculations checked the interpolated result.
-+5.5  What changed after calibration
-@calibration/objective|Bounded conductance profile|A single interior minimum occurs near 6,283 W/(m³ K). A shallow direction in a larger model could still be unidentifiable.
-The rounded H of 6,280 W/(m³ K) in {@} gives 2.240 W/K per envelope. Direct solves at the rounded value confirmed a large reduction in the objective, from approximately 163 to 7.73 K² using the rounded root errors. No pressure or contact coefficient was adjusted.
+Use the ten clear windows in Appendix A. Adding rack maximum and gap as fit targets would reuse the same sensors. Uncertain outlet mixing and pressure scope also exclude those quantities.
+^Bounded search
+Run each window at H of 5,000, 6,500 and 15,000 W/(m³ K). Interpolate each peak as a quadratic in reciprocal H within those bounds. Starting at 15,000, bounded trust-region least squares reached the cost tolerance after eight evaluations. A profile over 401 points located the minimum near 6,283. Direct solves checked the rounded value of 6,280.
 %cal|Calibration diagnostics from direct CFD|Case-balanced root mean square errors across the ten selected development windows.
-The worsening gap in {%} shows that a common coefficient mainly shifts the temperature level. To assess dependence on case composition, the remaining cases supplied a new airflow fit and H for each omitted group. Response interpolation in reciprocal flow used temperature rise per socket watt, in addition to the H interpolation. The CFD response catalog included the design locations but excluded omitted thermometry from fitting. The largest interior reconstruction error was 0.0081 K. Extrapolating omitted fan bands adds uncertainty.
-Grouped refits spanned 6,038–6,647 W/(m³ K). Position RMSE fell from 12.69 to 3.33 K and the diagnostic rack RMSE from 14.59 to 3.78 K. One extrapolated Case 1 peak was underpredicted by 8.61 K. This is a material caution for later safety interpretation. Variation across four folds is no confidence interval.
-+5.6  Physical validation and access history
-The frozen v1 comparison used measured P, inlet and S for the whole reserved case. Each of four primary solves used the power-law mapping. A separate set used measured flow. A diagnostic input-type failure stopped the latter launcher before any diagnostic solve. An adapter converted the NumPy scalar to a native float under the same solver contract. All eight final jobs passed numerical checks.
-@validation_v1/flow|Measured-flow diagnostic in Case 4|Replacing predicted by measured tunnel flow changes the modeled peak by less than 0.085 K at these inputs.
-The mapping RMSE is 2.55 m³/h here. Mapped-flow peak RMSE was 5.50 K overall and 1.20 K across three clear windows. Measured flow gave 5.54 and 1.17 K respectively. Thus {@} gives little support for blaming the hot miss on Q alone. The server outlet was underpredicted by 4.27–17.10 K. A passage pressure loss of 7.15–7.59 Pa lacks a verified matching measurement.
-^What independence means here
-Historical whole-release work had already seen Case 4. During M1 development a broad automated test invocation also ran legacy tests that read the full frozen release, including Case 4. It was interrupted. The recorded comparison and decisions show no use of those reserved targets in selecting or fitting M1. This was an access incident and prevents claiming complete historical blindness.
-The physical gate then deliberately released Case 4 after the CFD freeze and before synthetic training, superseding an earlier proposal to wait for both freezes. Chapter 8 reuses that evidence. It does not add another independent experiment. Future changes informed by these residuals require fresh confirmation.
-#6  Building the synthetic experiment
-^6.1  A reference domain for independent variation
-The experimental design cannot isolate the effect of each variable at fixed values of the other two. Frozen M1 supplies controlled responses over the rectangular product of development-window extrema. The intervals in input order are [384.735294118, 1786.22580645] W, [25, 45.0555555556] °C and [0.435090909090909, 0.902142857142857] in fan fraction. Define
-=u_i=\frac{x_i-a_i}{b_i-a_i},\quad z_i=2u_i-1,\quad i=1,2,3
-Here a and b are the lower and upper endpoints. Unit coordinates in {=} support distance calculations. The signed coordinates support Legendre polynomials. A product of uniform marginals defines a reference integration measure. The optimized design is stratified and dependent across rows. The distribution of future operating states is an entirely separate question.
-@sampling_v1/stage_A|Initial 50-point design and projections|The three pairwise views expose spread across the computational domain.
-Only five of the 50 points in {@} lie inside the full development hull and three inside the calibration hull. Only 23 lie within measured development fan bands. The model learns many counterfactual combinations. Testing at such combinations challenges interpolation of the numerical map, while physical validity there remains uncertain. A prescribed-power run can be numerically sound even when a physical CPU would have reduced its power.
-+6.2  A nested Latin design
-Latin stratification assigns one entry per marginal stratum at a given size. To avoid discarding prior solves, the study constructs compatible prefixes [8]. In each dimension partition the unit interval into 25 blocks of 12 fine slots. Enumerate ordered sextuples of slots for which the first 2, 3, 4 and 6 entries occupy distinct equal bins at the corresponding resolution. In each block randomly draw a compatible tuple. Concatenate the first two positions across blocks, then one, one and two. Permute within these increments and jitter within the selected 1/300 slots.
-The prefixes thus contain 50, 75, 100 and 150 rows, with all earlier coordinates unchanged. To improve joint coverage, propose 2,500 single-coordinate swaps within each new increment and retain only strict improvements to
-=L_n=n^2 D_{\mathrm{CD}}+\frac{0.004}{d_{\min}^2}
-In {=}, D is centered discrepancy as returned by the numerical library and d the minimum Euclidean pair distance in unit coordinates. This empirical balance discourages both holes and near collisions. The training seed was 140521. The 50-row discrepancy was 0.000631 and minimum distance 0.1813. A scrambled Sobol sequence comparator at the same size gave 0.001124 and 0.1480. This was an input-design check only.
-^Independent design and sample governance
-An independently seeded Latin hypercube with randomized coordinate-discrepancy optimization used seed 937241. Its 50 points had discrepancy 0.000636 and minimum distance 0.1474. No duplicate occurred across the plans. Minimum cross-distance to the full 150-point plan was 0.0311. The input file was fixed in advance. CFD labels for it were generated only after selection and freeze.
-The four budgets permit additions of 25, 25 and 50 solves if absolute quality gates fail. Reuse requires identity of inputs and configuration. Extra simulations are useful only if the residuals suggest insufficient information rather than a faulty physical model. Chapter 8 shows why the first stage passed.
-+6.3  Run lineage and acceptance
-Each isolated run binds an input triple to a solver version, material and mesh configuration, mapping digest and partition. Ten accepted pilot IDs were reused at exact inputs. The other 40 training cases were new. Per-job locking and persistent manifests preserve attempts on interruption. Cached flows require identical flow settings. A 3,600 s invocation timeout records failure for review. Unsuccessful outputs cannot supply interpolated labels.
-The flow and energy audits re-read native fields, check both integrated powers and the inlet flux, compare extracted extrema with histories, and check global, regional and interface energy balance. All 50 training solves passed without failed attempts. Maximum absolute mass and energy fractions were below 2.82 × 10⁻¹¹ and 6.07 × 10⁻¹¹. The largest regional mismatch was 5.08 × 10⁻⁹ W or less. All 50 independent test solves also passed. Their maximum energy fraction was below 6.05 × 10⁻¹¹. No thermal operating limit was supplied.
-@production_v1/A/response|Synthetic M1 training responses|Each response corresponds to one steady prescribed-power solve. Only the two CPU peaks define the target.
-CPU2 was hotter in all training rows of {@}. This helps explain why a smooth low-order function can emulate a maximum. A switch of dominant socket could introduce a kink under different physical assumptions. On two workers, training consumed 2,776.55 s including pilots and testing 2,321.29 s. Total wall time was 84.96 min for these 100 runs, excluding prior model development and calibration.
-#7  Polynomial chaos as a response model
-^7.1  Probability measure and basis
-A random variable assigns numerical outcomes to events. Its distribution determines how outcomes are weighted in integration. For a finite second moment, the expected product defines an inner product. Orthogonal functions have zero cross-product integral. Normalizing each to unit expected square makes coefficient energy interpretable as variance [9]. On a uniform canonical axis the density is one half. With Lⱼ the conventional Legendre polynomial normalized at 1,
-=\phi_j(z)=\sqrt{2j+1}\,L_j(z),\quad \frac{1}{2}\int_{-1}^{1}\phi_i(z)\phi_j(z)\,dz=\delta_{ij}
-The Kronecker symbol is one for i = j and zero otherwise. The factor in {=} differs from normalization with respect to unweighted length. The first modes are
-=\phi_0=1,\quad \phi_1=\sqrt3 z,\quad \phi_2=\frac{\sqrt5}{2}(3z^2-1),\quad \phi_3=\frac{\sqrt7}{2}(5z^3-3z)
-Independent uniform coordinates let the multivariate integral factor into the one-dimensional integrals. For nonnegative integer multi-index α define
-=\Psi_\alpha(X)=\prod_{i=1}^{d}\phi_{\alpha_i}(z_i),\quad \hat T(X)=\sum_{\alpha\in A_p}c_\alpha\Psi_\alpha(X)
-The set Aₚ in {=} contains all indices whose component degrees sum to at most p. Terms such as power times fan fraction allow cooling effectiveness to depend on load. Introducing one slack index converts the inequality on the order into a composition of p into d+1 nonnegative parts. Counting placements of d dividers among d+p slots gives
-=N_{\mathrm{basis}}=\frac{(d+p)!}{d!\,p!}
-For three dimensions and degrees one to six the counts are 4, 10, 20, 35, 56 and 84. Total-degree truncation limits interaction complexity. If the true map contains abrupt changes, small truncations can underfit. A fitted polynomial remains evaluable as a deterministic response for a prescribed triple. Probability enters again when choosing how to average it.
-+7.2  Stable least squares and identifiability
-For given CFD values yᵣ, form one row per solve and one column per retained basis term. Each residual is a prediction minus its target. Minimizing the sum of squared residuals gives the nonintrusive regression problem [10, 11].
-=A_{rj}=\Psi_{\alpha_j}(X_r),\qquad \min_c\|Ac-y\|_2^2
-At the minimizer the residual is orthogonal to the column space. Forming normal equations explicitly would square the matrix condition number. The implementation uses NumPy least squares with singular-value diagnostics. For A = UΣVᵀ on the retained column space one can divide Uᵀy by each nonzero singular value and rotate by V. Zero singular values indicate coefficient directions with no effect on the fitted values. The workflow rejects rank loss.
-=\kappa_2(A)=\sigma_{\max}(A)/\sigma_{\min}(A),\quad r=N_{\mathrm{fit}}/N_{\mathrm{basis}}
-For {=} the design heuristic r ≥ 2 applies to every fit. A high ratio cannot rescue nearly collinear columns. Conversely population orthonormality does not make the finite sampled Gram matrix an identity. The cubic full matrix has rank 20, r = 2.5 and condition number 2.46. No regularization or Gauss–Legendre quadrature was used in fitting. Chapter 10 uses quadrature for a different task.
-^Matched validation splits
-Twenty seeded permutations (seed 160531) each give five disjoint groups of ten. Train on the other 40 for each fold and predict the withheld ten. Store the same validation IDs and training order for both families. Each training ID thus receives one out-of-fold prediction per repeat. Pooled scores cover 1,000 correlated predictions, with repeat SD computed from 20 complete repeat RMSEs. These repetitions measure split dependence rather than independent replication.
-For degree four, 35 coefficients require 70 fitting rows by this rule. Even 75 cumulative observations give only 60 in a five-fold fit. Maximum candidates by count at the four planned stages would therefore be 3, 3, 4 and 5. Physical constraints do not change this eligibility test.
-+7.3  Derivative inequalities in physical coordinates
-Increasing prescribed watts or inlet temperature should generally increase the peak. More delivered air is expected to lower it. These signs are response assumptions. They do not model workload adaptation or enforce a local momentum or energy residual. In addition to Section 5.3, the training design supplied 305 coordinate-ordered pairs out of 1,225 after reversing the fan axis. All 305 were consistent, with smallest increase 7.168 K. No pair isolates a single partial derivative.
-Let s = (1, 1, −1). At collocation point r on axis i, the product rule and affine coordinate map give the signed derivative row
-=G_{(r,i),j}=s_i\frac{2}{b_i-a_i}\phi'_{\alpha_{ji}}(z_{ri})\prod_{\ell\ne i}\phi_{\alpha_{j\ell}}(z_{r\ell})
-=\min_c\frac12\|Ac-y\|_2^2\quad\mathrm{subject\ to}\quad Gc\ge0
-Rows in {=} have derivative units K/W, K/K or K per fraction after multiplication by coefficients. A common numerical tolerance of 10⁻⁸ is applied in the respective physical coordinate units. The inequalities impose a convex intersection of half spaces.
-@basis|Legendre modes and feasible coefficients|Conceptual geometry in transformed coordinates. Rings are objective contours. A point already in the shaded region needs no correction.
-As {@} illustrates, when the unique unconstrained minimum is feasible, every feasible competitor already has equal or higher objective value. Full rank excludes a different minimizer with the same value. An identical constrained solution can therefore be a successful outcome.
-+7.4  Optimization and the limits of sign checks
-With thin QR factorization A = QR, let c₀ be the OLS estimate. Decompose the residual into the OLS residual, orthogonal to Q, and the change QR(c−c₀). Their squared norms add. The transformed coordinates and constrained problem are
-=z=R(c-c_0),\quad \min_z\frac12 z^Tz,\quad GR^{-1}z\ge-Gc_0
-For {=} the transformed rows are obtained by triangular solves, then divided with their bounds by positive row norms. The solver bypasses optimization if OLS is feasible. Otherwise it uses SLSQP [13] with exact gradient z, a zero starting displacement, tolerance 10⁻¹² and at most 500 iterations. A status check, finite coefficients and derivative feasibility in physical coordinates guard acceptance.
-^Which constraints are sufficient?
-A quadratic polynomial has affine first derivatives. Each interior value of an affine derivative equals a convex combination of vertex values, using the product of the fractional distances to opposite faces. Enforcing the three inequalities at eight corners suffices throughout the box to tolerance. A cubic has quadratic derivatives. For example, z² − 1/4 is positive at both endpoints of [−1,1] and negative at its center.
-The cubic starts with a 5 × 5 × 5 lattice including boundaries, giving 375 rows. A 31³ grid checks derivative margins. When any axis fails, append its worst offending row and solve again, up to 30 refinements. A grid used to generate new constraints loses independence as a verification set. Even without refinement, the denser check is deterministic and shares nodes with the seed set. A separate fresh grid could probe gaps but still could not prove positivity everywhere.
-^Interpreting the comparison
-Positive constraints do not provide temperature calibration. A response can have every expected derivative sign and still carry a large offset. The controlled comparison therefore uses prediction errors, condition numbers, common learning subsets and derivative signs jointly. The cubic needed no adjustment. There is no global sign certificate for either frozen cubic.
-#8  Surrogate selection and validation
-^8.1  Degrees, errors and physical consistency
-For errors e = prediction minus reference, MAE averages |e|, RMSE is the square root of the mean square and bias averages e. Maximum underprediction is max(0, −min e). nRMSE divides RMSE by the within-group reference range and multiplies by 100. R² subtracts the squared-error sum divided by centered target energy from one. Omit undefined scores.
-%degree|Repeated five-fold comparison|Errors in K. κ is the largest condition number. Sign failures count sampled directional violations across the full and main fold fits.
-{%} shows a large linear approximation bias in shape despite reasonable numerical conditioning. The ordinary quadratic misses the RMSE gate narrowly and has 1,239 full-fit fan reversals among 29,791 nodes, principally at low power and high S. The largest incorrect slope is +10.853 K per fraction. Enforcing the corner inequalities eliminates those reversals but raises pooled RMSE from 0.501 to 0.618 K. Cubic interactions accommodate the curvature with no observed sign conflict.
-@pi_pce/A/sign|Fan derivative behavior by regression choice|The quadratic comparison demonstrates a real constraint effect. The cubic signatures coincide.
-The improvement in {@} concerns the derivative direction of the quadratic. It provides no evidence of an accuracy advantage or a reduction in required cubic training samples.
-+8.2  Sequential stopping decision
-Both families had to pass pooled five-fold RMSE ≤ 0.50 K, MAE ≤ 0.40 K, maximum absolute error and underprediction each ≤ 1 K, and repeat RMSE SD ≤ 0.10 K. Full rank, ratio at least two, condition at most 30 and no sign violation beyond 10⁻⁸ were required on full and main folds. These research criteria were approved after provisional studies were available and before applying the joint decision. No thermal boundary was configured.
-@sequential_review/A/learning|Fixed-degree and best eligible learning curves|Training-only scores. Degrees become eligible at different fitting sizes.
-In {@}, nested 20-, 30- and 40-row pools share the ten withheld observations. At 45 rows, add half that block and predict the other half, then reverse. Every repeat scores the same IDs once. There is no remaining validation row at 50. The best standard curve falls from 0.633 to 0.550, 0.160 and 0.147 K. Much of the gain at 40 coincides with eligibility of degree three.
-A meaningful paired gain had to reach 0.10 K and exceed its repeat SD. The cubic gain from 40 to 45 was 0.01231 K with SD 0.01233 K. Two points cannot establish saturation. The absolute gates passed, including repeat SD 0.015 K, maximum underprediction 0.652 K and worst conditioning 6.61. Fifty was the first investigated passing cumulative budget. Stopping avoided 100 training solves relative to 150 without proving minimality.
-^Release decision
-An earlier simplicity recommendation favored OLS. The final pre-test freeze designates PI-PCE primary for methodological consistency and OLS the controlled comparator. Both use all 50 rows, the same cubic basis and identical coefficients. Appendix B preserves the vector. This choice preceded independent testing.
-+8.3  Independent synthetic test
+The objective fell from roughly 163 to 7.73 K². The CPU gap worsened even as the temperature level improved. Treat H as an effective scale conditional on geometry and flow assumptions. Model discrepancy can bias fitted parameters [14].
+^Grouped development check
+Refitting flow and conductance with one case omitted at a time gave H from 6,038 to 6,647 W/(m³ K). The response interpolation used the design locations but excluded the omitted temperatures from fitting. Position RMSE fell from 12.69 to 3.33 K. One extrapolated Case 1 peak was underpredicted by 8.61 K. This matters when assessing a future safety margin.
++Physical validation on Case 4
+Freeze M1 geometry, materials, coarse grid, solver, power split, flow mapping and H before the planned evaluation. Four runs used the measured input triples and predicted flow. Four diagnostic runs replaced the mapping with measured flow. All eight passed numerical checks.
+@15_cfd_validation/flow|Measured-flow diagnostic in Case 4|Replacing predicted by measured tunnel flow changes the modeled peak by less than 0.085 K at these inputs.
+The flow mapping had RMSE 2.55 m³/h. Measured flow shifted the four-window peak RMSE from 5.50 to 5.54 K and the three clear-window RMSE from 1.20 to 1.17 K. The hot discrepancy persists with measured flow. Outlet temperature was underpredicted by 4.27–17.10 K. The simulated 7.15–7.59 Pa passage loss lacks a verified matching pressure measurement.
+^What the holdout establishes
+Historical analyses had seen Case 4. A broad legacy test invocation during development also read the full release before interruption. The fitting and selection records show no use of those reserved targets for M1, but complete historical blindness cannot be claimed. The team released Case 4 for physical validation after freezing M1 and before surrogate training. Chapter 9 reuses this single case.
+>Conditional approval covers synthetic generation, surrogate studies and educational demonstrations at prescribed power. A revised model informed by these residuals needs fresh independent evidence.
+#7  Synthetic CFD design
+The design varies power, inlet temperature and fan fraction independently over the product of development-window extrema. The resulting box includes combinations beyond experimental support. Use the exact bounds stored with the release for evaluation and reject inputs outside them.
+%domain|Uniform reference box|Bounds are rounded here. Independent uniforms define the polynomial measure. They do not describe operating frequencies.
+@16_sampling/stage_A|Initial 50-point design and projections|The three pairwise views expose spread across the computational domain.
+^Why use nested Latin hypercubes?
+Each prefix at 50, 75, 100 or 150 points stratifies every marginal and keeps earlier solves [8]. Within each of 25 blocks the design chooses compatible fine slots, jitters points and permutes additions. The search balances centered discrepancy and minimum pair distance. The training seed was 140521.
+A separate, independently seeded 50-point design used seed 937241. No test point duplicated a training location. The inputs were fixed in advance. Test CFD outputs were obtained only after both cubic models were frozen.
++Which simulations entered the release?
+The 150-row training design lists possible inputs. Release A contains the first 50 completed solutions. Ten pilot runs matched the approved configuration and input values exactly. The pipeline reused those ten and ran 40 more. It never executed the later training stages.
+@17_training_database/A/response|Synthetic M1 training responses|Each response corresponds to one steady prescribed-power solve. Only the two CPU peaks define the target.
+^Acceptance and provenance
+Each job has an isolated directory and records its input triple, partition, solver, mesh, mapping digest, status and runtime. A 3,600 s timeout preserves a failed attempt for review. The acceptance checks compare inlet flux and both source integrals with prescribed values, confirm field extrema and stable histories, and check mass, regional energy and interface transfer.
+All 50 training solves passed. The largest relative mass and energy imbalances were below 2.82 × 10⁻¹¹ and 6.07 × 10⁻¹¹ respectively. CPU2 was hotter in every row. A switch of dominant CPU could make the maximum less smooth in other configurations.
+All 50 independent test solves also passed. Training and testing together took 84.96 minutes on two workers. No thermal limit was configured. A high prescribed-power temperature alone does not invalidate a numerical solution.
+#8  The polynomial surrogate
+Both families use the same normalized Legendre basis for three independent uniform coordinates [9]. Transform physical value xᵢ with bounds aᵢ and bᵢ to a coordinate between −1 and 1. L is the ordinary Legendre polynomial.
+=\xi_i=2\frac{x_i-a_i}{b_i-a_i}-1,\qquad \phi_k(\xi)=\sqrt{2k+1}\,L_k(\xi)
+For multi-index α, multiply the three normalized modes. The set Aₚ contains the triples of nonnegative integer orders whose sum is at most p. The intercept is the constant mode.
+=\Psi_{\alpha}(\xi)=\prod_{i=1}^{3}\phi_{\alpha_i}(\xi_i),\qquad \hat T=\sum_{\alpha\in A_p}c_{\alpha}\Psi_{\alpha}
+=N_{\text{basis}}=\frac{(3+p)!}{3!\,p!},\qquad r=\frac{N_{\text{fit}}}{N_{\text{basis}}}
+^Estimation by regression
+Each row of A evaluates the basis at one CFD location. The matching element of y is the maximum across the two modeled CPU solids in °C. Ordinary least squares (OLS) estimates the coefficients using a rank-revealing numerical solve [11]. No quadrature weights or explicit matrix inverse enter the fit.
+=A_{rj}=\Psi_{\alpha_j}(\xi_r),\qquad \min_{c}\left\Vert Ac-y\right\Vert_2^2
+^How much complexity can 50 runs support?
+Degrees one through four need 4, 10, 20 and 35 coefficients. The minimum ratio of two applies to every fit. A five-fold training split has 40 rows, so a cubic just qualifies. The full sample gives a ratio of 2.5. Even the full 50 cannot support a quartic under this rule. Rank and singular-value conditioning remain separate checks.
+Regression design and model selection are distinct [10]. The reference law fixes the basis. Training data determine coefficients. Operational uncertainty would require a separately justified probability law.
++Physics-informed coefficient estimation
+At prescribed power the peak should rise with CPU power and inlet temperature, and fall with increasing fan setting. Local CFD checks support these directions. This assumption excludes any change in power caused by thermal feedback.
+=\frac{\partial\hat T}{\partial P}\ge0,\qquad \frac{\partial\hat T}{\partial T_{\text{in}}}\ge0,\qquad \frac{\partial\hat T}{\partial S}\le0
+^Constructing the inequalities
+At location r, column j represents basis index αⱼ and αⱼᵢ is its order in input i. Use signs s = (1, 1, −1). The factor 2 divided by the input range converts derivatives to K/W, K/K and K per fraction. Differentiating one factor of each product gives a linear inequality in the coefficients.
+=G_{(r,i),j}=s_i\frac{2}{b_i-a_i}\,\phi'_{\alpha_{ji}}(\xi_{ri})\prod_{\ell\ne i}\phi_{\alpha_{j\ell}}(\xi_{r\ell})
+=\min_c\frac{1}{2}\left\Vert Ac-y\right\Vert_2^2\qquad\text{ subject to }\quad Gc\ge0
+A feasible ordinary fit is already optimal. Otherwise a QR transformation converts the objective into squared distance from the ordinary fit. The solver uses triangular solves, row scaling and sequential least squares programming with an analytical gradient [13]. The solver stops at a tolerance of 10⁻¹² or 500 iterations. Acceptance requires solver success, finite coefficients and physical-coordinate feasibility.
+^What the sign check proves
+Each quadratic derivative is affine. The eight corner values determine its sign throughout the box. A cubic has quadratic derivatives that can turn negative between positive endpoints. The cubic starts with 125 lattice points including the boundary, giving 375 inequalities. A 31³ grid checks margins. Failed checks add the worst offending row per axis for up to 30 refinements.
+>Passing this sampled check does not prove global monotonicity of the cubic. Check the local response again when studying control.
++Why training stopped at 50
+Both families used the same 20 repetitions of five-fold cross-validation with seed 160531. Each training fold held 40 rows. The comparison pools out-of-fold predictions. The team approved the joint criteria after provisional studies and before making the stopping decision.
+%degree|Training-only comparison|Errors in K. Under is maximum underprediction. κ is the largest condition number. Sign failures count sampled violations across fits.
+^Joint criteria
+Both families needed RMSE at most 0.50 K, MAE at most 0.40 K, maximum absolute error and underprediction at most 1 K each, and repeat RMSE standard deviation at most 0.10 K. Full and fold fits required full rank, ratio at least two, condition at most 30 and no signed derivative below −10⁻⁸ on the audit grid.
+The cubic repeat standard deviation was 0.015 K, well below the 0.10 K threshold. The ordinary quadratic reverses the fan slope at 1,239 of 29,791 full-fit nodes. Constraining it removes the reversals but raises RMSE to 0.618 K. The ordinary cubic already met all constraints.
+^Learning curve and freeze
+Nested fits using 20, 30 and 40 rows shared the same ten validation observations per split. The best OLS RMSE fell from 0.633 to 0.550 and 0.160 K. Cubic eligibility explains part of the drop. Fits with 45 rows scored 0.147 K using alternating halves of the withheld block. The constrained method showed no sample savings.
+>Fifty was the first investigated budget to pass both families’ criteria. The study did not establish the minimum possible sample count or assess a specific thermal boundary.
+#9  Independent synthetic validation
+Both frozen models predicted the same 50 independent CFD targets. The reference temperatures spanned 46.40–106.93 °C. Neither the polynomial degree nor the sample locations changed after testing.
 @i/parity|Independent synthetic parity and error distribution|Both frozen cubics give identical values on the 50 independent inputs.
-The independent M1 range was 46.40–106.93 °C. Both models gave R² = 0.999979. The signed errors in {@} are small even at the extremes relative to the approved 1 K research budget. Performance is assessed against frozen CFD. Real CPU response is a separate target.
-%scores|Independent synthetic accuracy|All errors in K except the normalized percentage. Each band is the extreme fifth of its input range. Bands can overlap.
-The largest shortfall in {%} was at 1,708.75 W, 28.139 °C and S = 0.43867. Predicted 106.600 °C fell below CFD by 0.327 K. No bound on future shortfalls follows from this sample. On the 31³ audit grid the minimum signed derivatives were 0.03322 K/W, 0.96626 K/K and 6.8885 K per fraction after fan reversal. No sign violation was observed. Accuracy near a specific operating limit remains unassessed.
-Mean CFD runtime was 92.76 s per job under concurrency. Median warm single-input times of 0.961 ms for PI-PCE and 0.906 ms for OLS correspond to about 96,500× and 102,400× local speed-ups. Both use the same evaluation code. Timing variability and exclusion of data acquisition, file access and actuation preclude interpreting these ratios as end-to-end control acceleration.
-+8.4  What the moment comparison measures
-By orthonormality the expectation of every nonconstant mode vanishes. Squaring the centered response and integrating leaves only the diagonal terms. Hence under the full reference product measure,
-=\mu_{\mathrm{ref}}=c_0,\qquad V_{\mathrm{ref}}=\sum_{\alpha\ne0}c_\alpha^2
-These quantities in {=} are properties of a polynomial under a specified measure. For each statistic compare CFD and surrogate on the same independent inputs, using equal weights 1/50 including in the empirical centered second moment. Separately compare the analytical surrogate statistic to its finite-design counterpart.
+%scores|Frozen predictor against M1|Errors in K. Normalized RMSE divides by each group’s CFD range. The ten-point subsets can overlap.
+The two models each gave R² = 0.999979. The largest shortfall occurred at 1,708.75 W, 28.139 °C and S = 0.43867. The surrogate predicted 106.600 °C, 0.327 K below M1. This observed shortfall does not bound future errors.
+The minimum signed derivatives on the 31³ grid were 0.03322 K/W for power, 0.96626 K/K for inlet temperature and 6.8885 K per fraction after reversing the fan sign. These values describe the surrogate on sampled points.
++Did regression shift the moments?
+For an orthonormal expansion, only the constant contributes to the reference mean. The squared nonconstant coefficients sum to the variance under the independent uniform reference law.
+=\mu_{\text{ref}}=c_0,\qquad V_{\text{ref}}=\sum_{\alpha\ne0}c_\alpha^2
+To separate regression error from finite sampling, evaluate the cubic and CFD at the same 50 independent points. Both empirical variances use equal weights of 1/50 about their respective sample means.
 %moments|Moment preservation and finite-design contributions|Mean in °C, variance in K² and SD in K. Paired equals sampled cubic minus sampled CFD. Design equals analytical minus sampled cubic.
-In {%} the paired mean shift equals the signed bias. The variance shift is −0.0342% of empirical CFD variance. The larger analytical-to-sample discrepancy primarily reflects quadrature over a finite optimized design. The exact uniform-domain CFD population moments remain unknown. No operational distribution was validated.
-@i/moments|Decomposing the moment differences|The total analytical-minus-CFD difference is the sum of the two contributions in each panel.
-The different vertical scales in {@} concern different units. Small paired discrepancies do not guarantee accurate conditional tails at a particular operating point.
-+8.5  End-to-end experimental prediction
-Use the same four Case 4 window means and the archived primary mapped-flow calculations. The frozen chain directly evaluates both polynomials at measured P, inlet and S. All four triples lie within the rectangular reference limits, while 14 and 17 lie outside the experimental development hull. An input beyond the box is flagged and withheld without clipping.
+^Interpreting the two differences
+The paired differences isolate the change from replacing CFD by the cubic at fixed inputs. The mean moves by −0.00347 K. The variance falls by 0.09849 K², just 0.0342% of the sampled CFD variance.
+The design column compares the analytical cubic with the same cubic on 50 inputs. Its mean difference of 0.05170 K exceeds the paired shift. A comparison of analytical surrogate moments against empirical CFD alone would mix these two effects.
+For any reported statistic M, let a denote the analytical cubic, s the sampled cubic and f the sampled CFD. The separation is exact before rounding.
+=M_a-M_f=(M_a-M_s)+(M_s-M_f)
+>These are whole-domain reference moments. The test does not identify exact population moments of CFD, operating frequencies, conditional tail risk or safety margins.
++End-to-end experimental errors
+All four Case 4 triples lie inside the polynomial box. Windows 14 and 17 lie outside the experimental development hull. This check reuses the physical validation records. The surrogate takes measured power, inlet temperature and S directly.
 %errors|Measured and modeled Case 4 peaks|Temperatures in °C and signed errors in K. The last two columns apply to either cubic.
-For any one observation in {%}, signed differences telescope exactly.
-=\hat T-T_{\mathrm{exp}}=(\hat T-T_{\mathrm{CFD}})+(T_{\mathrm{CFD}}-T_{\mathrm{exp}})
-The identity in {=} was checked to 10⁻¹² K before rounding. Absolute values allow cancellation before averaging. Squared errors include a cross term. Adding MAE or RMSE values would therefore be incorrect.
+=\hat T-T_{\text{exp}}=(\hat T-T_{\text{CFD}})+(T_{\text{CFD}}-T_{\text{exp}})
+Signed errors add exactly before rounding. Absolute and squared errors contain cancellation or cross terms. Their MAEs and RMSEs cannot generally be added.
 @e/decomposition|Signed discrepancy by window|Separate scales show the small surrogate contribution and the large physical miss at window 14.
-Both cubics move the suspected window closer to measurement by 0.116 K in {@}. This partial cancellation cannot be interpreted as a correction to the physical model.
-+8.6  What the experimental scores support
-@e/parity|Physical and surrogate parity against sensors|Window 14 is the only suspected throttling observation. All four windows are in one experimental case.
-Across the four points in {@}, M1 gave MAE 3.335 K, RMSE 5.504 K, bias +3.331 K, nRMSE 15.21% and descriptive R² = 0.842. Both cubics gave MAE 3.303 K, RMSE 5.444 K, bias +3.300 K, nRMSE 15.05% and R² = 0.845. Maximum absolute errors were 10.810 and 10.694 K. Maximum underpredictions were just 0.00954 and 0.00616 K, both at window 16. These figures describe the observed residuals only.
-In the three clear windows CFD gave RMSE 1.198 K and MAE 0.844 K. The cubics gave RMSE 1.182 K, MAE 0.840 K, bias +0.836 K, nRMSE 3.82% and maximum absolute error 1.975 K. R² is withheld for fewer than four windows. The single suspected observation has no range for normalization. Its 10.694 K overprediction coincides with both high load and a sparsely supported combination of inputs.
-^Decision on scope
-Approximation RMSE relative to M1 was 0.0624 K overall and 0.0262 K for clear windows. The physical discrepancy dominates. Fifty training cases appear adequate for emulating this particular steady model. A similarly small surrogate error in a new physical regime would still say little about actual safety. Conditional educational use is reasonable with explicit uncertainty assumptions and a separate margin. The model remains frozen.
-+8.7  Cost and scope of the comparison
-@sequential_review/A/cost|Observed cost and training-stage errors|Only the first planned budget was executed. This is training evidence, separate from the independent CFD test.
-There is just one measured cumulative training cost in {@}. A second point at 75 would require new simulations, and projection of the learning curve from the 40- and 45-row fits would mistake subsets for independent budgets. Both methods reused precisely the same expensive labels. The constrained fitting overhead includes constructing and checking derivative rows even when the ordinary solution is accepted.
-@i/runtime|Prediction timing against test CFD|Logarithmic axes. Single-input latency and vectorized batch throughput describe different tasks.
-In {@}, a single vectorized call took about 0.93 ms for all 50 PI-PCE inputs. Comparing that call with a two-worker batch gives about 2.50 million times the throughput for this workload. The comparison excludes model loading, training, sensor qualification and protective supervision.
-#9  From a static map to an operational twin
-^9.1  Proposed architecture
-The following six chapters describe a possible future system. The offline evidence is real. The monitoring, decision links, command authority and continuous model review are proposed. A function call alone cannot synchronize a thermal model to changing hardware.
+On these four inputs, the cubic differed from M1 by 0.062 K RMSE. Against sensors, RMSE was 5.504 K for M1 and 5.444 K for both cubics. Window 14 had suspected throttling. Its 10.694 K overprediction dominates the total error. The −0.116 K surrogate shift partly cancels the CFD overprediction.
+The three clear windows gave cubic MAE 0.840 K and RMSE 1.182 K. The largest observed cubic underprediction was 0.006 K at window 16. Across all four windows, cubic bias was +3.30 K and MAE was 3.30 K. One case cannot establish a dependable safety margin.
+#10  Proposed cooling control
+The release is a static estimator. It gives the same answer for a given input triple during heating and cooling. Live use would require synchronized telemetry, a test of quasi-steady conditions and a separate protection system [3].
 @architecture|Information and authority across three loops|Filled boxes identify completed offline assets. Outlined boxes and operational links are proposed. Orange identifies independent safety authority.
-In {@}, a future operational log receives aligned telemetry and decisions. The fast loop reads an immutable version of the surrogate. The slow loop investigates residuals and returns to the physical model before proposing a replacement. Its link to the fast path denotes controlled release only. The safety path separately receives plant measurements, can reject any recommendation and alone authorizes an optimized command. The actuator changes air delivery to the physical system, completing the feedback path detailed in Chapter 14.
-^Signal contract
-At decision index t the service receives prescribed or measured Pₜ, measured upstream temperature, acquisition times, sensor validity, actual command feedback and observed CPU temperatures. It distinguishes inlet center from uncertain inlet, last applied command from candidate S, and predicted temperature from actual monitored Tₘₐₓ,ₜ. The optimization limit Tₛₐfₑ comes from external engineering authority. A record must carry model version, units, hardware scope, policy version and alarm status with every suggestion.
-+9.2  Time scales and the validity of a snapshot
-The available response function has no state. If P, inlet and S are identical for two queries, it returns the same peak whether the hardware has just heated up or has nearly equilibrated. A real heat sink stores energy. The omitted storage term would contain density, heat capacity and a time derivative of temperature. Consequently a static estimate cannot predict the time of a transient excursion.
-^Admission to quasi-steady reasoning
-A future commissioning campaign would apply controlled steps under supervised conditions and record the time to settle across power, cooling and ambient regimes. It would also measure transport delays, sensor lag, fan tracking, averaging windows and communication jitter. A defensible control interval would need to respect the resulting time scales and the rate at which the disturbances vary. The five-minute archive and 20-minute data discard are properties of the analysis. Neither establishes an online control frequency.
-A supervisor could admit an observation only when the hardware identity, sensor coverage, stability and synchronization rules hold. Fast ramps, conflicting outlet observations, stale power values or recent fan changes would suspend steady-state optimization. Independent protection must continue during those intervals. Timestamps for commanded and actually achieved cooling must be retained for later scoring.
-^Three different domains
-The algebraic box bounds the polynomial. The physically supported region is narrower and irregular. A future approved operational envelope would impose additional hardware, sensor-quality and policy conditions. An interval can be inside the first box and still cross unsupported operating combinations. A design should evaluate all three kinds of validity before releasing a command.
-^What the model can contribute
-The cubic supplies a rapid conditional equilibrium map. It can compare candidate setpoints at one prescribed load without assuming that fan effort determines workload. A future deployment would need evidence that varying the fan leaves the power assumption sufficiently accurate over the interval. If cooling restores clocks and changes P, the subsequent measurement is a new disturbance. The previous estimate cannot be interpreted as a prediction of that recovery.
-#10  Local polynomial chaos and forward uncertainty
-^10.1  Changing the integration measure
-Write the frozen coefficients as cᵢⱼₗ, in order P, inlet and S. The global response in Chapter 7 uses a full three-dimensional uniform reference. At decision t, suppose the load and candidate actuator fraction are deterministic, with the inlet uncertain around the measured center mₜ in °C. Consider the explicit modeling assumption
-=T_{\mathrm{in},t}=m_t+\delta_t\xi,\qquad \xi\sim\mathcal U(-1,1),\quad\delta_t\ge0
-For positive half-width, {=} gives a uniform physical distribution spanning mₜ ± δₜ, with inlet variance δₜ²/3. At zero width it reduces to a deterministic point. The half-width is in K. A metrological bound reflects uncertainty about the current value. Future variation reflects change during a decision interval. Their combination need not be uniform. Independent uniform effects would generally convolve to a piecewise linear density. Sensor specifications alone do not validate this assumption.
-Require mₜ−δₜ ≥ a₂ and mₜ+δₜ ≤ b₂ as well as admissible Pₜ and S. If support fails, narrowing or clipping it without new evidence changes the probabilistic problem. Reject the proposal or use an independently validated alternative. The high-inlet measurements in Chapter 8 leave very little upper support.
-@local|Proposed global-to-local projection|The same frozen response supplies values at inlet nodes for each deterministic power and fan pair.
-The local expectation in {@} answers a conditional scenario question under the chosen inlet law. The analytical reference mean of 76.401 °C integrates over different powers and commands as well. Using it as the predicted temperature for a particular decision would erase the control dependence.
-+10.2  Conditioning a three-input cubic
-Let u and v denote the standardized Pₜ and S in [−1,1]. For the inlet axis define the affine coefficients
-=A_t=\frac{2(m_t-a_2)}{b_2-a_2}-1,\qquad B_t=\frac{2\delta_t}{b_2-a_2}
-The global inlet coordinate in {=} becomes Aₜ + Bₜξ. Combine terms that have the same inlet order before changing basis.
-=d_j(S)=\sum_{i+l\le3-j}c_{ijl}\phi_i(u)\phi_l(v)
-=Y_t(\xi,S)=\sum_{j=0}^{3}d_j(S)\phi_j(A_t+B_t\xi)
-Only ξ remains random in {=}. Substituting an affine function into an order-j polynomial produces order at most j. The conditional response therefore has a univariate representation of degree at most three even when the global fit has interactions. For fixed measurements dⱼ is a polynomial in S of degree at most 3−j.
-^10.3  Direct change of basis
-Expand the four terms with the Legendre formulas of Section 7.1, writing A and B for the two affine coefficients. Collect the powers 1, ξ, ξ² and ξ³ with coefficients r₀ to r₃. Ordinary differentiation of the polynomial or direct multiplication gives
-=r_0=\sum_{j=0}^3 d_j\phi_j(A),\qquad r_1=B\sum_{j=1}^3 d_j\phi'_j(A)
-=r_2=\frac{B^2}{2}\sum_{j=2}^3 d_j\phi''_j(A),\qquad r_3=\frac{5\sqrt7}{2}B^3d_3
-This finite Taylor expansion has no remainder for the polynomial. The possible error is relative to the physical system and CFD, not to the polynomial being transformed. In particular, even-order inlet curvature can shift the local mean away from the value at the measured center.
-+10.4  Two equivalent ways to obtain the local modes
-For ξ uniform on [−1,1], invert the first Legendre identities. The term ξ² contributes to both the constant and quadratic modes. The cubic contributes to both the linear and cubic modes.
-=\xi^2=\frac13+\frac{2\phi_2}{3\sqrt5},\quad \xi^3=\frac{3\phi_1}{5\sqrt3}+\frac{2\phi_3}{5\sqrt7}
-Writing Y as the sum of bⱼφⱼ(ξ) gives the triangular conversion
-=b_0=r_0+r_2/3,\quad b_1=(r_1+3r_3/5)/\sqrt3
-=b_2=2r_2/(3\sqrt5),\qquad b_3=2r_3/(5\sqrt7)
-Equivalently multiply the local expansion by one basis function and integrate. Every cross term vanishes by orthogonality. With the time and control arguments restored,
-=b_{j,t}(S)=\frac12\int_{-1}^{1}\hat T(P_t,m_t+\delta_t\xi,S)\phi_j(\xi)\,d\xi
-Using the ordinary Gauss–Legendre nodes ξᵣ and weights wᵣ for length measure [12] replaces {=} by
-=b_{j,t}(S)=\frac12\sum_{r=1}^4 w_r Y_t(\xi_r,S)\phi_j(\xi_r)
-The integrand has degree at most 3+j, so the largest required degree is six. An n-node Gauss rule integrates polynomials through degree 2n−1. Four nodes suffice since 7 ≥ 6, whereas three nodes have only a degree-five guarantee. The factor one half converts length measure to probability. This is exact up to roundoff for the cubic. It would generally fail to be exact after nonlinear clipping or for a different density.
-Since the transformation is linear in d, bⱼ has fan degree at most 3−j. At fixed Pₜ, mₜ and δₜ one can cache the change-of-basis matrix and collect coefficients in powers of v for many candidate S values. A new measurement changes the contraction. Neither route requires new CFD labels or regression.
-+10.5  Conditional moments and excluded uncertainty
-The local variable has orthonormal modes. The zeroth is identically one and all higher expectations are zero. Subtract the constant from the expansion, square it, and take expectation. Cross terms vanish exactly.
-=\mu_{T,t}(S)=b_{0,t}(S),\quad \sigma_{T,t}^2(S)=\sum_{j=1}^3 b_{j,t}(S)^2
-=\sigma_{T,t}(S)=\sqrt{b_{1,t}^2+b_{2,t}^2+b_{3,t}^2}
-The SD in {=} is nonnegative and has units of K. A fan–inlet interaction changes the local slope with fan command and therefore changes the variance. In a purely additive response with no fan–inlet interaction, varying S at fixed P changes only the constant mode and leaves variance unchanged. Zero half-width eliminates every nonconstant mode. This is a useful implementation check.
-^Modeling choices for a future implementation
-An inlet tolerance might cover a sensor error interval but omit short-term spatial variation. A time-series model could instead predict a conditional distribution with bias or asymmetry. In that case the uniform projection must be replaced or accompanied by a justified probabilistic transform. The local law should be checked against future timestamped, matched measurements.
-Power uncertainty is excluded because Pₜ is fixed. The deterministic Q(S) law transmits the fitted relationship without regression uncertainty. H, airflow allocation, contact assumptions and geometry also remain fixed. The calculations omit CFD model-form discrepancy, discretization error, surrogate approximation error, actuator tracking, transients and unresolved rack heterogeneity. Treating their contributions as independent variances would require evidence about correlation and bias.
-^Interpretation for decisions
-A small conditional SD can coexist with a large systematic error. At fixed inlet it vanishes even if the predicted CPU peak is wrong by ten kelvin. A control engineer would therefore have to budget any remaining model and instrumentation margins separately. Chapter 11 gives a mathematical risk constraint for the chosen law, with no claim that the resulting margin suffices for the plant.
-+10.6  Worked example · an illustrative cubic
-The following numbers were constructed for arithmetic clarity. They have no fitted status and are unrelated to the actual control policy. Express P numerically in watts, S as a fraction and inlet departure x = Tᵢₙ − 35 numerically in kelvin. The toy peak in °C is
-=Y=84+0.02(P-1000)-10S+2S^2+(1-0.2S)x+0.15x^2+0.05x^3
-The power coefficient is 0.02 K/W. The quadratic and cubic inlet coefficients carry reciprocal kelvin and reciprocal kelvin squared. At P = 1,000 W, m = 35 °C and δ = 1 K, x is numerically ξ. Substitution in {=} yields r₀ = 84 − 10S + 2S², r₁ = 1 − 0.2S, r₂ = 0.15 and r₃ = 0.05. Using Section 10.4,
-=b_0=84.05-10S+2S^2,\qquad b_1=(1.03-0.2S)/\sqrt3
-=b_2=0.1/\sqrt5,\qquad b_3=0.02/\sqrt7
-=\mu=b_0,\qquad V=\frac{(1.03-0.2S)^2}{3}+\frac{0.01}{5}+\frac{0.0004}{7}
-At S = 0.50 the center prediction is 79.50 °C. The quadratic contribution adds 0.15/3 = 0.05 K to the mean. The coefficient vector becomes approximately (79.55, 0.536936, 0.044721, 0.007559). Squaring the last three entries gives 0.288300 + 0.002000 + 0.00005714 = 0.29035714 K². The conditional SD is 0.538848 K.
-At S = 0.70 the mean falls to 78.03 °C and the first random coefficient becomes 0.89/√3. The other two stay fixed. Variance falls to 0.2660905 K². The mixed term −0.2Sx thus changes both the slope and the risk margin. Four-node projection independently reproduces the algebraic coefficients at the illustrative optimization iterates. For the real cubic, begin instead with all 20 coefficients of Appendix B and the physical bounds of Section 6.1.
-#11  A proposed uncertainty-aware cooling decision
-^11.1  Objective, risk and admissibility
-At time t take the best available qualified power and inlet estimate as disturbances. S is deterministic within the decision. Smaller commands are a simple proxy for reduced cooling effort. A power meter and a validated actuator consumption model would be needed to minimize electrical energy. Throughput is outside the decision.
-=\min_S S,\qquad g(S)=\mu_{T,t}(S)+k\sigma_{T,t}(S)-T_{\mathrm{safe}}\le0
-=S_{\min}\le S\le S_{\max},\quad -\Delta S_{\max}\le S-S_{\mathrm{prev}}\le\Delta S_{\max}
-The second condition in {=} is optional. Intersect the reference fan interval [0.435091, 0.902143] shown rounded with the verified equipment and policy ranges. Intersect again with the optional slew interval around the actual previous command. Call the resulting bounds L and U. An empty interval is infeasible. A candidate outside any supported joint regime is inadmissible even if inside those scalar bounds.
-^11.2  What a multiplier means
-The multiplier k ≥ 0 scales the SD of the conditional response. At fixed feasible inputs it can only raise or preserve the risk bound. An engineering limit must reflect permitted equipment use. The illustrative choice in Section 11.5 is deliberately independent of the empirical throttling screen. Real applications may also require separately justified margins for bias and omitted uncertainty.
-A nonlinear transform of a bounded uniform variable need not be Gaussian. For positive variance and k > 0, the one-sided second-moment bound follows by applying Markov’s inequality to the square of the centered response plus σ/k. On an exceedance that square is at least (kσ + σ/k)². Taking expectations gives
-=\Pr(Y-\mu\ge k\sigma)\le\frac{1}{1+k^2}
-At k = 2, Cantelli’s bound in {=} permits up to 20% under the assumed law. There is no automatic 95% guarantee. For the toy univariate polynomial one could instead find all roots of Y−Tₛₐfₑ on [−1,1], sum lengths of intervals with positive sign and divide by two. That probability would still be conditional on the model.
-+11.3  Calculating a search direction
-For σ > 0 differentiate the polynomial coefficients directly. The projection is a finite sum, so its derivative uses the same weighted nodes with the physical S derivative of the global polynomial. A centered finite difference within the bounds or one-sided differences near an endpoint provide independent checks.
-=\mu'=b'_0,\quad \sigma'=\frac{\sum_{j=1}^3 b_j b'_j}{\sigma},\quad g'=b'_0+k\sigma'
-The objective gradient is one. At σ = 0 division in {=} is undefined. If the random coefficient vector is identically zero, use the deterministic problem. At an isolated zero the directional derivative of its Euclidean norm in direction d is the norm of b′d over nonconstant modes. A cusp may require separate one-sided searches. An arbitrary small denominator can create a false feasible step.
-^11.4  Sequential quadratic programming
-Use multipliers λ, a and b ≥ 0 for g, L−S and S−U under a nonpositive convention. The scalar Lagrangian is
-=\mathcal L=S+\lambda g(S)+a(L-S)+b(S-U)
-At a regular optimum feasible constraints, nonnegative multipliers, zero complementary products and stationarity 1 + λg′ − a + b = 0 are necessary. In software using nonnegative inequality residuals pass −g and −g′ together. SLSQP [13] approximates the Lagrangian curvature and solves a sequence of quadratic models with linearized constraints. At current s and positive curvature B the scalar subproblem is
-=\min_d d+\frac12 Bd^2,\quad g(s)+g'(s)d\le0,\quad L-s\le d\le U-s
-If g′ < 0 the linearization adds d ≥ −g/g′. A positive gradient gives an upper bound. With zero slope and positive violation no first-order step can repair the point. Otherwise intersect all bounds and project −1/B onto the resulting interval. This derives the scalar direction explicitly. Completing the square gives an equivalent least-squares objective. An empty linearized interval calls for restoration or rejection, not an unchecked command.
-+11.5  Globalization, checks and an illustrative solve
-@sqp|Proposed SQP iteration|The direction belongs to the local model. Acceptance always re-evaluates the nonlinear constraint.
-In {@} a line search tries s + αd with α initially one, reducing it until sufficient decrease in a merit measure such as S + ρ max(0,g) with ρ > 0 is achieved. A sufficiently large penalty makes feasibility matter. Compare iterates using the same measurements. Stop if the snapshot becomes stale.
-For BFGS use step u = s₊−s and gradient difference y of the Lagrangian at the two points using the same updated multipliers. The scalar secant formula reduces to B₊ = y/u if uy is sufficiently positive. Otherwise damp toward positive curvature or reset. Near zero step, test stationarity, complementarity, original feasibility, bound violations and objective change before accepting convergence. Iteration limits or stalled progress alone must never authorize actuation.
-^Applying the toy example
-Choose illustrative L = 0.45, U = 0.90, k = 2 and a hypothetical limit of 80 °C with no rate bound. Write a = 1.03 − 0.2S. Then g = 84.05 − 10S + 2S² + 2√V − 80 and
-=g'=-10+4S-\frac{0.4a}{3\sqrt V}
-At s = 0.50 the risk temperature is 80.627696 °C. Thus g′ = −8.230121 K per fraction. For B = 1 the local problem minimizes d + d²/2 over [−0.05, 0.40] subject to 0.627696 − 8.230121d ≤ 0. Its smallest admissible direction is +0.076268. The full step is accepted by a simple merit decrease test with ρ = 1 K⁻¹, yet the original constraint still fails by 0.011635 K. The iteration must continue.
-+11.6  Feasibility in the illustrative calculation
-%steps|Illustrative active-bound iterations|The rows are analytical scalar linearizations with full steps. Values are rounded after calculation. No recorded SLSQP run is implied.
-For each infeasible iterate in {%} the thermal lower bound on d is positive. Any positive curvature therefore gives the same direction. At convergence s ≈ 0.57773678, μ ≈ 78.94019 °C and σ ≈ 0.529904 K. The risk temperature is 80 °C to rounding. The active thermal multiplier is approximately 0.1263 fraction/K and both bound multipliers vanish.
-@example|Illustrative local response and risk feasibility|Left, inlet support and fan dependence. Right, shaded feasibility with a constructed limit of 80 °C. No real command is implied.
-Throughout this interval a is positive and −10 + 4S is negative. The full derivative is strictly negative. The crossing in {@} is therefore unique and gives the smallest feasible command. For monotone risk, first check L. If feasible it is optimal. If U fails, no allowable cooling setting suffices. Otherwise bisection on the crossing offers a transparent alternative to SQP.
-For the frozen surrogate the mean alone cannot certify monotonicity of the risk. An increasing SD could dominate the mean slope. Without a risk certificate, scan for disjoint feasible intervals, bracket candidate boundaries and verify the smallest feasible solution, recognizing that finite scanning may miss narrow intervals. Re-evaluate the exact admissible command after quantization. No optimality claim about the real plant follows.
-+11.7  Proposed fast operational loop
-@fast|Measurement-to-proposal flow|Invalid data and infeasible decisions route to protective handling. Only the independent authority can authorize an output.
-{@} gives a proposal service a bounded role. All exits, including failed attempts, must record input quality and command disposition. A late reply cannot override a newer protective action.
-^Conceptual pseudocode
->01   Receive timestamped telemetry, actual command and equipment identity.
->02   Check quality, alignment, settling, health and approved model version.
->03   Construct total P and upstream inlet center using the agreed time support.
->04   Select a justified δ and test the full interval and actuator bounds.
->05   For each candidate S, contract and project the frozen response.
->06   Return conditional mean, SD, derivatives and risk to the search.
->07   Minimize S within permitted limits and the decision deadline.
->08   Recheck feasibility, freshness, actuator resolution and domain.
->09   Submit candidate or failure state to independent safety supervision.
->10   Apply only authorized action and verify the actual response.
->11   Log observations, prediction, status, model hash and decision.
->12   Await the next qualified decision while protection remains active.
-A future implementation must test stale packets, loss of a sensor, infeasible cooling demand, rate saturation and disagreement between commanded and applied S. This pseudocode supplies no operating frequency or production authority.
-#12  Proposed slow model update loop
-^12.1  Monitoring discrepancies
-A coefficient vector can remain perfectly reproducible while the plant changes. Dust accumulation can change passage resistance and effective area. Thermal interface aging can increase contact resistance. Replacing a server can change its power distribution. Sensor drift, changes in instrumentation and new operating regimes can produce similar residual patterns without a change of heat-transfer physics.
-At matched, qualified steady windows log the difference between the observed peak and the prediction at the applied command. For monitoring, reverse the Chapter 8 scoring sign so that positive values indicate hotter hardware than predicted.
-=e_t=T_{\max,t}^{\mathrm{obs}}-\hat T(P_t,T_{\mathrm{in},t}^{\mathrm{obs}},S_t^{\mathrm{applied}})
-For {=} the point prediction is evaluated at the aligned observed inlet. Compare to the forecast mean separately to assess the inlet model. Combining the two residuals would confuse a poor disturbance forecast with drift of the physical response. Preserve time alignment, raw quality flags, exposure durations, fan feedback and configuration changes.
-^Triage before parameter estimation
-Track mean error, spread, upper-tail frequency and autocorrelation by regime. A moving estimate mₜ = (1−β)mₜ₋₁ + βeₜ, 0 < β ≤ 1, can reveal persistent departures. Here m denotes a monitoring statistic, unrelated to the inlet center. Thresholds, persistence and the reference distribution would require prospective calibration accounting for correlated windows and false alarms. No review frequency is established.
-A transient following a step should be retained for dynamics analysis and excluded from steady identification. A single-sensor offset merits redundant measurement checks. A sustained rise at matched actual flow suggests a different investigation from rising temperatures accompanied by a flow shortfall at fixed S. Check metrology, airflow mapping, configuration, workload feedback and heat-transfer hypotheses in that order before releasing new coefficients. Safety supervision responds to urgent errors independently of this slower investigation.
-+12.2  Inverse inference and uncertainty
-The implemented update of H in Chapter 5 is bounded deterministic estimation with fixed assumptions. A future inverse problem could infer a distribution over physical parameters θ from multiple observations. The simplest model collects measurement errors and unexplained variation in ε.
-=y^{\mathrm{obs}}=f_{\mathrm{CFD}}(X;\theta)+\varepsilon
-A more informative model augments {=} with an observation operator M mapping the simulated fields to what the sensors see and a discrepancy function d(X). For observation i, define
-=r_i=y_i^{\mathrm{obs}}-M f_{\mathrm{CFD}}(X_i;\theta)-d(X_i)
-With a justified multivariate Gaussian measurement model and positive definite covariance Σ, stack residuals across sensors and windows. A possible likelihood and posterior are
-=L(\theta)\propto\frac{1}{\sqrt{\det(\Sigma)}}\exp(-r^T\Sigma^{-1}r/2)
-=p_{\mathcal D}(\theta)=\frac{L(\theta)p(\theta)}{\int L(v)p(v)\,dv}
-Here p with subscript D denotes the posterior density of θ conditional on dataset D. The prior in {=} expresses engineering restrictions before the new data. The likelihood expresses agreement under the assumed observation model. The denominator normalizes the posterior. Independent observations permit multiplying individual likelihoods. Shared instruments and repeated windows suggest correlated errors instead. Unknown discrepancy terms or covariance parameters would have to be estimated, integrated out or restricted separately [14].
-^What would make a new fit informative?
-A posterior can be broad or ridge-shaped even when predictions fit. H and contact resistance already show almost opposite development sensitivities. An overly flexible discrepancy model could absorb either. Independent passage flow, pressure taps, base temperatures, sensor calibration and operating points spanning different heat and flow regimes would help separate mechanisms. Check posterior predictions on reserved cases and report sensitivity to priors. No Bayesian fit has been performed.
-This is backward uncertainty quantification because it asks which causes are consistent with measurements. Forward propagation asks how uncertain inputs map to response. The one-dimensional inlet projection in Chapter 10 cannot represent a posterior over H without extending the response model.
-+12.3  A replacement must earn its release
-@slow|Proposed review and replacement loop|A change request must pass through physical verification, data generation, surrogate review and independent testing.
-The original coefficients approximate f(X, θ₀). Changing H changes the mapping even if input dimensions remain identical. A versioned parameter file alone cannot transform those coefficients into an approximation of f(X, θ₁). In {@} the slow process may end with a corrected sensor, a restricted domain or no model change at all.
-^Proposed release procedure
->1   Quarantine suspect records. Define the affected hardware and reserve new cases.
->2   Identify changed physics, recheck sensitivity and justify estimable parameters.
->3   Repeat numerical verification and physical validation for the candidate.
->4   Reuse input coordinates where suitable. Regenerate affected CFD labels.
->5   Add targeted designs under a revised plan. Keep old response versions separate.
->6   Refit and check regression stability, derivative signs and independent errors.
->7   Review risk behavior, release hashes and rollback conditions under supervision.
->8   Shadow-test, authorize a version switch and monitor the outcome.
-Unchanged physics may permit augmentation of existing labels. Changed physics usually requires new labels, including an independent test set. Reusing an old coordinate is different from reusing its response. If observed failure cases inform the revision, a fresh validation design is required.
-A candidate has no command authority. Keep any future active version immutable until replacement passes all gates. A rollback is acceptable only if the previous release remains valid for current hardware. Otherwise suspend optimization and use an approved fallback.
-#13  Independent safety authority
-A mean-plus-SD constraint can be satisfied by a faulty sensor, a biased model or a stale command. Independent protection must retain access to actual CPU temperatures, device alarms and actuator feedback even when inference is unavailable. The following architecture is a proposal requiring engineering design and qualification.
-@safety|Proposed safety override and escalation|Orange paths indicate rejection, fallback or escalation. Protection continues when the optimizer is suspended.
-^13.1  Decisions and precedence
-In {@}, validate sensor freshness, plausible values and agreement, fan tracking, communications and watchdog health first. Check present temperatures, rates of change, hardware alarms and persistent prediction discrepancy. Reject missing, stale or out-of-domain recommendations, solver failure and thermal infeasibility. No recommendation may lower cooling against an active protective action.
-If an independent hazard check fails, latch the fault, notify an operator, suspend optimization and request a predefined safe response through a verified command path. Depending on the equipment this could increase cooling. Confirm actual response. If cooling remains inadequate or control communication is lost, escalate through existing independent hardware protections and site procedures. Even maximum cooling may be insufficient at high inlet temperature or after fan failure.
-The optimizer’s engineering target, independent trip settings and hardware protection logic have different functions. They must be specified externally with recovery rules, hysteresis and authority for manual intervention. Neither the 94 °C screen nor a small observed test shortfall sets them. A redundant monitor sharing the same faulty sensor may fail in the same way. Independence and common-cause failures require testing. No certified protection follows from this diagram.
-#14  Integrated operation
-^14.1  Proposed sequence
-@sequence|One proposed information exchange|Time runs downward. The final message occurs only after the separate slow review, with no fixed cadence implied.
-Consider a future server group that has settled after a change of load. Independent telemetry reaches safety supervision immediately. Power and inlet readings pass to a quality-checked snapshot. For the arithmetic of Chapter 11 only, suppose the toy inputs are 1,000 W and 35 ± 1 °C. Its 0.50 command violates the constructed risk limit. A proposal near 0.578 would reach the boundary of the toy law. It provides no recommendation for HEATWISE hardware.
-In {@}, the authority checks current temperatures, approved bounds, actual fan state and the validity of the request. If the device accepts only discrete levels, determine the admissible levels and repeat the original risk evaluation. If the actuator fails to track, the proposed equilibrium loses relevance. The safety mechanism takes precedence, records the failure and escalates without waiting for another search.
-Only settled, matched observations inform the slower residual monitor. Repeated departures can initiate Chapter 12 without replacing the active predictor during a decision. A future controller must associate every request and acknowledgement with a version and a deadline to prevent applying a result computed for an earlier sensor snapshot.
-+14.2  Deployment boundary
-%status|Evidence and outstanding infrastructure|Mathematical specifications are design inputs for future implementation.
-As {%} shows, the frozen PI-PCE is the portable computational link between the offline physics study and a possible online service. It encodes the effects of Q(S), prescribed-power heating and calibrated exchange at a particular solver configuration. It does not expose a dynamically updated heat-transfer parameter or a real-time communication channel.
-^Data plane
-Deployment would require calibrated CPU and inlet telemetry, redundant thermal supervision, synchronized clocks, physical identification of each socket, measured external setpoint and feedback, fan health, and a way to distinguish commanded demand from delivered power. Store raw records and qualified snapshots with units, mapping version and missingness. Keep training, approval and monitoring records distinct.
-^Decision and assurance plane
-A bounded-latency service would load the approved artifact by digest, verify input schema and reject unsupported commands. A separate authority must arbitrate between supervisory proposals, manual actions, the existing pressure controller and hardware interlocks. Command ownership, authentication, rate limiting, acknowledgement and audit logging require explicit tests. Shadow operation should first compare recommendations with actual measurements without actuating equipment.
-^Evidence for commissioning
-Tests should include step changes, sensor dropouts, sign or unit errors, actuator failure, high inlet disturbances, thermal infeasibility, model rollback and loss of the prediction service. Repeated independent test regimes are essential before choosing numerical margins. There is no live performance, availability or energy-consumption evidence for this proposed architecture.
-#15  Discussion
-^15.1  Which claim survives each test?
-The strongest result concerns a deterministic numerical function. Combining an approximately affine prescribed-power response with smooth flow dependence yields a surface that a cubic captures well. The full response requires only 20 terms and the ordinary fit lies inside the sampled physical constraints. The strongest physical caution comes from a different comparison. The rack can depart substantially from the two-socket abstraction even when the polynomial is very accurate.
-Compare three distinct scales. The independent synthetic RMSE is 0.078 K. The two checked calibrated peak shifts on refinement are 0.061 and 0.199 K. The clear-window experimental RMSE is 1.18 K and the suspected hot window misses by 10.69 K. The quantities measure different processes on different samples. They cannot be combined as independent standard deviations. Nor can increasing the polynomial order repair an omitted three-dimensional flow path.
-^15.2  Identifiability and the conditioning imposed by control
-One common H is estimable in the restricted model because increasing exchange cools both positions. Once other terms vary, an apparent thermal resistance can describe many combinations of contact, airflow and fin area. Coarse-grid and turbulence errors can also affect the fitted scale. Agreement after calibration is conditional on equal heat and airflow partitions, ideal thermal contact, a simplified wake and a particular mapping. Resolving individual fan and board losses could improve outlet predictions, but the available measurements do not identify their spatial distribution.
-A screen that removes hot plateaus also removes much of the upper demand band. Extrapolating the calibration there tests a real weakness. The greatest residual cannot separate sensor saturation, modeled resistance, unequal power sharing and electrothermal feedback. An experiment at constant measured watts with independent fan perturbations, actual flow measurement and full clock telemetry would be more discriminating than additional correlated plateaus.
-The access incident and reuse of the physical holdout constrain the strength of the validation claim. The 50 independent synthetic points offer stronger evidence for a different question. They share the numerical assumptions of training and cannot increase the number of independent experimental cases.
-+15.3  Physical constraints and sample efficiency
-The quadratic provides a useful counterexample to assuming that physics information always improves accuracy. The unconstrained surface reverses cooling near a corner. Enforcing the expected sign removes that reversal at the cost of greater squared prediction error. A restricted shape class can force a polynomial to distribute curvature poorly elsewhere. At degree three the extra flexibility resolves the conflict in the sampled domain. The common cubic performance follows mathematically from feasibility of the ordinary optimum.
-The first stage passed because prediction, stability and sign checks passed together. Stopping saved simulations relative to a maximum plan, not relative to an uncontrolled counterfactual in which physics information was absent. Only one cumulative training budget was executed. Repeated smaller fits help expose underfitting but cannot establish a learning law at larger budgets. Finite derivative grids are useful rejection tests. They cannot rule out a narrow reversal between nodes.
-^15.4  Credibility for an educational controller
-A classroom exercise can use the frozen response to compare policies and examine infeasibility, measurement uncertainty and conservatism. A useful exercise would explicitly contrast the narrow inlet-only SD with a separate physical discrepancy allowance. The difference between the observed 0.006 K maximum underprediction in Case 4 and the 8.61 K miss in a development extrapolation fold illustrates why margins based on one case are fragile. Neither value sets a defensible universal threshold.
-Online optimization would preferentially seek points close to a constraint. Average error across a Latin design therefore samples a different loss from underprediction near the optimized boundary. Once engineering limits are known, evaluation should reserve high-load and near-boundary experiments and examine asymmetric error, tracking and recovery. No such demonstration boundary was approved in the present study.
-A quasi-steady service could suggest less cooling immediately before a sudden load jump. Without a transient model and independent sensors its own equilibrium prediction cannot assess that hazard. The central open question is how to obtain independent, timely evidence for model validity and protection when conditions change.
-#16  Conclusions and future work
-^16.1  Findings
-The project established a reproducible path from measured power, inlet temperature and external fan fraction to a calibrated thermal calculation and a small polynomial response. The inactive-fin model exposed the cost of omitting surface area. A passive drag model paired with conservative thermal exchange reduced the nominal 1,045 W example from 299.63 to 70.15 °C. Calibrating one common conductance brought that prediction to 83.59 °C against a development peak of 84.86 °C. Those numbers describe a model-design observation, not an independent trial.
-The 50-row stage supported both frozen cubic surrogates. Independent simulation error was small relative to disagreement with the physical case. Retain the predeclared PI-PCE as primary and standard PCE as its matched control. The constraints visibly affected the quadratic while adding no demonstrated accuracy or sample-efficiency advantage to the cubic. No claim of global cubic monotonicity follows.
-The conditional projection shows how a global polynomial could support rapid decisions with a changing inlet distribution. This mathematical link is precise for the polynomial. Its usefulness depends on observation quality, the selected law and a margin for omitted errors.
-^16.2  Priorities
-First, verify the passage dimensions, socket ordering, fan interpretation, pressure units, local flow and instrumentation. Obtain independent hot and cool cases, including load steps and repeats at matched watts. Measure distributed heat and collect direct throttling evidence. Repeat mesh, scheme and turbulence comparisons after physical changes.
-Second, develop transient and uncertainty models with justified sensor and disturbance distributions. An optional offline global sensitivity analysis could use the polynomial representation. It has not been implemented and is unnecessary for the conditional moment derivation.
-Third, commission monitored inference, model review and independent protection under human supervision. Validate failure handling, tracking and rollback before any closed-loop evaluation. Measure actual electrical energy and delivered work in a controlled trial before making any efficiency claim.
-The current deliverable is a verified computational workflow with limited physical validation and a proposed operating architecture. It establishes no realized energy saving, operational optimization outcome or safety certification.
-#References
+^Fast decisions
+Appendix C explains how to replay the offline release. A future supervisor would verify sensor health, hardware identity and domain coverage before evaluating candidate fan settings. Every proposal needs an independent check against actuator limits, settling time and current protection status. Failed checks should block the proposal and defer to existing protection.
+^Slow review
+Log predictions, residuals, interventions and operating conditions by model version. Investigate persistent drift against sensor bias, airflow changes and hardware revisions. A replacement needs new verification, calibration and independent validation. No online update, scheduler or actuator service is part of this release.
++Uncertainty at a decision point
+The global uniform distribution is useful for comparing sensitivity across the design box. For independent inputs, the first-order Sobol contribution of input i uses terms involving only i. The total effect also includes its interactions. Here V is the reference variance and the support of α lists its nonzero orders.
+=S_i^{(1)}=\frac{\sum_{\text{supp}(\alpha)=\{i\}}c_\alpha^2}{V},\qquad S_i^{\text{tot}}=\frac{\sum_{\alpha_i>0}c_\alpha^2}{V}
+^Use a local law for an operating decision
+At given external power and inlet estimates, specify distributions for their errors and any actuator uncertainty. Preserve measured dependence. Check that the entire proposed support fits the model domain. Evaluate the frozen cubic under that local law to obtain a conditional mean μ and standard deviation σ.
+For an independent uniform local box, four Gauss–Legendre nodes per variable integrate a cubic and its square exactly up to roundoff [12]. This is a proposed moment calculation. The coefficients were fitted by regression.
+^A candidate thermal constraint
+=\min_{S\in U} S\qquad\text{ subject to }\quad \mu(S)+\beta\sigma(S)+m\le T_{\text{safe}}
+The admissible set U contains supported fan commands. The dimensionless multiplier β expresses a risk choice. The margin m in K must also cover unresolved model and measurement error. A mean-plus-spread rule alone gives no specified probability guarantee. Engineers must supply the temperature limit and justify the margin before use.
+Test feasible settings across the permitted interval. A declining nominal temperature does not guarantee a declining risk measure. A bounded search or sequential quadratic programming [13] must recheck feasibility. If no setting passes, report infeasibility and defer to independent protection. Minimizing S is a cooling proxy. Power savings require a measured fan-energy model.
+#11  Decision and next steps
+>Keep the frozen cubic for offline prediction within the stated box. Prioritize additional physical evidence over a higher polynomial degree.
+The sequential study reached its training targets at the first budget. An independent set confirmed the approximation against M1. The experimental comparison left a much larger discrepancy. Adding training runs from the same CFD model would teach the polynomial more about M1, without resolving the mismatch between one section and a rack of servers.
+%status|Readiness by component|The second column records available evidence. The third identifies work needed before a live trial.
+^Recommended order of work
+1. Confirm server identity, passage dimensions, socket orientation, thermal contact and pressure-tap scope. Measure passage flow and qualify the on-die observation model.
+2. Collect additional independent cases across fan bands and high loads, including direct throttling flags. Preserve entire cases for validation. Verify mesh and scheme sensitivity again if the physical model changes.
+3. Establish settling times, operating distributions, safety thresholds and an approved independent fallback. Test candidate decisions in replay and supervised trials before considering a command interface.
+The project provides no operational safety certification. A new release must disclose which evaluations influenced it and reserve independent evidence for its own decision.
+#Sources and evidence
+The experimental archive and companion study establish measurement context [1, 2]. The numerical and statistical references provide background. Project-specific findings come from the versioned files listed in Appendix C.
 &
-#Appendix A   Experimental observation ledger
+#Appendix A   Experimental windows
 %windows|Accepted windows in the 2024 air benchmark|IDs are suffixes of ss_00xx. Time is month-day and local clock. n counts inclusive five-minute records. Clear means screen negative.
 {%} preserves one nonoverlapping aggregation per accepted operating period. Window 14 is the suspected diagnostic in Case 4. Windows 15–17 supply the clear validation subset. Development calibration uses 02, 03, 04, 06, 07, 08, 11, 12, 13 and 19. The other development spans informed diagnostics and the design bounds. Durations equal 5(n−1) minutes. An end time earlier than the start clock denotes the next calendar date.
-^Provenance
-The air data dictionary identifies the total CPU, tunnel inlet, external fraction and individual sensor channels. The steady selector retained the historical fan channel for segmentation. Replacing that input during selection would define a different database. The experimental table shows rounded means for reading. Replay uses full archived precision.
+^Aggregation and screening
+Read CPU power as total socket watts and S as a fraction. The peak is the maximum of the 18 time averages. “Clear” means no apparent throttling under the empirical screen. IDs, local times, case labels and full-precision values remain in data/derived/workload. The selector retains F for segmentation only. Do not infer measured S from F.
 #Appendix B   Frozen polynomial
 %basis|Common cubic coefficient vector|Release M1-A-cubic-v1 in total-degree order. Values printed to 12 significant figures. Stored artifacts retain full floating-point precision.
-Use the affine map of Section 6.1 and the normalized product in Section 7.1. In {%}, each row multiplies the listed univariate orders in column order. For example the (0,0,1) term multiplies √3 times the canonical fan coordinate. Sum the products, adding the constant only once. The result is a peak temperature in °C. The fitted reference mean is the constant coefficient. The Euclidean norm of the remaining entries is the reference SD.
-#Appendix C   Reproduction and version control
-^Evidence releases
-The numerical configuration is M1-validation-v1. The synthetic design is M1-v1-sequential, training stage A, IDs tr001–tr050. The independent IDs are te001–te050. M1-A-cubic-v1 binds the ordered training rows, coefficient vectors, Legendre indices, input bounds, case configuration, constraint settings, CV splits and approval criteria. The SHA-256 digest of its manifest is given below in two consecutive halves.
->4d0693f6fa2f19d38190f6b694ef876e
->db84bf8b85d4540d90d4dceb189a9038
-^Reproduction sequence
-Validate identifiers and file digests first. Preserve the case split and input transformations exactly. To audit the physical chain, integrate both source densities on the selected mesh, compare outlet energy and face fluxes and verify each fin transfer pair. For regression, reproduce the saved fold order and eligibility before comparing coefficients. Hold both releases fixed for prediction. Reuse the mapped-flow physical records and keep the measured-flow diagnostics separate.
-For this report, scripts read released files, extract numerical tables, draw schematics and check the illustrative cubic using the four-node rule. No production calculation, calibration, refit or control service is invoked. Table entries should be compared at full precision before rounding. The accompanying inventory includes digests for context files as well as direct numerical sources.
-^Open documentation issues
-The historical commissioning defaults remain M0 in some configuration entry points. The active study contract takes precedence over those defaults. The calibration candidate originally carried provisional status. The subsequent physical snapshot fixes its rounded value. A training-only recommendation favoring ordinary PCE precedes the final release decision. Early analyses used raw F and earlier data descriptions refer to a planned hybrid benchmark. Only measured S and the air dataset enter the final chain.
-Before external circulation confirm author and institutional information, bibliographic metadata for the dataset, equipment identity, pressure units, actual actuator authority and geometric assumptions. New engineering evidence is required for protection thresholds and quantitative margins.
-
-+Input and validation rules for a new study
-^Measurements and control
-Use the input order in configs/twin.json. Supply total power P across 18 CPUs in W, inlet temperature in °C and directly measured fan setpoint S as a fraction. Total server electrical consumption also covers other loads. Retain the original fan signal F for steady-window selection and historical analyses. Never reconstruct S from F.
-Use load_development and airflow_m3_h from thermal_twin.setpoint with the stage 05 mapping. M1 divides tunnel flow in m³/h equally among nine servers and CPU power equally among 18 CPUs. The cubic predictors accept S directly. Stage 03 archives the early raw-fan regressions. Their commands and settings have been retired. The shared Legendre basis remains in use.
-Only S is a routine decision. Minimize S within the supported domain subject to an engineering-supplied thermal limit and margin. The 94 °C screen flags possible throttling. Workload commands are unknown. Treat workload fits as diagnostics and exclude scheduling, power recovery and throttling feedback from control predictions.
-^Independence of the evidence
-Preserve the case and time identifiers for all 19 windows. Develop on the 15 observations from cases 1, 2, 3 and 5. Fit learned preprocessing and mappings inside development folds. Reserve case 4 and its raw history. Its four windows constitute one independent experiment.
-Freeze CFD before evaluation. Separate measured-flow diagnostics from end-to-end predictions. Pressure is secondary. A representative pair of CPU solids only approximates the rack maximum across 18 sensors. Compare both surrogates on identical training splits and freeze selection before independent synthetic evaluation. Report CFD approximation errors separately from experimental discrepancies. Both holdouts have been evaluated for v1. Disclose reuse in any subsequent iteration.
-^Replay both cubics from the 50 accepted simulations
-Activate the Linux environment at the repository root. Start in a fresh shell with a unique study name. The copy includes the domain, flow perturbation checks and cost record. It excludes independent test targets. Compare the resulting manifest digest with the one in Appendix C.
+Each row supplies a coefficient and the three Legendre orders for power, inlet and fan fraction. Apply the bounds and normalized products in Chapter 8. The constant term enters once. The sample below loads the primary model from the repository root and returns approximately 72.83 °C.
+$from thermal_twin.surrogate_freeze import load_frozen
+$prediction = load_frozen().predict([[1000, 35, 0.65]])
+$comparison = load_frozen("comparison").predict([[1000, 35, 0.65]])
+The predictors reject requests outside their reference box. Use the serialized values for calculations. Printed coefficients and bounds are rounded.
+#Appendix C   Reproducing the release
+^Repository map
+%paths|Where to find the evidence|Read numbered folders in order. Relative aliases preserve paths embedded in older records.
+^Linux setup and integrity check
+Work from the repository root in Ubuntu or WSL2. Use a Linux filesystem for symbolic links. Prediction and regression replay require no CFD installation.
+$python3.12 -m venv .venv-linux
+$source .venv-linux/bin/activate
+$python -m pip install -r requirements-linux-lock.txt -e '.[dev]'
+$python scripts/workspace.py prepare
 $python scripts/workspace.py verify
+^Replay from the 50 accepted training rows
+The workspace utility copies the training release and its supporting records without independent test targets. Use a new directory name for each study. Check the resulting manifest digest against the two consecutive halves below.
 $python scripts/workspace.py study replay --start training
 $cd runs/studies/replay
 $export PYTHONPATH=.:src
@@ -531,6 +249,9 @@ $python -m thermal_twin.pi_study A
 $python -m thermal_twin.sequential_review
 $python -m thermal_twin.surrogate_freeze
 $sha256sum models/M1-A-cubic-v1/manifest.json
+>4d0693f6fa2f19d38190f6b694ef876e
+>db84bf8b85d4540d90d4dceb189a9038
+The frozen v1 release binds training IDs tr001–tr050 to the CFD snapshot, basis, coefficients, splits and criteria. Preserve its checksums. Test IDs te001–te050 are reserved for evaluation.
 +Reproduction from raw measurements
 ^Isolate the study
 From the repository root in a fresh Linux shell, activate the environment and run the commands below. The study contains separate copies of the code, configuration and inputs. Git ignores runs/studies, so archive reviewed studies explicitly.
@@ -543,7 +264,7 @@ $python -m thermal_twin.airflow
 $python -m thermal_twin.relationships
 $python -m thermal_twin.setpoint
 $python -m thermal_twin.workload
-The first two modules check the 19 windows. Airflow and relationships preserve earlier F studies. The measured-S branch supplies the current model.
+The first two commands check the 19 windows. Airflow and relationships preserve earlier F studies. The measured-S branch supplies the current model.
 ^Generate development cases
 Install Gmsh and OpenCFD v2512. Adjust the installation path as needed. The following commands build meshes and launch simulations. The calibrated M1 profile reuses the selected exchange coefficient. To vary it, copy the profile, edit physical.fin.H_W_m3K and choose another dataset name. Use one or two local workers.
 $source /usr/lib/openfoam/openfoam2512/etc/bashrc
@@ -552,6 +273,7 @@ $python -m thermal_twin.cfd_batch --config configs/cfd/pipeline.json --dataset M
 $python -m thermal_twin.cfd_batch --config configs/cfd/M1_calibrated.json --dataset M1-reference
 $python scripts/workspace.py runs
 ^Review points in the numbered results
+Use configs/twin.json for input order. Use thermal_twin.setpoint.load_development and airflow_m3_h for development and flow conversion. Keep Case 4 separate and refit mappings inside development folds. Only S is a control. See Chapters 2–3 for input and screening rules and Chapter 10 for safety assumptions.
 07–10. The mesh, m0, m1 and cfd modules generate cases without static templates. Inspect cfd_review, verification, verification_report and verification_plots for numerical acceptance and cost. Browse local attempts under runs/by_model.
 11–15. Follow m1_study, power_split, split_study and physical_study individually before using --combined. Review their reports, calibration_runs, calibration_verify and calibration_report. Run validation_v1 freeze before validation_v1 primary, validation_flow and validation_report.
 16–17. Review sampling_v1 freeze and sampling_report design, then sampling_v1 pilot and sampling_report pilot. After approval, use production A, production_release A and production_report A. Preserve accepted records and failure logs.

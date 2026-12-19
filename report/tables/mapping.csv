@@ -1,5 +1,5 @@
-Law,Fit RMSE,Held case RMSE,MAE,R²,Bias
+Law,Fit RMSE,CV RMSE,MAE,R²,Bias
 linear,2.627,3.348,2.720,0.99745,-0.613
 quadratic,2.564,7.828,6.385,0.98608,-0.158
 power,2.560,2.804,2.148,0.99821,0.030
-cube_root,6.346,15.859,14.148,0.94287,-5.569
+cube root,6.346,15.859,14.148,0.94287,-5.569

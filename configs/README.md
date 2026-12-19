@@ -1,6 +1,6 @@
 # Choosing a configuration
 
-Use [twin.json](twin.json) for the contract and [data_config.py](data_config.py) for columns and paths. [preprocessing_config.py](preprocessing_config.py) defines steady-window selection. Preserve the reference files and edit a [study copy](../report/thermal_digital_twin_report.pdf#page=70).
+Use [twin.json](twin.json) for the contract and [data_config.py](data_config.py) for columns and paths. [preprocessing_config.py](preprocessing_config.py) defines steady-window selection. Preserve the reference files and edit a [study copy](../report/thermal_digital_twin_report.pdf#page=30).
 
 ## CFD
 

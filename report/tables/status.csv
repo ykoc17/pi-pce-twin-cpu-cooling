@@ -2,7 +2,7 @@ Component,Evidence available,Remaining requirement
 Experiment,Historical five-minute records,Qualified real-time instrumentation
 Plant model,Steady M1 and one reserved case,Wider experiments and transient validation
 Surrogate,Frozen cubic and independent test,Versioned inference service
-Operational UQ,Mathematical example,Validated local uncertainty law
-Optimization,Scalar derivation only,Actuator model and closed-loop trials
+Operational UQ,Reference moments only,Validated local uncertainty law
+Optimization,Proposed scalar constraint,Actuator model and closed-loop trials
 Model update,Offline deterministic calibration,Governed monitoring and release workflow
 Safety,Conceptual authority and reactions,"Independent hardware, limits and failure testing"

@@ -1,36 +1,36 @@
-# Thermal digital twin research report
+# HEATWISE internal report
 
-The editable deliverable is [thermal_digital_twin_report.docx](thermal_digital_twin_report.docx). The [PDF preview](thermal_digital_twin_report.pdf) preserves the reviewed pagination produced by LibreOffice 24.2.7.2. The report is standalone. Regeneration requires the repository and its archived evidence.
+Open the [editable Word document](thermal_digital_twin_report.docx) or [PDF](thermal_digital_twin_report.pdf). The 31-page report covers frozen M1-A-cubic-v1. The model accepts prescribed CPU power, inlet air temperature and measured fan fraction.
+
+| Question | Read |
+| --- | --- |
+| What does the release support? | [Decision summary](thermal_digital_twin_report.pdf#page=3) and [next steps](thermal_digital_twin_report.pdf#page=26) |
+| How were measurements and CFD handled? | [Experiments and inputs](thermal_digital_twin_report.pdf#page=4), [model and mesh](thermal_digital_twin_report.pdf#page=8), [calibration](thermal_digital_twin_report.pdf#page=14) |
+| Why 50 training solves and a cubic? | [Design](thermal_digital_twin_report.pdf#page=16) and [selection](thermal_digital_twin_report.pdf#page=20) |
+| What are the errors against CFD and sensors? | [Independent validation, moments and Case 4](thermal_digital_twin_report.pdf#page=21) |
+| What remains conceptual? | [Proposed control and uncertainty](thermal_digital_twin_report.pdf#page=24) |
+| Where are the exact inputs and release checks? | [Window ledger](thermal_digital_twin_report.pdf#page=28), [coefficients](thermal_digital_twin_report.pdf#page=29) and [reproduction](thermal_digital_twin_report.pdf#page=30) |
+
+The reported sensor comparison reuses one case. Earlier full-release access is documented in Chapter 6. The model cannot certify safe operation or predict power recovery after throttling. The original paper is in [docs](../docs/paper.pdf). The dataset citation follows the supplied release metadata.
 
 ## Rebuild on Linux
 
-Run from the repository root under Python 3.12. Use a separate reporting environment. The preview needs LibreOffice Writer and Math, Liberation Serif, Liberation Sans and DejaVu fonts. The requirements record versions seen in the reporting environment. If using the existing Linux project environment with its plotting and PDF packages, only python-docx, lxml, latex2mathml and mathml2omml are additional dependencies.
+Run from the root of a prepared Linux checkout. Use Python 3.12, LibreOffice Writer and Math, Liberation Serif, Sans and Mono, and DejaVu fonts. The reviewed PDF was exported with LibreOffice 24.2.7.2. Microsoft Word pagination can differ with font availability and version.
 
 ```bash
-python3 -m venv /tmp/heatwise-report
+python3 scripts/workspace.py prepare
+python3.12 -m venv /tmp/heatwise-report
 source /tmp/heatwise-report/bin/activate
 python -m pip install -r report/requirements.txt
-export MPLBACKEND=Agg
-python report/scripts/illustrate.py
 python report/scripts/build.py
 libreoffice --headless --convert-to pdf --outdir report report/thermal_digital_twin_report.docx
 python report/scripts/check.py
 ```
 
-The first two scripts replace report outputs. Keep manual edits in the source files or save a separate Word copy. The renderer must have its Math component installed or equations may be omitted. Word pagination depends on installed fonts and version. In Microsoft Word select the document with Ctrl+A and refresh fields with F9 after edits. Update the entire contents and both caption lists when prompted. Captions use SEQ fields. The lists have cached short entries and page numbers for the delivered edition. Updating in Word can expand captions and reflow pages. Equation labels and prose references are set by the build. Rebuild for structural edits. No macros or externally linked figures are required.
+The [builder](scripts/build.py) reads existing evidence, regenerates the embedded tables and writes the DOCX and [manifest](report_manifest.json). The [checks](scripts/check.py) verify release file digests, native Office Math structures, caption and contents locations, page bounds and formula numbering. They generate contact sheets in a temporary directory and record both document hashes. No simulation or model fitting occurs. Rebuild after changing source files or the cumulative presentation to refresh the inventory.
 
-## Source and evidence
+## Editing
 
-- [Manuscript](source/manuscript.txt) is UTF-8. Each line is a paragraph. A leading # denotes a chapter, + a new page with a section heading, ! a front page and ^ an internal heading. A leading $ formats a shell command. A leading = introduces equation source converted to editable Office Math. @ and % introduce figures and tables using a key, short index title and caption separated by pipes. Braced @, % and = in text refer to the most recent item of the respective type. A leading > is a highlighted line. The tilde selects a field index and & inserts the bibliography.
-- [Editorial tables](source/tables.txt) use tilde-separated rows and pipe-separated cells. [References](references/sources.txt) are ordered by citation number. Figures drawn for this report are in figures/. Other plots come directly from archived results and all are embedded in Word. The cover repeats the conceptual fin drawing and is excluded from figure numbering.
-- [Builder](scripts/build.py) converts release tables and draws on the frozen identifiers, conditional performance tables, calibration and numerical reports. [Manifest](report_manifest.json) records the source inventory, contextual files and release digests. The inventory includes supporting evidence beyond the directly embedded items. No production model module is run.
-- [Illustrations](scripts/illustrate.py) evaluates only the explicitly invented example and verifies its four fixed steps by projection. [Illustrative arithmetic](tables/illustration.csv) records the values. It cannot issue commands, fit a model or execute a production optimizer.
-- [Checks](scripts/check.py) reopens the package, checks document counts and digests, indexes, equation numbering, obvious formula conversion errors, text bounds and empty pages. It prints a temporary directory of page contact sheets and records preview checksums on success. Inspect layout again after any changes. This is a content and pagination check, not a byte-identical build guarantee.
+Edit the [manuscript](source/manuscript.txt), [editorial tables](source/tables.txt) and [references](references/sources.txt). A rebuild replaces the generated documents. Save direct Word edits separately. After structural edits, refresh Word fields and check the contents, pagination and links in the repository guides.
 
-## Scope of review
-
-The primary result is emulation of a calibrated steady calculation. The physical comparison uses the same four windows in Case 4 and records the earlier full-release test access. Chapter 5 distinguishes the regular mapped-flow run from the separate measured-flow adapter. Chapters 9–14 are proposals. The toy 80 °C limit, 1 K inlet half-width and multiplier 2 are arithmetic choices only. No global sensitivity study or operational control system was added.
-
-Confirm the cover placeholders and dataset citation before submission. The local release README names Zenodo record 23237930. The original paper supplied in the repository confirms the article DOI. The Zenodo landing record could not be independently retrieved for author and version metadata. Unresolved physical points include the pressure units and tap locations, board identity and extrusion width, sensor-to-socket alignment and actual control authority over the external fan. Specifying an engineering limit, margins, settling intervals or protection thresholds requires additional evidence.
-
-This edition was visually reviewed in the PDF rendering. Microsoft Word itself was unavailable on the Linux host. The presentation was deliberately left unchanged under the explicit reporting instructions.
+Each source line is a paragraph. A leading `#` starts a chapter, `+` starts a section page, `!` starts front matter and `^` adds a subheading. Use `=` for an editable display equation, `$` for code, `>` for a decision, `@ or %` for figures or tables, `~#` for contents and `&` for references. Figures and tables use a key, short title and caption separated by pipes. Only cited assets appear in this edition. The older illustrative calculations and diagrams remain available separately and are unnecessary for rebuilding the document.

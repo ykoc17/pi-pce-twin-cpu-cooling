@@ -28,7 +28,7 @@ comparison_C = load_frozen("comparison").predict(inputs)
 
 | Location | Purpose |
 | --- | --- |
-| [Workflow in Appendix C](report/thermal_digital_twin_report.pdf#page=69) | Reproduce the release or vary parameters in a separate study |
+| [Workflow in Appendix C](report/thermal_digital_twin_report.pdf#page=30) | Reproduce the release or vary parameters in a separate study |
 | [data](data/README.md) | Original measurements, steady windows, study partitions and synthetic releases |
 | [configs](configs/README.md) | Input definitions, CFD settings, study controls and frozen records |
 | [geometry](geometry/) | CAD, STEP exports and geometry notes. The optional [FreeCAD macro](geometry/source/Build_HEATWISE_2D.FCMacro) retains the construction recipe. Meshing reads mesh.json and checks the geometry exports. |
@@ -40,4 +40,4 @@ comparison_C = load_frozen("comparison").predict(inputs)
 | [tests](tests/) | Automated checks. Run `python -m pytest -q tests/test_workspace.py tests/test_surrogate_freeze.py` for layout and release integrity. |
 | [Presentation](presentation/pdf/heatwise-thermal-twin-shortened.pdf) | Cumulative project slides |
 
-See Appendix C of the [editable report](report/thermal_digital_twin_report.docx) for input mapping, validation and control assumptions.
+See Chapters 2–3, 6 and 10 of the [editable report](report/thermal_digital_twin_report.docx) for input mapping, validation and control assumptions.
