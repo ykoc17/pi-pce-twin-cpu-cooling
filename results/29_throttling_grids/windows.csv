@@ -1,0 +1,20 @@
+observation_id,case_id,nominal_proxy_fraction,classification
+ss_0001,1,1.0,strong
+ss_0002,1,0.5,no apparent
+ss_0003,1,0.25,no apparent
+ss_0004,1,0.0,no apparent
+ss_0005,2,1.0,strong
+ss_0006,2,0.5,no apparent
+ss_0007,2,0.25,no apparent
+ss_0008,2,0.0,no apparent
+ss_0009,3,1.0,strong
+ss_0010,3,0.75,suspected
+ss_0011,3,0.5,no apparent
+ss_0012,3,0.25,no apparent
+ss_0013,3,0.0,no apparent
+ss_0014,4,1.0,suspected
+ss_0015,4,0.5,no apparent
+ss_0016,4,0.25,no apparent
+ss_0017,4,0.0,no apparent
+ss_0018,5,1.0,suspected
+ss_0019,5,0.25,no apparent

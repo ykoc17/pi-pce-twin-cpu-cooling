@@ -1,0 +1,5 @@
+partition,n,inside,projected_only,outside
+development,15,15,0,0
+holdout,4,2,1,2
+test,50,11,2,39
+train,50,5,3,45

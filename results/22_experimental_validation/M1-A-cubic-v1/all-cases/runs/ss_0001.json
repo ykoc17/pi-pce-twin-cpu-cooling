@@ -1,0 +1,148 @@
+{
+  "run_id": "3d5363deeb8d4e409b61817c4a8f9a7e",
+  "config_hash": "e8d0ec40569f5b48716ed3a9039fb1f69aa22f88ee43c2f65dd4ca7cc6c00969",
+  "partition": "development",
+  "job": {
+    "inputs": {
+      "P_W": 1548.18181818,
+      "T_inlet_C": 25.0818181818,
+      "S_fraction": 0.435090909091,
+      "Q_m3_h": 170.3126732006579
+    },
+    "variant": "M1",
+    "configuration": {
+      "level": "coarse",
+      "iterations": 1200,
+      "write_interval": 200,
+      "air": {
+        "rho": 1.145,
+        "Cp": 1006,
+        "mu": 1.89e-05,
+        "Pr": 0.71
+      },
+      "CPU": {
+        "rho": 2330,
+        "Cp": 1006,
+        "kappa": 130
+      },
+      "SinkBase": {
+        "rho": 2719,
+        "Cp": 1006,
+        "kappa": 202.4
+      },
+      "fin": {
+        "D_m2_inv": 1000000,
+        "F_m_inv": 5,
+        "H_W_m3K": 6280
+      },
+      "intensity": 0.05,
+      "length_over_Dh": 0.07,
+      "timeout_s": 3600,
+      "pressure_tolerance": 1e-08,
+      "field_tolerance": 1e-11,
+      "relative_tolerance": 0.01
+    },
+    "mesh_id": "2bb16790dbfda70c08b7b1a57b0ea9171a505c3310efc2259b2061de5b7783eb",
+    "mesh_spec": {
+      "units": "mm",
+      "depth": 165.1,
+      "x": [
+        0,
+        195,
+        217.5,
+        262.5,
+        285,
+        335,
+        357.5,
+        402.5,
+        425,
+        508
+      ],
+      "y": [
+        0,
+        4,
+        8,
+        32,
+        40
+      ],
+      "nx": [
+        130,
+        30,
+        60,
+        30,
+        40,
+        30,
+        60,
+        30,
+        56
+      ],
+      "ny": [
+        8,
+        8,
+        24,
+        12
+      ],
+      "levels": {
+        "coarse": 1,
+        "medium": 2,
+        "fine": 4
+      }
+    },
+    "cad_sha256": {
+      "HEATWISE_fin_zones.step": "b3466c1792fb1e4d50c2c64ce50376510a06798862cca0d477a7bc56c16a752e",
+      "HEATWISE_2D.step": "f7989f8bc4f08d276297dfb685ce6b826ee917f44118beea2ddb8fb25b71818d",
+      "HEATWISE_2D.FCStd": "94e0226c202e9a4c54cbb785884141a9936045e31e7fe8969324323487aef6d5"
+    },
+    "code_sha256": {
+      "cfd.py": "c3045b78bbb535c9255a39a80edbd94d22310ab8e99e51c35fe5d276e8e7d7ad",
+      "m0.py": "5491bd7efb69fb99bb0910c3b7071520ec93f1e1f9fb713869ff774f2567410d",
+      "m1.py": "ac63a5682c7fa14ea8a721f8ea9aba9fa4f08f7270aa2791d0659a402004153e",
+      "mesh.py": "77589afed7be896615b0eb8b7ac2c0b84d2f52d1ea46571439d8db3df62f4cbd",
+      "mesh_checks.py": "c2bc795ab745a4ab9e1e5e6fc46bdbf766c285592b09761311e7309d2a2e09ff",
+      "m0_report.py": "d611244328ab444d44adfc8c01fd51c55f9a33fb9017a30943baf72d0008238f"
+    },
+    "solver": "chtMultiRegionSimpleFoam",
+    "solver_version": "Using: OpenFOAM-2512 (2512) - visit www.openfoam.com\nBuild: _bd2b6720-20260127\nArch:  LSB;label=32;scalar=64",
+    "mapping_sha256": "0a6b047c1c7f563eb7365996f0f78271ce1c0906d7a36f7911e1114335b0bd7c"
+  },
+  "status": "success",
+  "started_utc": "2026-12-24T00:31:05.340424+00:00",
+  "quality": {
+    "thermal_stationarity": true,
+    "residuals": true,
+    "mass": true,
+    "energy": true,
+    "regions": true,
+    "interfaces": true,
+    "contact": true,
+    "active_residuals": true,
+    "pressure_stability": true,
+    "outlet_stability": true
+  },
+  "runtime_s": 115.88262669400137,
+  "outputs": {
+    "CPU1_max_C": 73.77490921972003,
+    "CPU1_volAverage_C": 73.37290320273104,
+    "CPU2_max_C": 96.79446338356001,
+    "CPU2_volAverage_C": 96.40157186091102,
+    "T_max_C": 96.79446338356001,
+    "inlet_kg_s": 0.006018765765887528,
+    "outlet_kg_s": 0.006018765766012625,
+    "mass_error_fraction": 2.0784634859127886e-11,
+    "outlet_C": 53.49159823165462,
+    "dp_Pa": 3.216109395320766,
+    "sensible_W": 172.01776245351735,
+    "kinetic_W": 0.0024398703353926444,
+    "inlet_conduction_out_W": -3.086754099974183e-07,
+    "net_out_W": 172.02020201517735,
+    "energy_error_fraction": -2.8035351817834453e-11,
+    "u_inlet_m_s": 0.7959666849901009,
+    "Q_server_m3_h": 18.923630355628656,
+    "CPU1_W": 86.01010101,
+    "CPU2_W": 86.01010101,
+    "Re": 3105.3458325335932,
+    "non_throttling_validity": "unverified",
+    "prescribed_power_scenario": "equal_fixed",
+    "solver_wall_s": 111.64093693900213
+  }
+}

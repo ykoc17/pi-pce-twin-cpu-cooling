@@ -1,0 +1,18 @@
+{
+  "source": "results/22_experimental_validation/M1-A-cubic-v1/all-cases/windows.csv",
+  "source_sha256": "a88ec58afb403648501d2004c579bb55f012d8069ef3f582789cd3ea1c7593ce",
+  "model_manifest_sha256": "4d0693f6fa2f19d38190f6b694ef876edb84bf8b85d4540d90d4dceb189a9038",
+  "groups": {
+    "1030": [
+      12,
+      16,
+      19
+    ],
+    "1317": [
+      11,
+      15
+    ]
+  },
+  "reference_inlet_C": 45.0,
+  "sign": "lower S temperature minus higher S temperature"
+}

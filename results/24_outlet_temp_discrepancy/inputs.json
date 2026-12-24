@@ -1,0 +1,19 @@
+{
+  "air": {
+    "rho": 1.145,
+    "Cp": 1006,
+    "mu": 1.89e-05,
+    "Pr": 0.71
+  },
+  "channels": {
+    "total_cpu_power_W": "cpu_W",
+    "total_server_power_W": "electrical_W",
+    "server_inlet_air_temp_tunnel_C": "inlet_C",
+    "tunnel_airflow_m3_h": "flow_m3_h",
+    "onewire_temp_after_servers__mean": "hot_aisle_C",
+    "server_outlet_temp_C__mean": "server_C",
+    "calc_deltaT_servers_K": "dataset_rise_K",
+    "calc_mdot_cp_W_per_K": "dataset_capacity_W_K",
+    "calc_air_heat_server_side_W": "dataset_heat_W"
+  }
+}

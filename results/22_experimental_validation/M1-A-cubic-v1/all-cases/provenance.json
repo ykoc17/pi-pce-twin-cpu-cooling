@@ -1,0 +1,54 @@
+{
+  "surrogate_manifest": "4d0693f6fa2f19d38190f6b694ef876edb84bf8b85d4540d90d4dceb189a9038",
+  "validation_manifest": "bdddab827f0ef6aa10d7564ced986ce487ab22525b4bcd13e902d627d83f4839",
+  "groups": {
+    "all": [
+      "no apparent",
+      "suspected",
+      "strong",
+      "indeterminate"
+    ],
+    "normal": [
+      "no apparent"
+    ],
+    "throttling": [
+      "suspected",
+      "strong"
+    ],
+    "indeterminate": [
+      "indeterminate"
+    ]
+  },
+  "target": "equilibrium_max_cpu_temp_C",
+  "weighting": "equal per window",
+  "calibration": {
+    "variant": "M1",
+    "physical": {
+      "fin": {
+        "H_W_m3K": 6280
+      }
+    },
+    "status": "provisional_development_only",
+    "windows": [
+      "ss_0002",
+      "ss_0003",
+      "ss_0004",
+      "ss_0006",
+      "ss_0007",
+      "ss_0008",
+      "ss_0011",
+      "ss_0012",
+      "ss_0013",
+      "ss_0019"
+    ],
+    "mapping": "0a6b047c1c7f563eb7365996f0f78271ce1c0906d7a36f7911e1114335b0bd7c",
+    "spec": "acae7e4f543725f094fde7a7a1f0c06c26d32c97f740d6252c14d1dfc96b828a"
+  },
+  "additional_runs": [
+    "ss_0001.json",
+    "ss_0005.json",
+    "ss_0009.json",
+    "ss_0010.json",
+    "ss_0018.json"
+  ]
+}
