@@ -34,8 +34,9 @@ def prepare():
                                        - set(snap["candidate"]["windows"]))))
 
 
-def collect():
-    snap = gate.check()
+def collect(snap=None):
+    if snap is None:
+        snap = gate.check()
     labels = pd.read_csv("data/derived/workload/development.csv",
                          usecols=["observation_id", "classification"])
     dev = sp.load_development().merge(labels, validate="one_to_one", on="observation_id")
@@ -75,8 +76,10 @@ def collect():
     return d
 
 
-def analyze():
-    d = collect()
+def analyze(snap=None):
+    if snap is None:
+        snap = gate.check()
+    d = collect(snap)
     d.to_csv(OUT/"windows.csv", index=False)
     scores = []
     for group in ("normal", "all", "throttling"):
@@ -91,7 +94,7 @@ def analyze():
     metrics.to_csv(OUT/"metrics.csv", index=False)
     cfd.save(OUT/"provenance.json", dict(surrogate_manifest=es.frozen.MANIFEST,
              validation_manifest=es.ARCHIVE, groups=gate.GROUPS, target=gate.OBS["peak"],
-             weighting="equal per window", calibration=gate.check()["candidate"],
+             weighting="equal per window", calibration=snap["candidate"],
              additional_runs=sorted(p.name for p in (OUT/"runs").glob("ss_*.json"))))
     plot(d)
 

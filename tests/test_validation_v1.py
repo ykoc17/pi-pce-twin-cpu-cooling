@@ -37,9 +37,10 @@ def test_frozen_protocol(tmp_path,monkeypatch):
 
 
 def test_prescribed_and_diagnostic():
+    from scripts.checkpoints import archived_path
     manifest = g.load(g.OUT/"manifest.json")
     for path,sha in manifest["hashes"].items():
-        assert g.cfd.digest(g.Path(path).read_bytes())==sha
+        assert g.cfd.digest(archived_path(path).read_bytes())==sha
     a,b = [pd.read_csv(g.OUT/(mode+".csv")) for mode in g.MODES]
     assert set(a.run_id).isdisjoint(b.run_id)
     for d in (a,b):

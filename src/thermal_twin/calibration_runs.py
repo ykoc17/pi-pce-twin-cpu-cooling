@@ -61,5 +61,5 @@ if __name__=="__main__":
         h = int(sys.argv[1])
         tasks = [(s,"coarse",h) for s in ids]+[(s,"medium",h) for s in v.WINDOWS]
     else:
-        tasks = [(s,"coarse",h) for s in ids for h in reversed(v.load("configs/cfd/calibration.json")["nodes"])]
+        tasks = [(s,"coarse",h) for s in ids for h in reversed(v.load(Path("configs/cfd/calibration.json"))["nodes"])]
     run(tasks)

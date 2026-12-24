@@ -24,9 +24,9 @@ def write(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
 
-def verify(root=BUNDLE):
+def verify(root=BUNDLE, *, expected=None):
     path = root / "manifest.json"
-    if sha(path) != MANIFEST:
+    if sha(path) != (MANIFEST if expected is None else expected):
         raise ValueError("Unexpected release manifest")
     manifest = json.loads(path.read_text())
     for name, expected in manifest["sha256"].items():
@@ -40,7 +40,7 @@ def load_frozen(role="primary", root=BUNDLE):
     return pce.StandardPCE.load(root / (manifest["roles"][role] + ".json"))
 
 
-def publish(dest=BUNDLE):
+def publish(dest=BUNDLE, *, reproduce_against=None):
     from thermal_twin import pi_pce, pce_study as study
 
     if dest.exists():
@@ -111,7 +111,21 @@ def publish(dest=BUNDLE):
             basis="product_i sqrt(2*k_i+1)*Legendre_k_i(xi_i), sum(k_i)<=3, ordered by powers",
             sha256={p.name:sha(p) for p in sorted(root.iterdir())}))
         print(sha(root/"manifest.json"))
-        verify(root)
+        if reproduce_against is None:
+            verify(root)
+        else:
+            # Fresh timings and run IDs cannot share the archive digest.
+            # Require the original signed reference and compare both new fits.
+            reference = verify(reproduce_against)
+            local = verify(root, expected=sha(root/"manifest.json"))
+            for key in ("sample_ids", "bounds", "roles", "basis", "inputs", "target"):
+                if local[key] != reference[key]:
+                    raise ValueError(f"Different reproduction specification: {key}")
+            for family in ROLES.values():
+                before = pce.StandardPCE.load(reproduce_against/(family+".json"))
+                after = pce.StandardPCE.load(root/(family+".json"))
+                np.testing.assert_allclose(before.coefficients, after.coefficients,
+                                           rtol=0, atol=1e-5)
         root.rename(dest)
 
 
