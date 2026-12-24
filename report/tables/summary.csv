@@ -1,4 +1,0 @@
-Reference,Evaluation set,RMSE (K)
-Frozen M1,50 independent synthetic points,0.078
-Sensors,3 windows without apparent throttling,1.182
-Sensors,All 4 windows in reserved Case 4,5.444

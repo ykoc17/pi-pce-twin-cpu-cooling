@@ -1,8 +1,0 @@
-Location,Flow or turbulence,Thermal condition
-Inlet,"Fixed axial velocity, k and ω. Flux-consistent pressure gradient",Fixed inlet temperature
-Outlet,"Zero gauge reduced pressure. Zero gradients for velocity, k and ω",Zero gradient. Reject reverse outlet flux
-Air walls,"No slip, flux pressure condition, k = 0, ω wall function, low-Re eddy viscosity",Adiabatic on exterior. Turbulent Prandtl number 0.85
-Air to CPU or base,Impermeable stationary contact,Mapped temperature and equal opposing heat rates
-CPU to base,Two solid regions,Ideal conducting contact in M1
-Solid exterior,No flow equations,Zero heat flux
-Front and back,Empty across every region,"Empty, no spanwise variation"
